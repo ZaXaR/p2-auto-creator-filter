@@ -1,0 +1,1097 @@
+{
+  "categories": {
+    "General Currency": {
+      "class": "Stackable Currency",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [
+          "Orb of Augmentation",
+          "Orb of Transmutation",
+          "Scroll of Wisdom",
+          "Lesser Jeweller's Orb"
+        ],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Fragments": {
+      "defaultClass": "Map Fragments",
+      "baseTypeClasses": {
+        "Secondary Calamity Fragment": "Pinnacle Keys",
+        "Tertiary Calamity Fragment": "Pinnacle Keys",
+        "Primary Calamity Fragment": "Pinnacle Keys",
+        "Ancient Crisis Fragment": "Pinnacle Keys",
+        "Faded Crisis Fragment": "Pinnacle Keys",
+        "Weathered Crisis Fragment": "Pinnacle Keys",
+        "Cowardly Fate": "Map Fragments",
+        "Deadly Fate": "Map Fragments",
+        "Victorious Fate": "Map Fragments",
+        "Runic Splinter": "Stackable Currency",
+        "Simulacrum Splinter": "Stackable Currency",
+        "Breach Splinter": "Stackable Currency"
+      },
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Socketables": {
+      "class": "Socketable",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 38,
+          "textColor": "100 200 255 255",
+          "borderColor": "80 160 220 255",
+          "backgroundColor": "20 20 30 200",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 White Circle"
+        },
+        "T6": {
+          "fontSize": 38,
+          "textColor": "100 200 255 255",
+          "borderColor": "80 160 220 255",
+          "backgroundColor": "20 20 30 200",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [
+          "Saqawal's Rune of Erosion",
+          "Lesser Desert Rune",
+          "Lesser Resolve Rune",
+          "Greater Vision Rune",
+          "Stone Rune",
+          "Inspiration Rune",
+          "Lesser Stone Rune",
+          "Lesser Robust Rune",
+          "Lesser Mind Rune",
+          "Greater Storm Rune",
+          "Greater Body Rune",
+          "Greater Inspiration Rune",
+          "Greater Rebirth Rune",
+          "Greater Glacial Rune",
+          "Greater Desert Rune",
+          "Greater Resolve Rune",
+          "Greater Adept Rune",
+          "Greater Mind Rune",
+          "Greater Robust Rune",
+          "Greater Stone Rune"
+        ],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 38,
+          "textColor": "100 200 255 255",
+          "borderColor": "80 160 220 255",
+          "backgroundColor": "20 20 30 200"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Talismans": {
+      "class": "Socketable",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Essences": {
+      "class": "Stackable Currency",
+      "tiers": {
+		    "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Soul Cores": {
+      "class": "Socketable",
+      "tiers": {
+		    "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Campaign & Exotics Currencies": {
+      "class": "Stackable Currency",
+      "tiers": {
+		    "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "255 207 132",
+          "borderColor": "255 207 132",
+          "backgroundColor": "76 51 12",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Omens": {
+      "class": "Omen",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Reliquary Keys": {
+      "class": "Vault Keys",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Catalyst": {
+      "class": "Stackable Currency",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Abyssal Bones": {
+      "class": "Stackable Currency",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Lineage Support Gems": {
+      "class": "Support Gems",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Gold Liquids": {
+      "class": "Stackable Currency",
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 0 0 255",
+          "borderColor": "255 0 0 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T3": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "1 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Circle"
+        },
+        "T4": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 105 90 255",
+          "alertSound": "2 300",
+          "effect": "Yellow",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T5": {
+          "fontSize": 42,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "245 139 87 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "1 Yellow Circle"
+        },
+        "T6": {
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255",
+          "alertSound": "2 300",
+          "effect": "White",
+          "minimapIcon": "2 White Circle"
+        }
+      },
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    }
+  }
+}

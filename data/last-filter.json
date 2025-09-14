@@ -1,0 +1,462 @@
+{
+  "T0": {
+    "General Currency": [
+      "Mirror of Kalandra"
+    ]
+  },
+  "T1": {
+    "General Currency": [
+      "Hinekora's Lock"
+    ],
+    "Socketables": [
+      "Farrul's Rune of the Chase",
+      "Hedgewitch Assandra's Rune of Wisdom",
+      "Countess Seske's Rune of Archery"
+    ],
+    "Talismans": [
+      "Talisman of Sirrius"
+    ],
+    "Omens": [
+      "Omen of Chance"
+    ],
+    "Reliquary Keys": [
+      "Zarokh's Reliquary Key: Against the Darkness"
+    ],
+    "Lineage Support Gems": [
+      "Dialla's Desire",
+      "Rakiata's Flow",
+      "Arjun's Medal"
+    ]
+  },
+  "T2": {
+    "General Currency": [
+      "Perfect Exalted Orb",
+      "Perfect Chaos Orb",
+      "Divine Orb"
+    ],
+    "Talismans": [
+      "Talisman of Ralakesh"
+    ],
+    "Essences": [
+      "Essence of Horror",
+      "Essence of Hysteria"
+    ],
+    "Soul Cores": [
+      "Soul Core of Jiquani"
+    ],
+    "Omens": [
+      "Omen of Sinistral Annulment",
+      "Omen of Sinistral Erasure",
+      "Omen of Dextral Annulment",
+      "Omen of Light",
+      "Omen of Dextral Erasure",
+      "Omen of Whittling"
+    ],
+    "Reliquary Keys": [
+      "The Arbiter's Reliquary Key",
+      "The Trialmaster's Reliquary Key",
+      "Olroth's Reliquary Key",
+      "Tangmazu's Reliquary Key"
+    ],
+    "Abyssal Bones": [
+      "Ancient Collarbone",
+      "Ancient Jawbone",
+      "Ancient Rib"
+    ],
+    "Lineage Support Gems": [
+      "Uul-Netol's Embrace",
+      "Uhtred's Augury",
+      "Uhtred's Omen",
+      "Atalui's Bloodletting",
+      "Ratha's Assault"
+    ]
+  },
+  "T3": {
+    "Fragments": [
+      "Secondary Calamity Fragment",
+      "Tertiary Calamity Fragment",
+      "Primary Calamity Fragment"
+    ],
+    "Socketables": [
+      "Thane Leld's Rune of Spring"
+    ],
+    "Omens": [
+      "Omen of Sanctification",
+      "Omen of Homogenising Exaltation"
+    ],
+    "Gold Liquids": [
+      "Concentrated Liquid Isolation"
+    ]
+  },
+  "T4": {
+    "General Currency": [
+      "Orb of Annulment",
+      "Fracturing Orb",
+      "Perfect Jeweller's Orb"
+    ],
+    "Fragments": [
+      "Ancient Crisis Fragment",
+      "Faded Crisis Fragment",
+      "Weathered Crisis Fragment",
+      "Deadly Fate",
+      "Victorious Fate",
+      "Cowardly Fate"
+    ],
+    "Socketables": [
+      "Saqawal's Rune of the Sky",
+      "The Greatwolf's Rune of Willpower",
+      "Courtesan Mannan's Rune of Cruelty",
+      "Saqawal's Rune of Memory",
+      "Iron Rune",
+      "Thane Girt's Rune of Wildness",
+      "The Greatwolf's Rune of Claws"
+    ],
+    "Talismans": [
+      "Rabbit Talisman"
+    ],
+    "Essences": [
+      "Perfect Essence of Battle"
+    ],
+    "Soul Cores": [
+      "Soul Core of Tacati",
+      "Atmohua's Soul Core of Retreat",
+      "Soul Core of Azcapa",
+      "Soul Core of Quipolatl",
+      "Guatelitzi's Soul Core of Endurance"
+    ],
+    "Omens": [
+      "Omen of Abyssal Echoes",
+      "Omen of Recombination",
+      "Omen of Sinistral Crystallisation",
+      "Omen of Dextral Crystallisation",
+      "Omen of Chaotic Rarity"
+    ],
+    "Reliquary Keys": [
+      "Xesht's Reliquary Key",
+      "Ritualistic Reliquary Key"
+    ],
+    "Lineage Support Gems": [
+      "Esh's Radiance",
+      "Ixchel's Torment",
+      "Tul's Stillness",
+      "Rigwald's Ferocity",
+      "Uhtred's Exodus"
+    ],
+    "Gold Liquids": [
+      "Concentrated Liquid Suffering"
+    ]
+  },
+  "T5": {
+    "General Currency": [
+      "Orb of Chance",
+      "Perfect Regal Orb",
+      "Greater Chaos Orb",
+      "Chaos Orb",
+      "Greater Exalted Orb"
+    ],
+    "Socketables": [
+      "Greater Rune of Tithing",
+      "Lesser Storm Rune",
+      "Storm Rune",
+      "Thane Grannell's Rune of Mastery",
+      "Lesser Iron Rune",
+      "Farrul's Rune of Grace",
+      "Fenumus' Rune of Spinning",
+      "Thane Myrk's Rune of Summer",
+      "Fenumus' Rune of Agony",
+      "Greater Rune of Alacrity",
+      "Glacial Rune",
+      "Fenumus' Rune of Draining",
+      "Desert Rune",
+      "Vision Rune",
+      "Greater Rune of Leadership",
+      "Body Rune",
+      "Robust Rune",
+      "Craiceann's Rune of Recovery",
+      "Farrul's Rune of the Hunt",
+      "Lesser Glacial Rune",
+      "Craiceann's Rune of Warding"
+    ],
+    "Talismans": [
+      "Talisman of Egrin",
+      "Fox Talisman",
+      "Talisman of Eeshta",
+      "Talisman of Thruldana",
+      "Stag Talisman",
+      "Primate Talisman",
+      "Ox Talisman",
+      "Boar Talisman",
+      "Bear Talisman",
+      "Talisman of Grold",
+      "Cat Talisman"
+    ],
+    "Essences": [
+      "Perfect Essence of Haste",
+      "Lesser Essence of Thawing",
+      "Lesser Essence of Sorcery",
+      "Essence of Delirium",
+      "Lesser Essence of Opulence",
+      "Lesser Essence of Insulation",
+      "Essence of Abrasion",
+      "Lesser Essence of Ruin",
+      "Essence of the Abyss",
+      "Lesser Essence of Grounding",
+      "Greater Essence of Opulence",
+      "Essence of Opulence",
+      "Essence of Haste",
+      "Essence of Electricity",
+      "Greater Essence of Ruin",
+      "Perfect Essence of Electricity",
+      "Perfect Essence of Sorcery",
+      "Lesser Essence of Abrasion",
+      "Essence of Enhancement",
+      "Essence of Alacrity",
+      "Essence of Command",
+      "Essence of Sorcery",
+      "Lesser Essence of Command",
+      "Essence of the Body",
+      "Essence of Thawing",
+      "Lesser Essence of Electricity",
+      "Perfect Essence of Flames",
+      "Essence of the Infinite",
+      "Essence of Insanity",
+      "Essence of Seeking",
+      "Lesser Essence of the Body"
+    ],
+    "Soul Cores": [
+      "Soul Core of Citaqualotl",
+      "Soul Core of Zalatl",
+      "Estazunti's Soul Core of Convalescence",
+      "Soul Core of Zantipi",
+      "Soul Core of Ticaba",
+      "Soul Core of Opiloti",
+      "Soul Core of Topotante",
+      "Soul Core of Cholotl",
+      "Soul Core of Xopec",
+      "Soul Core of Atmohua",
+      "Soul Core of Puhuarte",
+      "Soul Core of Tzamoto",
+      "Zalatl's Soul Core of Insulation",
+      "Topotante's Soul Core of Dampening",
+      "Opiloti's Soul Core of Assault",
+      "Tzamoto's Soul Core of Ferocity",
+      "Cholotl's Soul Core of War",
+      "Citaqualotl's Soul Core of Foulness",
+      "Xopec's Soul Core of Power",
+      "Quipolatl's Soul Core of Flow",
+      "Tacati's Soul Core of Affliction",
+      "Uromoti's Soul Core of Attenuation"
+    ],
+    "Omens": [
+      "Omen of Amelioration",
+      "Omen of Secret Compartments",
+      "Omen of Corruption",
+      "Omen of the Ancients",
+      "Omen of Sinistral Necromancy",
+      "Omen of the Hunt",
+      "Omen of Homogenising Coronation",
+      "Omen of Reinforcements",
+      "Omen of Chaotic Quantity",
+      "Omen of the Blessed",
+      "Omen of Dextral Exaltation",
+      "Omen of Putrefaction",
+      "Omen of Catalysing Exaltation",
+      "Omen of Sinistral Exaltation",
+      "Omen of Bartering",
+      "Omen of Answered Prayers",
+      "Omen of Chaotic Monsters"
+    ],
+    "Reliquary Keys": [
+      "Twilight Reliquary Key"
+    ],
+    "Catalyst": [
+      "Reaver Catalyst",
+      "Esh's Catalyst"
+    ],
+    "Abyssal Bones": [
+      "Kulemak's Invitation",
+      "Preserved Collarbone",
+      "Preserved Cranium",
+      "Preserved Vertebrae"
+    ],
+    "Lineage Support Gems": [
+      "Brutus' Brain",
+      "Garukhan's Resolve",
+      "Atziri's Allure",
+      "Ahn's Citadel",
+      "Xoph's Pyre",
+      "Piety's Mercy",
+      "Ailith's Chimes",
+      "Einhar's Beastrite",
+      "Tawhoa's Tending",
+      "Arbiter's Ignition",
+      "Doedre's Undoing",
+      "Zarokh's Refrain",
+      "Tecrod's Revenge",
+      "Kaom's Madness",
+      "Vilenta's Propulsion"
+    ],
+    "Gold Liquids": [
+      "Concentrated Liquid Fear",
+      "Liquid Paranoia",
+      "Liquid Despair",
+      "Diluted Liquid Greed"
+    ]
+  },
+  "T6": {
+    "General Currency": [
+      "Perfect Orb of Augmentation",
+      "Chance Shard",
+      "Exalted Orb",
+      "Vaal Orb",
+      "Gemcutter's Prism",
+      "Greater Regal Orb",
+      "Transmutation Shard",
+      "Greater Jeweller's Orb",
+      "Glassblower's Bauble",
+      "Artificer's Shard",
+      "Perfect Orb of Transmutation",
+      "Armourer's Scrap",
+      "Arcanist's Etcher",
+      "Regal Orb",
+      "Blacksmith's Whetstone",
+      "Regal Shard",
+      "Artificer's Orb",
+      "Greater Orb of Augmentation",
+      "Orb of Alchemy",
+      "Greater Orb of Transmutation"
+    ],
+    "Fragments": [
+      "Runic Splinter",
+      "Simulacrum Splinter",
+      "Breach Splinter"
+    ],
+    "Socketables": [
+      "Lesser Body Rune",
+      "Lady Hestra's Rune of Winter",
+      "Greater Iron Rune",
+      "Lesser Inspiration Rune",
+      "Lesser Adept Rune",
+      "Mind Rune",
+      "Resolve Rune",
+      "Lesser Vision Rune",
+      "Lesser Rebirth Rune",
+      "Adept Rune",
+      "Greater Rune of Nobility",
+      "Rebirth Rune"
+    ],
+    "Talismans": [
+      "Serpent Talisman",
+      "Owl Talisman",
+      "Talisman of Maxarius",
+      "Wolf Talisman"
+    ],
+    "Essences": [
+      "Essence of Insulation",
+      "Greater Essence of Haste",
+      "Essence of Battle",
+      "Perfect Essence of Ruin",
+      "Greater Essence of Seeking",
+      "Perfect Essence of Seeking",
+      "Lesser Essence of Battle",
+      "Lesser Essence of Flames",
+      "Lesser Essence of Ice",
+      "Lesser Essence of Haste",
+      "Lesser Essence of the Infinite",
+      "Essence of Grounding",
+      "Lesser Essence of the Mind",
+      "Lesser Essence of Alacrity",
+      "Lesser Essence of Seeking",
+      "Essence of the Mind",
+      "Perfect Essence of Enhancement",
+      "Greater Essence of Abrasion",
+      "Perfect Essence of Opulence",
+      "Perfect Essence of Alacrity",
+      "Essence of Ruin",
+      "Perfect Essence of the Mind",
+      "Greater Essence of Insulation",
+      "Greater Essence of Thawing",
+      "Perfect Essence of Abrasion",
+      "Greater Essence of Sorcery",
+      "Greater Essence of Grounding",
+      "Perfect Essence of Command",
+      "Lesser Essence of Enhancement",
+      "Essence of Ice",
+      "Perfect Essence of Ice",
+      "Perfect Essence of Grounding",
+      "Perfect Essence of the Body",
+      "Essence of Flames",
+      "Perfect Essence of the Infinite",
+      "Greater Essence of Alacrity",
+      "Perfect Essence of Thawing",
+      "Perfect Essence of Insulation",
+      "Greater Essence of Electricity",
+      "Greater Essence of Flames",
+      "Greater Essence of Command",
+      "Greater Essence of Enhancement",
+      "Greater Essence of Ice",
+      "Greater Essence of Battle",
+      "Greater Essence of the Infinite",
+      "Greater Essence of the Body",
+      "Greater Essence of the Mind"
+    ],
+    "Soul Cores": [
+      "Xipocado's Soul Core of Dominion",
+      "Hayoxi's Soul Core of Heatproofing"
+    ],
+    "Campaign & Exotics Currencies": [
+      "Exotic Coinage",
+      "Black Scythe Artifact",
+      "Sun Artifact",
+      "Broken Circle Artifact",
+      "Order Artifact"
+    ],
+    "Omens": [
+      "Omen of the Blackblooded",
+      "Omen of the Sovereign",
+      "Omen of Greater Exaltation",
+      "Omen of Resurgence",
+      "Omen of Dextral Necromancy",
+      "Petition Splinter",
+      "Omen of Refreshment",
+      "Omen of Gambling",
+      "Omen of the Liege"
+    ],
+    "Catalyst": [
+      "Chayula's Catalyst",
+      "Carapace Catalyst",
+      "Xoph's Catalyst",
+      "Flesh Catalyst",
+      "Tul's Catalyst",
+      "Adaptive Catalyst",
+      "Sibilant Catalyst",
+      "Neural Catalyst",
+      "Uul-Netol's Catalyst",
+      "Skittering Catalyst"
+    ],
+    "Abyssal Bones": [
+      "Gnawed Collarbone",
+      "Preserved Rib",
+      "Gnawed Rib",
+      "Gnawed Jawbone",
+      "Preserved Jawbone"
+    ],
+    "Lineage Support Gems": [
+      "Sione's Temper",
+      "Kulemak's Dominion",
+      "Paquate's Pact",
+      "Varashta's Blessing",
+      "Uruk's Smelting",
+      "Kurgal's Leash",
+      "Daresso's Passion",
+      "Arakaali's Lust",
+      "Tacati's Ire"
+    ],
+    "Gold Liquids": [
+      "Liquid Disgust",
+      "Diluted Liquid Guilt",
+      "Liquid Envy",
+      "Diluted Liquid Ire"
+    ]
+  }
+}
