@@ -182,7 +182,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Socketable"
-    BaseType "Body Rune" "Craiceann's Rune of Recovery" "Craiceann's Rune of Warding" "Desert Rune" "Farrul's Rune of Grace" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Draining" "Fenumus' Rune of Spinning" "Glacial Rune" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Greater Rune of Tithing" "Lesser Glacial Rune" "Lesser Iron Rune" "Lesser Storm Rune" "Robust Rune" "Storm Rune" "Thane Grannell's Rune of Mastery" "Thane Myrk's Rune of Summer" "Vision Rune"
+    BaseType "Craiceann's Rune of Recovery" "Craiceann's Rune of Warding" "Desert Rune" "Farrul's Rune of Grace" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Draining" "Fenumus' Rune of Spinning" "Glacial Rune" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Greater Rune of Nobility" "Greater Rune of Tithing" "Lesser Glacial Rune" "Lesser Iron Rune" "Lesser Storm Rune" "Storm Rune" "Thane Grannell's Rune of Mastery" "Thane Myrk's Rune of Summer" "Vision Rune"
     SetFontSize 38
     SetTextColor 100 200 255 255
     SetBorderColor 80 160 220 255
@@ -194,7 +194,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Socketable"
-    BaseType "Adept Rune" "Greater Iron Rune" "Greater Rune of Nobility" "Lady Hestra's Rune of Winter" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Inspiration Rune" "Lesser Rebirth Rune" "Lesser Vision Rune" "Mind Rune" "Rebirth Rune" "Resolve Rune"
+    BaseType "Adept Rune" "Body Rune" "Greater Iron Rune" "Lady Hestra's Rune of Winter" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Inspiration Rune" "Lesser Rebirth Rune" "Lesser Vision Rune" "Mind Rune" "Rebirth Rune" "Resolve Rune" "Robust Rune"
     SetFontSize 38
     SetTextColor 100 200 255 255
     SetBorderColor 80 160 220 255
@@ -261,7 +261,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Socketable"
-    BaseType "Bear Talisman" "Boar Talisman" "Cat Talisman" "Fox Talisman" "Ox Talisman" "Primate Talisman" "Stag Talisman" "Talisman of Eeshta" "Talisman of Egrin" "Talisman of Grold" "Talisman of Thruldana"
+    BaseType "Bear Talisman" "Boar Talisman" "Cat Talisman" "Fox Talisman" "Ox Talisman" "Primate Talisman" "Stag Talisman" "Talisman of Eeshta" "Talisman of Egrin" "Talisman of Grold" "Talisman of Maxarius" "Talisman of Thruldana"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -273,7 +273,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Socketable"
-    BaseType "Owl Talisman" "Serpent Talisman" "Talisman of Maxarius" "Wolf Talisman"
+    BaseType "Owl Talisman" "Serpent Talisman" "Wolf Talisman"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -312,7 +312,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Stackable Currency"
-    BaseType "Essence of Abrasion" "Essence of Alacrity" "Essence of Command" "Essence of Delirium" "Essence of Electricity" "Essence of Enhancement" "Essence of Haste" "Essence of Insanity" "Essence of Opulence" "Essence of Seeking" "Essence of Sorcery" "Essence of Thawing" "Essence of the Abyss" "Essence of the Body" "Essence of the Infinite" "Greater Essence of Opulence" "Greater Essence of Ruin" "Lesser Essence of Abrasion" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Grounding" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Perfect Essence of Electricity" "Perfect Essence of Flames" "Perfect Essence of Haste" "Perfect Essence of Sorcery"
+    BaseType "Essence of Abrasion" "Essence of Alacrity" "Essence of Command" "Essence of Delirium" "Essence of Electricity" "Essence of Enhancement" "Essence of Haste" "Essence of Insanity" "Essence of Opulence" "Essence of Seeking" "Essence of Sorcery" "Essence of the Abyss" "Essence of the Body" "Essence of the Infinite" "Greater Essence of Opulence" "Greater Essence of Ruin" "Lesser Essence of Abrasion" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Grounding" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of the Body" "Perfect Essence of Electricity" "Perfect Essence of Haste" "Perfect Essence of Sorcery"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -324,7 +324,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Stackable Currency"
-    BaseType "Essence of Battle" "Essence of Flames" "Essence of Grounding" "Essence of Ice" "Essence of Insulation" "Essence of Ruin" "Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Seeking" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Command" "Perfect Essence of Enhancement" "Perfect Essence of Grounding" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
+    BaseType "Essence of Battle" "Essence of Flames" "Essence of Grounding" "Essence of Ice" "Essence of Insulation" "Essence of Ruin" "Essence of Thawing" "Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Flames" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Command" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -351,7 +351,7 @@ Show
 # 🟡 T4 — 0.1 ≤ div < 0.5
 Show
     Class "Socketable"
-    BaseType "Atmohua's Soul Core of Retreat" "Guatelitzi's Soul Core of Endurance" "Soul Core of Azcapa" "Soul Core of Quipolatl" "Soul Core of Tacati"
+    BaseType "Atmohua's Soul Core of Retreat" "Soul Core of Azcapa" "Soul Core of Quipolatl" "Soul Core of Tacati"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -363,7 +363,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Socketable"
-    BaseType "Cholotl's Soul Core of War" "Citaqualotl's Soul Core of Foulness" "Estazunti's Soul Core of Convalescence" "Opiloti's Soul Core of Assault" "Quipolatl's Soul Core of Flow" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "Tacati's Soul Core of Affliction" "Topotante's Soul Core of Dampening" "Tzamoto's Soul Core of Ferocity" "Uromoti's Soul Core of Attenuation" "Xopec's Soul Core of Power" "Zalatl's Soul Core of Insulation"
+    BaseType "Cholotl's Soul Core of War" "Estazunti's Soul Core of Convalescence" "Guatelitzi's Soul Core of Endurance" "Opiloti's Soul Core of Assault" "Quipolatl's Soul Core of Flow" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "Tacati's Soul Core of Affliction" "Topotante's Soul Core of Dampening" "Tzamoto's Soul Core of Ferocity" "Xopec's Soul Core of Power" "Zalatl's Soul Core of Insulation"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -375,7 +375,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Socketable"
-    BaseType "Hayoxi's Soul Core of Heatproofing" "Xipocado's Soul Core of Dominion"
+    BaseType "Citaqualotl's Soul Core of Foulness" "Hayoxi's Soul Core of Heatproofing" "Uromoti's Soul Core of Attenuation" "Xipocado's Soul Core of Dominion"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -633,7 +633,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Support Gems"
-    BaseType "Ahn's Citadel" "Ailith's Chimes" "Arbiter's Ignition" "Atziri's Allure" "Brutus' Brain" "Doedre's Undoing" "Einhar's Beastrite" "Garukhan's Resolve" "Kaom's Madness" "Piety's Mercy" "Tawhoa's Tending" "Tecrod's Revenge" "Vilenta's Propulsion" "Xoph's Pyre" "Zarokh's Refrain"
+    BaseType "Ahn's Citadel" "Ailith's Chimes" "Arbiter's Ignition" "Atziri's Allure" "Brutus' Brain" "Doedre's Undoing" "Einhar's Beastrite" "Garukhan's Resolve" "Kaom's Madness" "Paquate's Pact" "Piety's Mercy" "Tawhoa's Tending" "Tecrod's Revenge" "Vilenta's Propulsion" "Xoph's Pyre" "Zarokh's Refrain"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -645,7 +645,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Support Gems"
-    BaseType "Arakaali's Lust" "Daresso's Passion" "Kulemak's Dominion" "Kurgal's Leash" "Paquate's Pact" "Sione's Temper" "Tacati's Ire" "Uruk's Smelting" "Varashta's Blessing"
+    BaseType "Arakaali's Lust" "Daresso's Passion" "Kulemak's Dominion" "Kurgal's Leash" "Sione's Temper" "Tacati's Ire" "Uruk's Smelting" "Varashta's Blessing"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255

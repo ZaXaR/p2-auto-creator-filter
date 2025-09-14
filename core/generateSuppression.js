@@ -6,7 +6,7 @@ module.exports = function generateSuppressionBlock(category, suppression) {
 
   const block = [];
 
-  block.push(`# ❌ T7 Suppression — показываем в актах`);
+  block.push(`# ❌ T7 Suppression — Show on Acts`);
   block.push(`Show`);
   block.push(`    Class "${className}"`);
   block.push(`    AreaLevel ${suppression.show.areaLevel}`);
@@ -17,7 +17,7 @@ module.exports = function generateSuppressionBlock(category, suppression) {
   if (suppression.show.backgroundColor) block.push(`    SetBackgroundColor ${suppression.show.backgroundColor}`);
   block.push('');
 
-  block.push(`# ❌ T7 Suppression — скрываем на картах`);
+  block.push(`# ❌ T7 Suppression — hides on Waystone`);
   block.push(`Hide`);
   block.push(`    Class "${className}"`);
   block.push(`    AreaLevel ${suppression.hide.areaLevel}`);
