@@ -13,9 +13,13 @@ const __dirname = dirname(__filename);
 const configPath = path.join(__dirname, '..', 'config', 'config.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
 
+// Load config.json
+const customRulesPath = path.join(__dirname, '..', 'config', 'customInserts.json');
+const customRules = JSON.parse(fs.readFileSync(customRulesPath, 'utf-8'));
+
 // Load leagues.json
 const leaguesPath = path.join(__dirname, '..', 'config', 'leagues.json');
 const leaguesConfig = JSON.parse(fs.readFileSync(leaguesPath, 'utf-8'));
 
 // Export both configs
-export { config, leaguesConfig };
+export { config, customRules, leaguesConfig };

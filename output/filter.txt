@@ -1,3 +1,39 @@
+#Menu
+# 1. General Currency — базовая валюта
+# 2. Fragments
+# 3. Socketables — Руны
+# 4. Currency — Talismans
+# 5. Essences
+# 6. Soul Cores
+# 7. Campaign & Exotics Currencies
+# 8. Omens
+# 9. Reliquary Keys
+# 10. Catalyst
+# 11. Abyssal Bones
+# 12. Lineage Support Gems
+# 13. Gold Liquids
+# 14. Gems — Skill, Spirit, Support
+# 15. Unicuque Items Best Acc, Wep, Arm Meta
+# 16. Unique Jewels — Meta Tiering
+# 17. Unique Flasks & Charms — Meta Tiering
+# 18. Unique Precursor Tablets — Meta Tiering
+# 19. Unique Relics — Meta Tiering
+# 20. Unique
+# 21 Waystones — универсальный показ
+# 22. Tablets & Special BaseTypes
+# 23. Gold — Highlight by StackSize
+# 24 Jewels — Highlight by BaseType
+# 25 Breach Rings & Relics — Highlight Cyan
+# 26 Flask Rules — Quality-Based Filtering
+# 27 Charms — отображение по фазе прогресса
+# 28 Quality and Sockets Rules
+# 99 Final Suppression — Hide some Gear POE2 Last Version
+# 29 Normal Item For 'Chance'
+# 31 Gear Rules — Act Progression & Bow Focus
+# 32 Gear Meta Show ALWAYS Filtering POE2 Last Version
+# 33 Meta Bases — ItemLevel 81+
+# Unknown currency
+
 ###############################################
 ## 1. General Currency
 ###############################################
@@ -162,7 +198,7 @@ Hide
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Socketable"
-    BaseType "Adept Rune" "Body Rune" "Craiceann's Rune of Warding" "Desert Rune" "Fenumus' Rune of Draining" "Greater Iron Rune" "Greater Rune of Nobility" "Lady Hestra's Rune of Winter" "Lesser Glacial Rune" "Lesser Inspiration Rune" "Lesser Rebirth Rune" "Lesser Vision Rune" "Mind Rune" "Robust Rune"
+    BaseType "Adept Rune" "Body Rune" "Craiceann's Rune of Recovery" "Desert Rune" "Fenumus' Rune of Draining" "Greater Iron Rune" "Greater Rune of Leadership" "Greater Rune of Nobility" "Lady Hestra's Rune of Winter" "Lesser Body Rune" "Lesser Glacial Rune" "Lesser Inspiration Rune" "Lesser Rebirth Rune" "Lesser Vision Rune" "Mind Rune" "Robust Rune"
     SetFontSize 38
     SetTextColor 100 200 255 255
     SetBorderColor 80 160 220 255
@@ -174,7 +210,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Socketable"
-    BaseType "Craiceann's Rune of Recovery" "Farrul's Rune of Grace" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Spinning" "Glacial Rune" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Greater Rune of Tithing" "Iron Rune" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Iron Rune" "Lesser Storm Rune" "Rebirth Rune" "Resolve Rune" "Saqawal's Rune of Memory" "Storm Rune" "Thane Girt's Rune of Wildness" "Thane Grannell's Rune of Mastery" "Thane Myrk's Rune of Summer" "The Greatwolf's Rune of Claws" "Vision Rune"
+    BaseType "Craiceann's Rune of Warding" "Farrul's Rune of Grace" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Spinning" "Glacial Rune" "Greater Rune of Alacrity" "Greater Rune of Tithing" "Iron Rune" "Lesser Adept Rune" "Lesser Iron Rune" "Lesser Storm Rune" "Rebirth Rune" "Resolve Rune" "Saqawal's Rune of Memory" "Storm Rune" "Thane Girt's Rune of Wildness" "Thane Grannell's Rune of Mastery" "Thane Myrk's Rune of Summer" "The Greatwolf's Rune of Claws" "Vision Rune"
     SetFontSize 38
     SetTextColor 100 200 255 255
     SetBorderColor 80 160 220 255
@@ -288,7 +324,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Stackable Currency"
-    BaseType "Essence of Battle" "Essence of Flames" "Essence of Ice" "Essence of Ruin" "Essence of Sorcery" "Essence of Thawing" "Essence of the Infinite" "Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Lesser Essence of Abrasion" "Lesser Essence of Battle" "Lesser Essence of Ice" "Lesser Essence of Seeking" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Command" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
+    BaseType "Essence of Alacrity" "Essence of Battle" "Essence of Enhancement" "Essence of Flames" "Essence of Grounding" "Essence of Ice" "Essence of Ruin" "Essence of Sorcery" "Essence of Thawing" "Essence of the Infinite" "Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Lesser Essence of Abrasion" "Lesser Essence of Battle" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Insulation" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Command" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -300,7 +336,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Stackable Currency"
-    BaseType "Essence of Abrasion" "Essence of Alacrity" "Essence of Command" "Essence of Delirium" "Essence of Electricity" "Essence of Enhancement" "Essence of Grounding" "Essence of Haste" "Essence of Insanity" "Essence of Insulation" "Essence of Opulence" "Essence of Seeking" "Essence of the Abyss" "Essence of the Body" "Greater Essence of Opulence" "Greater Essence of Ruin" "Lesser Essence of Alacrity" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Insulation" "Lesser Essence of Ruin" "Lesser Essence of Sorcery" "Perfect Essence of Electricity" "Perfect Essence of Haste" "Perfect Essence of Sorcery"
+    BaseType "Essence of Abrasion" "Essence of Command" "Essence of Delirium" "Essence of Electricity" "Essence of Haste" "Essence of Insanity" "Essence of Insulation" "Essence of Opulence" "Essence of Seeking" "Essence of the Abyss" "Essence of the Body" "Greater Essence of Opulence" "Greater Essence of Ruin" "Lesser Essence of Alacrity" "Lesser Essence of Command" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Ice" "Lesser Essence of Ruin" "Perfect Essence of Electricity" "Perfect Essence of Haste" "Perfect Essence of Opulence" "Perfect Essence of Sorcery"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -609,7 +645,7 @@ Show
 # ⚪ T6 — < 0.01 exalted
 Show
     Class "Support Gems"
-    BaseType "Ahn's Citadel" "Arakaali's Lust" "Daresso's Passion" "Kaom's Madness" "Kurgal's Leash" "Paquate's Pact" "Tacati's Ire" "Tawhoa's Tending" "Uruk's Smelting"
+    BaseType "Arakaali's Lust" "Daresso's Passion" "Kaom's Madness" "Kurgal's Leash" "Paquate's Pact" "Sione's Temper" "Tacati's Ire" "Tawhoa's Tending" "Tecrod's Revenge" "Uruk's Smelting" "Varashta's Blessing" "Vilenta's Propulsion"
     SetFontSize 40
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -621,7 +657,7 @@ Show
 # ⚪ T5 — 0.01 ≤ div < 0.1
 Show
     Class "Support Gems"
-    BaseType "Ailith's Chimes" "Arbiter's Ignition" "Atziri's Allure" "Brutus' Brain" "Doedre's Undoing" "Einhar's Beastrite" "Garukhan's Resolve" "Kulemak's Dominion" "Piety's Mercy" "Sione's Temper" "Tecrod's Revenge" "Tul's Stillness" "Varashta's Blessing" "Vilenta's Propulsion" "Xoph's Pyre" "Zarokh's Refrain"
+    BaseType "Ahn's Citadel" "Ailith's Chimes" "Arbiter's Ignition" "Atziri's Allure" "Brutus' Brain" "Doedre's Undoing" "Einhar's Beastrite" "Garukhan's Resolve" "Kulemak's Dominion" "Piety's Mercy" "Tul's Stillness" "Uhtred's Exodus" "Xoph's Pyre" "Zarokh's Refrain"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255
@@ -633,7 +669,7 @@ Show
 # 🟡 T4 — 0.1 ≤ div < 0.5
 Show
     Class "Support Gems"
-    BaseType "Esh's Radiance" "Ixchel's Torment" "Rigwald's Ferocity" "Uhtred's Exodus"
+    BaseType "Esh's Radiance" "Ixchel's Torment" "Rigwald's Ferocity"
     SetFontSize 42
     SetTextColor 0 0 0 255
     SetBorderColor 0 0 0 255

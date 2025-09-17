@@ -2,7 +2,7 @@
 import formatBlock from "../core/formatBlock.js"; // Генерирует визуальный блок фильтра для заданных baseTypes
 import generateSuppressionBlock from "../core/generateSuppression.js"; // Генерирует suppression-блок (мусор, скрытие)
 import * as meta from "../constants/meta.js"; // Содержит orderedCategories, tierThresholds и другие метаданные
-import { config } from "../core/loadConfig.js"; // Загружает конфигурацию категорий, стилей и suppression
+import { config, customRules } from "../core/loadConfig.js"; // Загружает конфигурацию категорий, стилей и suppression
 
 /**
  * 🧱 Основная функция генерации всех блоков фильтра
@@ -39,12 +39,20 @@ export function buildFilterBlocks(tiered) {
 
     // 📌 Если в категории есть хотя бы один блок — добавляем заголовок и содержимое
     if (categoryBlocks.length) {
+      if (customRules.before?.[category]) {
+        blocks.push(...customRules.before[category]);
+      }
+
       blocks.push(`###############################################`);
       blocks.push(
         `## ${meta.orderedCategories.indexOf(category) + 1}. ${category}`
       );
       blocks.push(`###############################################`);
       blocks.push(...categoryBlocks); // Вставляем все блоки категории
+    }
+
+    if (customRules.after?.[category]) {
+      blocks.push(...customRules.after[category]);
     }
   }
 

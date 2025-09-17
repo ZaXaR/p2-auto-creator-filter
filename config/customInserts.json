@@ -1,0 +1,45 @@
+{
+    "before": {
+        "General Currency": [
+            "#Menu",
+            "# 1. General Currency",
+            "# 2. Fragments",
+            "# 3. Socketables",
+            "# 4. Talismans",
+            "# 5. Essences",
+            "# 6. Soul Cores",
+            "# 7. Campaign & Exotics Currencies",
+            "# 8. Omens",
+            "# 9. Reliquary Keys",
+            "# 10. Catalyst",
+            "# 11. Abyssal Bones",
+            "# 12. Lineage Support Gems",
+            "# 13. Gold Liquids",
+            "# 14. Gems — Skill, Spirit, Support",
+            "# 15. Unicuque Items Best Acc, Wep, Arm Meta",
+            "# 16. Unique Jewels — Meta Tiering",
+            "# 17. Unique Flasks & Charms — Meta Tiering",
+            "# 18. Unique Precursor Tablets — Meta Tiering",
+            "# 19. Unique Relics — Meta Tiering",
+            "# 20. Unique",
+            "# 21 Waystones — универсальный показ",
+            "# 22. Tablets & Special BaseTypes",
+            "# 23. Gold — Highlight by StackSize",
+            "# 24 Jewels — Highlight by BaseType",
+            "# 25 Breach Rings & Relics — Highlight Cyan",
+            "# 26 Flask Rules — Quality-Based Filtering",
+            "# 27 Charms — отображение по фазе прогресса",
+            "# 28 Quality and Sockets Rules",
+            "# 99 Final Suppression — Hide some Gear POE2 Last Version",
+            "# 29 Normal Item For 'Chance'",
+            "# 31 Gear Rules — Act Progression & Bow Focus",
+            "# 32 Gear Meta Show ALWAYS Filtering POE2 Last Version",
+            "# 33 Meta Bases — ItemLevel 81+",
+            "# Unknown currency",
+            ""
+        ]
+    },
+    "after": {
+
+    }
+}

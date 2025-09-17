@@ -3,11 +3,11 @@
     "General Currency": [
       {
         "name": "Mirror of Kalandra",
-        "price": 677.14
+        "price": 651
       },
       {
         "name": "Hinekora's Lock",
-        "price": 118.2
+        "price": 120.73
       }
     ]
   },
@@ -15,59 +15,59 @@
     "Socketables": [
       {
         "name": "Farrul's Rune of the Chase",
-        "price": 13.52
+        "price": 13.5
       },
       {
         "name": "Hedgewitch Assandra's Rune of Wisdom",
-        "price": 11.61
+        "price": 11.53
       },
       {
         "name": "Countess Seske's Rune of Archery",
-        "price": 11.45
+        "price": 11.19
       }
     ],
     "Talismans": [
       {
         "name": "Talisman of Sirrius",
-        "price": 16.45
+        "price": 16.05
       }
     ],
     "Omens": [
       {
         "name": "Omen of Chance",
-        "price": 13.24
+        "price": 12.92
       }
     ],
     "Reliquary Keys": [
       {
         "name": "The Arbiter's Reliquary Key",
-        "price": 14
+        "price": 13.66
       },
       {
         "name": "Zarokh's Reliquary Key: Against the Darkness",
-        "price": 13.84
+        "price": 13.51
       },
       {
         "name": "The Trialmaster's Reliquary Key",
-        "price": 11
+        "price": 10.73
       }
     ],
     "Lineage Support Gems": [
       {
         "name": "Dialla's Desire",
-        "price": 33.9
+        "price": 33.28
       },
       {
         "name": "Rakiata's Flow",
-        "price": 25.47
+        "price": 25.18
       },
       {
         "name": "Arjun's Medal",
-        "price": 12.44
+        "price": 12.29
       },
       {
         "name": "Uhtred's Augury",
-        "price": 12.28
+        "price": 11.86
       }
     ]
   },
@@ -75,11 +75,11 @@
     "General Currency": [
       {
         "name": "Perfect Exalted Orb",
-        "price": 2.3
+        "price": 2.28
       },
       {
         "name": "Perfect Chaos Orb",
-        "price": 1.78
+        "price": 1.61
       },
       {
         "name": "Divine Orb",
@@ -95,91 +95,91 @@
     "Talismans": [
       {
         "name": "Talisman of Ralakesh",
-        "price": 2.34
+        "price": 2.28
       }
     ],
     "Essences": [
       {
         "name": "Essence of Horror",
-        "price": 5.38
+        "price": 5.28
       },
       {
         "name": "Essence of Hysteria",
-        "price": 1.67
+        "price": 1.6
       }
     ],
     "Soul Cores": [
       {
         "name": "Soul Core of Jiquani",
-        "price": 1.56
+        "price": 1.52
       }
     ],
     "Omens": [
       {
         "name": "Omen of Sinistral Erasure",
-        "price": 3.66
+        "price": 3.57
       },
       {
         "name": "Omen of Sinistral Annulment",
-        "price": 3.54
+        "price": 3.45
       },
       {
         "name": "Omen of Light",
-        "price": 2.96
+        "price": 2.88
       },
       {
         "name": "Omen of Dextral Annulment",
-        "price": 2.6
+        "price": 2.54
       },
       {
         "name": "Omen of Dextral Erasure",
-        "price": 1.99
+        "price": 1.94
       },
       {
         "name": "Omen of Whittling",
-        "price": 1.34
+        "price": 1.31
       }
     ],
     "Reliquary Keys": [
       {
         "name": "Olroth's Reliquary Key",
-        "price": 5.74
+        "price": 5.6
       },
       {
         "name": "Tangmazu's Reliquary Key",
-        "price": 1.65
+        "price": 1.61
       }
     ],
     "Abyssal Bones": [
       {
         "name": "Ancient Collarbone",
-        "price": 3.7
+        "price": 3.61
       },
       {
         "name": "Ancient Jawbone",
-        "price": 2.52
+        "price": 2.46
       },
       {
         "name": "Ancient Rib",
-        "price": 1.47
+        "price": 1.43
       }
     ],
     "Lineage Support Gems": [
       {
         "name": "Uul-Netol's Embrace",
-        "price": 6.63
+        "price": 6.6
       },
       {
         "name": "Uhtred's Omen",
-        "price": 5.55
+        "price": 5.45
       },
       {
         "name": "Atalui's Bloodletting",
-        "price": 3.33
+        "price": 3.07
       },
       {
         "name": "Ratha's Assault",
-        "price": 2.68
+        "price": 2.66
       }
     ]
   },
@@ -187,35 +187,35 @@
     "Fragments": [
       {
         "name": "Tertiary Calamity Fragment",
-        "price": 0.86
+        "price": 0.84
       },
       {
         "name": "Primary Calamity Fragment",
-        "price": 0.72
+        "price": 0.71
       }
     ],
     "Socketables": [
       {
         "name": "Thane Leld's Rune of Spring",
-        "price": 0.55
+        "price": 0.53
       }
     ],
     "Omens": [
       {
         "name": "Omen of Sanctification",
-        "price": 0.8
+        "price": 0.78
       }
     ],
     "Reliquary Keys": [
       {
         "name": "Xesht's Reliquary Key",
-        "price": 0.63
+        "price": 0.61
       }
     ],
     "Gold Liquids": [
       {
         "name": "Concentrated Liquid Isolation",
-        "price": 0.6
+        "price": 0.58
       }
     ]
   },
@@ -223,7 +223,7 @@
     "General Currency": [
       {
         "name": "Fracturing Orb",
-        "price": 0.38
+        "price": 0.36
       },
       {
         "name": "Orb of Annulment",
@@ -231,7 +231,7 @@
       },
       {
         "name": "Perfect Jeweller's Orb",
-        "price": 0.18
+        "price": 0.17
       },
       {
         "name": "Orb of Chance",
@@ -241,15 +241,15 @@
     "Fragments": [
       {
         "name": "Ancient Crisis Fragment",
-        "price": 0.27
+        "price": 0.29
       },
       {
         "name": "Faded Crisis Fragment",
-        "price": 0.26
+        "price": 0.29
       },
       {
         "name": "Weathered Crisis Fragment",
-        "price": 0.2
+        "price": 0.24
       },
       {
         "name": "Deadly Fate",
@@ -261,17 +261,17 @@
       },
       {
         "name": "Victorious Fate",
-        "price": 0.1
+        "price": 0.11
       }
     ],
     "Socketables": [
       {
         "name": "Saqawal's Rune of the Sky",
-        "price": 0.28
+        "price": 0.3
       },
       {
         "name": "The Greatwolf's Rune of Willpower",
-        "price": 0.14
+        "price": 0.15
       },
       {
         "name": "Courtesan Mannan's Rune of Cruelty",
@@ -281,27 +281,27 @@
     "Talismans": [
       {
         "name": "Rabbit Talisman",
-        "price": 0.15
+        "price": 0.14
       }
     ],
     "Essences": [
       {
         "name": "Lesser Essence of Haste",
-        "price": 0.21
+        "price": 0.18
       },
       {
         "name": "Lesser Essence of Opulence",
-        "price": 0.19
+        "price": 0.16
       },
       {
         "name": "Perfect Essence of Battle",
-        "price": 0.15
+        "price": 0.14
       }
     ],
     "Soul Cores": [
       {
         "name": "Soul Core of Tacati",
-        "price": 0.32
+        "price": 0.31
       },
       {
         "name": "Soul Core of Quipolatl",
@@ -311,7 +311,7 @@
     "Omens": [
       {
         "name": "Omen of Homogenising Exaltation",
-        "price": 0.45
+        "price": 0.44
       },
       {
         "name": "Omen of Abyssal Echoes",
@@ -327,7 +327,7 @@
       },
       {
         "name": "Omen of Chaotic Rarity",
-        "price": 0.13
+        "price": 0.12
       },
       {
         "name": "Omen of Dextral Crystallisation",
@@ -337,13 +337,13 @@
     "Reliquary Keys": [
       {
         "name": "Ritualistic Reliquary Key",
-        "price": 0.18
+        "price": 0.17
       }
     ],
     "Lineage Support Gems": [
       {
         "name": "Ixchel's Torment",
-        "price": 0.18
+        "price": 0.19
       },
       {
         "name": "Esh's Radiance",
@@ -352,10 +352,6 @@
       {
         "name": "Rigwald's Ferocity",
         "price": 0.17
-      },
-      {
-        "name": "Uhtred's Exodus",
-        "price": 0.14
       }
     ],
     "Gold Liquids": [
@@ -386,14 +382,6 @@
     ],
     "Socketables": [
       {
-        "name": "The Greatwolf's Rune of Claws",
-        "price": 0.1
-      },
-      {
-        "name": "Greater Rune of Tithing",
-        "price": 0.09
-      },
-      {
         "name": "Saqawal's Rune of Memory",
         "price": 0.09
       },
@@ -402,11 +390,19 @@
         "price": 0.08
       },
       {
-        "name": "Storm Rune",
+        "name": "The Greatwolf's Rune of Claws",
+        "price": 0.08
+      },
+      {
+        "name": "Greater Rune of Tithing",
         "price": 0.08
       },
       {
         "name": "Iron Rune",
+        "price": 0.07
+      },
+      {
+        "name": "Storm Rune",
         "price": 0.07
       },
       {
@@ -438,11 +434,7 @@
         "price": 0.03
       },
       {
-        "name": "Craiceann's Rune of Recovery",
-        "price": 0.03
-      },
-      {
-        "name": "Thane Grannell's Rune of Mastery",
+        "name": "Lesser Adept Rune",
         "price": 0.03
       },
       {
@@ -450,31 +442,27 @@
         "price": 0.02
       },
       {
-        "name": "Thane Myrk's Rune of Summer",
+        "name": "Thane Grannell's Rune of Mastery",
         "price": 0.02
       },
       {
-        "name": "Lesser Adept Rune",
+        "name": "Farrul's Rune of the Hunt",
         "price": 0.02
       },
       {
         "name": "Glacial Rune",
-        "price": 0.01
+        "price": 0.02
       },
       {
-        "name": "Farrul's Rune of the Hunt",
-        "price": 0.01
-      },
-      {
-        "name": "Lesser Body Rune",
-        "price": 0.01
+        "name": "Thane Myrk's Rune of Summer",
+        "price": 0.02
       },
       {
         "name": "Resolve Rune",
         "price": 0.01
       },
       {
-        "name": "Greater Rune of Leadership",
+        "name": "Craiceann's Rune of Warding",
         "price": 0.01
       }
     ],
@@ -510,6 +498,10 @@
         "price": 0.08
       },
       {
+        "name": "Essence of Opulence",
+        "price": 0.06
+      },
+      {
         "name": "Essence of Delirium",
         "price": 0.06
       },
@@ -518,47 +510,23 @@
         "price": 0.06
       },
       {
-        "name": "Essence of Opulence",
-        "price": 0.06
-      },
-      {
-        "name": "Essence of the Body",
+        "name": "Lesser Essence of Ice",
         "price": 0.05
       },
       {
-        "name": "Lesser Essence of Enhancement",
+        "name": "Lesser Essence of Grounding",
         "price": 0.04
       },
       {
-        "name": "Lesser Essence of Insulation",
-        "price": 0.04
-      },
-      {
-        "name": "Lesser Essence of Ruin",
-        "price": 0.03
-      },
-      {
-        "name": "Essence of Grounding",
+        "name": "Essence of Haste",
         "price": 0.03
       },
       {
         "name": "Essence of Seeking",
-        "price": 0.02
+        "price": 0.03
       },
       {
         "name": "Greater Essence of Opulence",
-        "price": 0.02
-      },
-      {
-        "name": "Essence of Command",
-        "price": 0.02
-      },
-      {
-        "name": "Lesser Essence of Flames",
-        "price": 0.02
-      },
-      {
-        "name": "Lesser Essence of Sorcery",
         "price": 0.02
       },
       {
@@ -566,7 +534,19 @@
         "price": 0.02
       },
       {
+        "name": "Essence of Insanity",
+        "price": 0.02
+      },
+      {
+        "name": "Lesser Essence of Flames",
+        "price": 0.02
+      },
+      {
         "name": "Perfect Essence of Sorcery",
+        "price": 0.02
+      },
+      {
+        "name": "Lesser Essence of Ruin",
         "price": 0.02
       },
       {
@@ -574,7 +554,11 @@
         "price": 0.02
       },
       {
-        "name": "Essence of Insanity",
+        "name": "Lesser Essence of Alacrity",
+        "price": 0.02
+      },
+      {
+        "name": "Essence of Electricity",
         "price": 0.01
       },
       {
@@ -582,15 +566,7 @@
         "price": 0.01
       },
       {
-        "name": "Essence of Haste",
-        "price": 0.01
-      },
-      {
-        "name": "Lesser Essence of Electricity",
-        "price": 0.01
-      },
-      {
-        "name": "Essence of Electricity",
+        "name": "Essence of Insulation",
         "price": 0.01
       },
       {
@@ -598,30 +574,22 @@
         "price": 0.01
       },
       {
-        "name": "Essence of Insulation",
+        "name": "Essence of the Body",
         "price": 0.01
       },
       {
-        "name": "Lesser Essence of Alacrity",
+        "name": "Essence of Command",
         "price": 0.01
       },
       {
-        "name": "Essence of Alacrity",
-        "price": 0.01
-      },
-      {
-        "name": "Lesser Essence of Grounding",
-        "price": 0.01
-      },
-      {
-        "name": "Essence of Enhancement",
+        "name": "Perfect Essence of Opulence",
         "price": 0.01
       }
     ],
     "Soul Cores": [
       {
         "name": "Soul Core of Azcapa",
-        "price": 0.1
+        "price": 0.09
       },
       {
         "name": "Atmohua's Soul Core of Retreat",
@@ -661,11 +629,11 @@
       },
       {
         "name": "Soul Core of Topotante",
-        "price": 0.05
+        "price": 0.04
       },
       {
         "name": "Soul Core of Tzamoto",
-        "price": 0.05
+        "price": 0.04
       },
       {
         "name": "Soul Core of Xopec",
@@ -781,7 +749,7 @@
     "Reliquary Keys": [
       {
         "name": "Twilight Reliquary Key",
-        "price": 0.04
+        "price": 0.03
       }
     ],
     "Catalyst": [
@@ -814,19 +782,27 @@
     ],
     "Lineage Support Gems": [
       {
+        "name": "Uhtred's Exodus",
+        "price": 0.1
+      },
+      {
         "name": "Tul's Stillness",
-        "price": 0.09
+        "price": 0.1
       },
       {
         "name": "Brutus' Brain",
-        "price": 0.04
+        "price": 0.05
       },
       {
         "name": "Garukhan's Resolve",
         "price": 0.04
       },
       {
-        "name": "Arbiter's Ignition",
+        "name": "Piety's Mercy",
+        "price": 0.04
+      },
+      {
+        "name": "Ailith's Chimes",
         "price": 0.03
       },
       {
@@ -834,54 +810,38 @@
         "price": 0.03
       },
       {
-        "name": "Piety's Mercy",
-        "price": 0.03
+        "name": "Arbiter's Ignition",
+        "price": 0.02
       },
       {
-        "name": "Ailith's Chimes",
-        "price": 0.03
+        "name": "Xoph's Pyre",
+        "price": 0.02
+      },
+      {
+        "name": "Zarokh's Refrain",
+        "price": 0.02
       },
       {
         "name": "Doedre's Undoing",
         "price": 0.02
       },
       {
-        "name": "Kulemak's Dominion",
-        "price": 0.02
-      },
-      {
-        "name": "Xoph's Pyre",
-        "price": 0.01
-      },
-      {
-        "name": "Varashta's Blessing",
-        "price": 0.01
-      },
-      {
-        "name": "Tecrod's Revenge",
-        "price": 0.01
-      },
-      {
         "name": "Einhar's Beastrite",
         "price": 0.01
       },
       {
-        "name": "Zarokh's Refrain",
+        "name": "Ahn's Citadel",
         "price": 0.01
       },
       {
-        "name": "Vilenta's Propulsion",
-        "price": 0.01
-      },
-      {
-        "name": "Sione's Temper",
+        "name": "Kulemak's Dominion",
         "price": 0.01
       }
     ],
     "Gold Liquids": [
       {
         "name": "Concentrated Liquid Fear",
-        "price": 0.08
+        "price": 0.07
       },
       {
         "name": "Liquid Paranoia",
@@ -912,23 +872,7 @@
         "price": 0
       },
       {
-        "name": "Arcanist's Etcher",
-        "price": 0
-      },
-      {
         "name": "Greater Regal Orb",
-        "price": 0
-      },
-      {
-        "name": "Glassblower's Bauble",
-        "price": 0
-      },
-      {
-        "name": "Gemcutter's Prism",
-        "price": 0
-      },
-      {
-        "name": "Transmutation Shard",
         "price": 0
       },
       {
@@ -936,11 +880,23 @@
         "price": 0
       },
       {
-        "name": "Regal Orb",
+        "name": "Arcanist's Etcher",
         "price": 0
       },
       {
-        "name": "Perfect Orb of Transmutation",
+        "name": "Gemcutter's Prism",
+        "price": 0
+      },
+      {
+        "name": "Glassblower's Bauble",
+        "price": 0
+      },
+      {
+        "name": "Transmutation Shard",
+        "price": 0
+      },
+      {
+        "name": "Regal Orb",
         "price": 0
       },
       {
@@ -952,11 +908,15 @@
         "price": 0
       },
       {
-        "name": "Blacksmith's Whetstone",
+        "name": "Perfect Orb of Transmutation",
         "price": 0
       },
       {
         "name": "Artificer's Orb",
+        "price": 0
+      },
+      {
+        "name": "Blacksmith's Whetstone",
         "price": 0
       },
       {
@@ -992,15 +952,7 @@
     ],
     "Socketables": [
       {
-        "name": "Greater Rune of Nobility",
-        "price": 0.01
-      },
-      {
         "name": "Fenumus' Rune of Draining",
-        "price": 0.01
-      },
-      {
-        "name": "Lesser Glacial Rune",
         "price": 0.01
       },
       {
@@ -1008,12 +960,24 @@
         "price": 0.01
       },
       {
+        "name": "Greater Rune of Nobility",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Glacial Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Craiceann's Rune of Recovery",
+        "price": 0.01
+      },
+      {
         "name": "Lady Hestra's Rune of Winter",
         "price": 0.01
       },
       {
-        "name": "Craiceann's Rune of Warding",
-        "price": 0.01
+        "name": "Robust Rune",
+        "price": 0
       },
       {
         "name": "Lesser Inspiration Rune",
@@ -1024,7 +988,7 @@
         "price": 0
       },
       {
-        "name": "Lesser Rebirth Rune",
+        "name": "Greater Rune of Leadership",
         "price": 0
       },
       {
@@ -1036,7 +1000,7 @@
         "price": 0
       },
       {
-        "name": "Robust Rune",
+        "name": "Adept Rune",
         "price": 0
       },
       {
@@ -1044,7 +1008,11 @@
         "price": 0
       },
       {
-        "name": "Adept Rune",
+        "name": "Lesser Body Rune",
+        "price": 0
+      },
+      {
+        "name": "Lesser Rebirth Rune",
         "price": 0
       }
     ],
@@ -1088,7 +1056,15 @@
     ],
     "Essences": [
       {
-        "name": "Essence of Ruin",
+        "name": "Essence of Alacrity",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Sorcery",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Grounding",
         "price": 0.01
       },
       {
@@ -1096,7 +1072,15 @@
         "price": 0.01
       },
       {
-        "name": "Greater Essence of Haste",
+        "name": "Essence of Thawing",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of the Mind",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Enhancement",
         "price": 0.01
       },
       {
@@ -1104,11 +1088,23 @@
         "price": 0.01
       },
       {
-        "name": "Essence of Thawing",
+        "name": "Greater Essence of Haste",
         "price": 0.01
       },
       {
         "name": "Essence of Sorcery",
+        "price": 0.01
+      },
+      {
+        "name": "Greater Essence of Seeking",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Electricity",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Abrasion",
         "price": 0.01
       },
       {
@@ -1120,39 +1116,15 @@
         "price": 0.01
       },
       {
-        "name": "Greater Essence of Seeking",
-        "price": 0.01
-      },
-      {
-        "name": "Perfect Essence of Command",
-        "price": 0.01
-      },
-      {
-        "name": "Perfect Essence of Ice",
-        "price": 0.01
-      },
-      {
-        "name": "Perfect Essence of Seeking",
-        "price": 0
-      },
-      {
-        "name": "Greater Essence of Grounding",
-        "price": 0
-      },
-      {
         "name": "Essence of Flames",
         "price": 0
       },
       {
-        "name": "Lesser Essence of Ice",
+        "name": "Essence of Ruin",
         "price": 0
       },
       {
         "name": "Lesser Essence of the Infinite",
-        "price": 0
-      },
-      {
-        "name": "Lesser Essence of Abrasion",
         "price": 0
       },
       {
@@ -1161,10 +1133,6 @@
       },
       {
         "name": "Essence of Ice",
-        "price": 0
-      },
-      {
-        "name": "Essence of the Infinite",
         "price": 0
       },
       {
@@ -1180,35 +1148,11 @@
         "price": 0
       },
       {
+        "name": "Perfect Essence of Ice",
+        "price": 0
+      },
+      {
         "name": "Greater Essence of Abrasion",
-        "price": 0
-      },
-      {
-        "name": "Perfect Essence of the Mind",
-        "price": 0
-      },
-      {
-        "name": "Perfect Essence of Opulence",
-        "price": 0
-      },
-      {
-        "name": "Greater Essence of Thawing",
-        "price": 0
-      },
-      {
-        "name": "Perfect Essence of Alacrity",
-        "price": 0
-      },
-      {
-        "name": "Perfect Essence of Thawing",
-        "price": 0
-      },
-      {
-        "name": "Perfect Essence of Grounding",
-        "price": 0
-      },
-      {
-        "name": "Greater Essence of Insulation",
         "price": 0
       },
       {
@@ -1216,7 +1160,23 @@
         "price": 0
       },
       {
-        "name": "Perfect Essence of the Infinite",
+        "name": "Greater Essence of Grounding",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Thawing",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Alacrity",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of the Body",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Seeking",
         "price": 0
       },
       {
@@ -1224,11 +1184,47 @@
         "price": 0
       },
       {
+        "name": "Perfect Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Thawing",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Command",
+        "price": 0
+      },
+      {
+        "name": "Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Insulation",
+        "price": 0
+      },
+      {
         "name": "Lesser Essence of the Body",
         "price": 0
       },
       {
-        "name": "Perfect Essence of the Body",
+        "name": "Lesser Essence of Enhancement",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of Insulation",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Grounding",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Electricity",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Alacrity",
         "price": 0
       },
       {
@@ -1240,19 +1236,7 @@
         "price": 0
       },
       {
-        "name": "Greater Essence of Alacrity",
-        "price": 0
-      },
-      {
-        "name": "Greater Essence of Electricity",
-        "price": 0
-      },
-      {
         "name": "Greater Essence of Command",
-        "price": 0
-      },
-      {
-        "name": "Greater Essence of Enhancement",
         "price": 0
       },
       {
@@ -1261,6 +1245,10 @@
       },
       {
         "name": "Greater Essence of Battle",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Enhancement",
         "price": 0
       },
       {
@@ -1372,15 +1360,15 @@
         "price": 0
       },
       {
-        "name": "Xoph's Catalyst",
-        "price": 0
-      },
-      {
         "name": "Tul's Catalyst",
         "price": 0
       },
       {
-        "name": "Adaptive Catalyst",
+        "name": "Xoph's Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Carapace Catalyst",
         "price": 0
       },
       {
@@ -1388,7 +1376,7 @@
         "price": 0
       },
       {
-        "name": "Carapace Catalyst",
+        "name": "Adaptive Catalyst",
         "price": 0
       },
       {
@@ -1428,19 +1416,27 @@
     ],
     "Lineage Support Gems": [
       {
+        "name": "Tecrod's Revenge",
+        "price": 0.01
+      },
+      {
+        "name": "Sione's Temper",
+        "price": 0.01
+      },
+      {
+        "name": "Vilenta's Propulsion",
+        "price": 0.01
+      },
+      {
         "name": "Kaom's Madness",
         "price": 0.01
       },
       {
-        "name": "Ahn's Citadel",
+        "name": "Uruk's Smelting",
         "price": 0.01
       },
       {
-        "name": "Daresso's Passion",
-        "price": 0
-      },
-      {
-        "name": "Tawhoa's Tending",
+        "name": "Varashta's Blessing",
         "price": 0
       },
       {
@@ -1448,15 +1444,19 @@
         "price": 0
       },
       {
-        "name": "Uruk's Smelting",
+        "name": "Tawhoa's Tending",
         "price": 0
       },
       {
-        "name": "Arakaali's Lust",
+        "name": "Daresso's Passion",
         "price": 0
       },
       {
         "name": "Kurgal's Leash",
+        "price": 0
+      },
+      {
+        "name": "Arakaali's Lust",
         "price": 0
       },
       {
