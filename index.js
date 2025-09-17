@@ -1,118 +1,75 @@
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
+// Chalk — библиотека для цветного вывода в консоль
+import chalk from "chalk";
 
-const config = require('./config/config.json');
-const { league, endpoints, orderedCategories, tierThresholds } = require('./constants/meta');
+// projectRoot — корневая директория проекта, используется для сохранения файлов
+import { projectRoot } from "./logic/bootstrap.js";
 
-const fetchDivineOrbPrice = require('./core/fetchDivineOrbPrice');
-const fetchItems = require('./core/fetchItems');
-const getTier = require('./core/getTier');
-const getCategory = require('./core/getCategory');
-const formatBlock = require('./core/formatBlock');
-const generateSuppressionBlock = require('./core/generateSuppression');
-const compareVersions = require('./core/compareVersions');
+// selectLeague — интерактивный выбор лиги (например, "Rise of the Abyssal")
+import { selectLeague } from "./logic/leagueSelector.js";
 
-(async () => {
-  const divineOrbPrice = await fetchDivineOrbPrice();
+// fetchDivineOrbPrice — получает актуальную цену Divine Orb через API
+import fetchDivineOrbPrice from "./core/fetchDivineOrbPrice.js";
+
+// processAllItems — загружает все предметы, классифицирует их по тиру и категории
+import { processAllItems } from "./logic/processItems.js";
+
+// buildFilterBlocks — собирает текстовые блоки фильтра из классифицированных предметов
+import { buildFilterBlocks } from "./logic/buildFilterBlocks.js";
+
+// Функции для сохранения и загрузки промежуточных данных
+import {
+  saveFilter,         // Сохраняет финальный фильтр в файл
+  saveLastTiered,     // Сохраняет структуру tiered для аудита
+  loadLastTiered,     // Загружает предыдущую версию tiered для сравнения
+} from "./logic/saveOutput.js";
+
+// Отчёты и статистика по подавленным предметам и категориям
+import {
+  reportSuppressed,       // Выводит список дорогих подавленных предметов
+  reportCategoryStats,    // Статистика по количеству предметов в каждой категории
+  reportSuppressionStats, // Статистика по suppression-блокам
+} from "./logic/reportSummary.js";
+
+// compareVersions — сравнивает текущую и предыдущую версию tiered, показывает изменения
+import compareVersions from "./core/compareVersions.js";
+
+// Главная асинхронная функция — точка входа в генератор фильтра
+async function main() {
+  // Выбор лиги (может быть интерактивным или предустановленным)
+  const league = await selectLeague();
+
+  // Получаем цену Divine Orb — используется как эталон для расчёта цен всех предметов
+  const divineOrbPrice = await fetchDivineOrbPrice(league);
   console.log(`💰 1 Divine Orb ≈ ${divineOrbPrice.toFixed(2)} exalted`);
 
-  const tiered = {};
-  for (const tier of tierThresholds.map(t => t.name)) tiered[tier] = {};
+  // Загружаем все предметы, классифицируем по тиру и категории
+  const { tiered, expensiveSuppressed } = await processAllItems(
+    league,
+    divineOrbPrice
+  );
 
-  const expensiveSuppressed = [];
+  // Выводим предупреждение о дорогих подавленных предметах
+  reportSuppressed(expensiveSuppressed);
 
-  for (const endpoint of endpoints) {
-    const items = await fetchItems(endpoint);
-    console.log(`📦 ${endpoint}: получено ${items.length} предметов`);
+  // Загружаем предыдущую версию tiered для сравнения
+  const lastData = loadLastTiered(projectRoot);
 
-    for (const item of items) {
-      const baseType = item.itemMetadata?.base_type || item.text || item.name;
-      const price = item.currentPrice;
-      const priceInDiv = price / divineOrbPrice;
-      const category = getCategory(baseType, item.categoryApiId);
+  // Сохраняем текущую версию tiered для аудита
+  saveLastTiered(tiered, projectRoot);
 
-      const suppressed = config.categories[category]?.suppression?.baseTypes || [];
-      if (suppressed.includes(baseType) && priceInDiv >= 1) {
-        expensiveSuppressed.push({ baseType, priceInDiv, category });
-      }
+  // Генерируем текстовые блоки фильтра на основе tiered
+  const blocks = buildFilterBlocks(tiered);
 
-      if (!config.categories[category]) continue;
-      if (suppressed.includes(baseType)) continue;
+  // Сохраняем финальный фильтр в файл
+  saveFilter(blocks, projectRoot);
 
-      const tier = getTier(priceInDiv);
-      if (!tiered[tier][category]) tiered[tier][category] = [];
-      tiered[tier][category].push(baseType);
-    }
-  }
+  // Выводим статистику по категориям и suppression
+  reportCategoryStats(tiered);
+  reportSuppressionStats();
 
-  if (expensiveSuppressed.length) {
-    console.log(chalk.red.bold('\n🚨 ВНИМАНИЕ: подавленные BaseType дороже 1 exalted'));
-    expensiveSuppressed.forEach(({ baseType, priceInDiv, category }) => {
-      console.log(chalk.red(`– ${baseType} (${priceInDiv.toFixed(2)} div) в категории "${category}"`));
-    });
-  }
+  // Если есть предыдущая версия — сравниваем её с текущей
+  if (lastData) compareVersions(tiered, lastData);
+}
 
-  const lastDir = path.join(__dirname, 'data');
-  if (!fs.existsSync(lastDir)) fs.mkdirSync(lastDir, { recursive: true });
-
-  const lastPath = path.join(lastDir, 'last-filter.json');
-  const lastData = fs.existsSync(lastPath) ? JSON.parse(fs.readFileSync(lastPath)) : null;
-
-  fs.writeFileSync(lastPath, JSON.stringify(tiered, null, 2));
-
-  const blocks = [];
-
-  for (const category of orderedCategories) {
-    const categoryBlocks = [];
-
-    for (const tier of tierThresholds.map(t => t.name)) {
-      const baseTypes = tiered[tier]?.[category];
-      if (baseTypes?.length) {
-        categoryBlocks.push(formatBlock(baseTypes, category, tier));
-      }
-    }
-
-    const suppression = config.categories[category]?.suppression;
-    if (suppression?.baseTypes?.length) {
-      categoryBlocks.push(generateSuppressionBlock(category, suppression));
-    }
-
-    if (categoryBlocks.length) {
-      blocks.push(`###############################################`);
-      blocks.push(`## ${orderedCategories.indexOf(category) + 1}. ${category}${category === 'General Currency' ? ' — базовая валюта' : ''}`);
-      blocks.push(`###############################################`);
-      blocks.push(...categoryBlocks);
-    }
-  }
-
-  const outputDir = path.join(__dirname, 'output');
-  if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
-
-  const outputPath = path.join(outputDir, 'filter.txt');
-  fs.writeFileSync(outputPath, blocks.join('\n'));
-
-  console.log('\n✅ Фильтр обновлён и сохранён в /output/filter.txt');
-  console.log(`💰 Divine Orb используется как эталон: 1 div = ${divineOrbPrice.toFixed(2)} exalted`);
-
-  console.log('📁 Категории:');
-  orderedCategories.forEach((cat, i) => {
-    const count = Object.values(tiered).reduce((sum, tier) => {
-      return sum + (tier[cat]?.length || 0);
-    }, 0);
-    console.log(`  ${i + 1}. ${cat}: ${count} предметов`);
-  });
-
-  console.log('🧹 Suppression-блоки:');
-  orderedCategories.forEach(cat => {
-    const suppression = config.categories[cat]?.suppression?.baseTypes;
-    if (suppression?.length) {
-      console.log(`  ${cat}: ${suppression.length} подавленных`);
-    }
-  });
-
-  // 🔍 Сравнение с предыдущей версией
-  if (lastData) {
-    compareVersions(tiered, lastData);
-  }
-})();
+// Запускаем генератор фильтра
+main();

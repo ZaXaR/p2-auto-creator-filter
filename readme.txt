@@ -1,6 +1,14 @@
 poe2-filter/
+├── logic/
+│   ├── bootstrap.js              // Инициализация окружения (__dirname, пути)
+│   ├── leagueSelector.js         // Выбор лиги через inquirer
+│   ├── rocessItems.js           // Обработка предметов, категоризация, suppression
+│   ├── buildFilterBlocks.js      // Генерация блоков фильтра
+│   ├── saveOutput.js             // Сохранение фильтра и last-filter.json
+│   ├── reportSummary.js          // Вывод статистики suppression и категорий
 ├── config/
-│   └── config.json              # Стиль, suppression, классы
+│   ├── config.json           # категории, suppression, стили
+│   └── leagues.json          # список доступных лиг
 ├── core/
 │   ├── fetchItems.js            # Получение предметов с API
 │   ├── fetchDivineOrbPrice.js   # Получение цены Divine Orb

@@ -1,462 +1,1490 @@
 {
   "T0": {
     "General Currency": [
-      "Mirror of Kalandra"
+      {
+        "name": "Mirror of Kalandra",
+        "price": 677.14
+      },
+      {
+        "name": "Hinekora's Lock",
+        "price": 118.2
+      }
     ]
   },
   "T1": {
-    "General Currency": [
-      "Hinekora's Lock"
-    ],
     "Socketables": [
-      "Farrul's Rune of the Chase",
-      "Countess Seske's Rune of Archery",
-      "Hedgewitch Assandra's Rune of Wisdom"
+      {
+        "name": "Farrul's Rune of the Chase",
+        "price": 13.52
+      },
+      {
+        "name": "Hedgewitch Assandra's Rune of Wisdom",
+        "price": 11.61
+      },
+      {
+        "name": "Countess Seske's Rune of Archery",
+        "price": 11.45
+      }
     ],
     "Talismans": [
-      "Talisman of Sirrius"
+      {
+        "name": "Talisman of Sirrius",
+        "price": 16.45
+      }
     ],
     "Omens": [
-      "Omen of Chance"
+      {
+        "name": "Omen of Chance",
+        "price": 13.24
+      }
     ],
     "Reliquary Keys": [
-      "Zarokh's Reliquary Key: Against the Darkness"
+      {
+        "name": "The Arbiter's Reliquary Key",
+        "price": 14
+      },
+      {
+        "name": "Zarokh's Reliquary Key: Against the Darkness",
+        "price": 13.84
+      },
+      {
+        "name": "The Trialmaster's Reliquary Key",
+        "price": 11
+      }
     ],
     "Lineage Support Gems": [
-      "Dialla's Desire",
-      "Rakiata's Flow",
-      "Arjun's Medal"
+      {
+        "name": "Dialla's Desire",
+        "price": 33.9
+      },
+      {
+        "name": "Rakiata's Flow",
+        "price": 25.47
+      },
+      {
+        "name": "Arjun's Medal",
+        "price": 12.44
+      },
+      {
+        "name": "Uhtred's Augury",
+        "price": 12.28
+      }
     ]
   },
   "T2": {
     "General Currency": [
-      "Perfect Exalted Orb",
-      "Perfect Chaos Orb",
-      "Divine Orb"
+      {
+        "name": "Perfect Exalted Orb",
+        "price": 2.3
+      },
+      {
+        "name": "Perfect Chaos Orb",
+        "price": 1.78
+      },
+      {
+        "name": "Divine Orb",
+        "price": 1
+      }
+    ],
+    "Fragments": [
+      {
+        "name": "Secondary Calamity Fragment",
+        "price": 1.26
+      }
     ],
     "Talismans": [
-      "Talisman of Ralakesh"
+      {
+        "name": "Talisman of Ralakesh",
+        "price": 2.34
+      }
     ],
     "Essences": [
-      "Essence of Horror",
-      "Essence of Hysteria"
+      {
+        "name": "Essence of Horror",
+        "price": 5.38
+      },
+      {
+        "name": "Essence of Hysteria",
+        "price": 1.67
+      }
     ],
     "Soul Cores": [
-      "Soul Core of Jiquani"
+      {
+        "name": "Soul Core of Jiquani",
+        "price": 1.56
+      }
     ],
     "Omens": [
-      "Omen of Sinistral Annulment",
-      "Omen of Sinistral Erasure",
-      "Omen of Dextral Annulment",
-      "Omen of Light",
-      "Omen of Dextral Erasure",
-      "Omen of Whittling"
+      {
+        "name": "Omen of Sinistral Erasure",
+        "price": 3.66
+      },
+      {
+        "name": "Omen of Sinistral Annulment",
+        "price": 3.54
+      },
+      {
+        "name": "Omen of Light",
+        "price": 2.96
+      },
+      {
+        "name": "Omen of Dextral Annulment",
+        "price": 2.6
+      },
+      {
+        "name": "Omen of Dextral Erasure",
+        "price": 1.99
+      },
+      {
+        "name": "Omen of Whittling",
+        "price": 1.34
+      }
     ],
     "Reliquary Keys": [
-      "The Arbiter's Reliquary Key",
-      "The Trialmaster's Reliquary Key",
-      "Olroth's Reliquary Key",
-      "Tangmazu's Reliquary Key"
+      {
+        "name": "Olroth's Reliquary Key",
+        "price": 5.74
+      },
+      {
+        "name": "Tangmazu's Reliquary Key",
+        "price": 1.65
+      }
     ],
     "Abyssal Bones": [
-      "Ancient Collarbone",
-      "Ancient Jawbone",
-      "Ancient Rib"
+      {
+        "name": "Ancient Collarbone",
+        "price": 3.7
+      },
+      {
+        "name": "Ancient Jawbone",
+        "price": 2.52
+      },
+      {
+        "name": "Ancient Rib",
+        "price": 1.47
+      }
     ],
     "Lineage Support Gems": [
-      "Uul-Netol's Embrace",
-      "Uhtred's Augury",
-      "Uhtred's Omen",
-      "Atalui's Bloodletting",
-      "Ratha's Assault"
+      {
+        "name": "Uul-Netol's Embrace",
+        "price": 6.63
+      },
+      {
+        "name": "Uhtred's Omen",
+        "price": 5.55
+      },
+      {
+        "name": "Atalui's Bloodletting",
+        "price": 3.33
+      },
+      {
+        "name": "Ratha's Assault",
+        "price": 2.68
+      }
     ]
   },
   "T3": {
     "Fragments": [
-      "Secondary Calamity Fragment",
-      "Tertiary Calamity Fragment",
-      "Primary Calamity Fragment"
+      {
+        "name": "Tertiary Calamity Fragment",
+        "price": 0.86
+      },
+      {
+        "name": "Primary Calamity Fragment",
+        "price": 0.72
+      }
     ],
     "Socketables": [
-      "Thane Leld's Rune of Spring"
+      {
+        "name": "Thane Leld's Rune of Spring",
+        "price": 0.55
+      }
     ],
     "Omens": [
-      "Omen of Homogenising Exaltation",
-      "Omen of Sanctification"
+      {
+        "name": "Omen of Sanctification",
+        "price": 0.8
+      }
+    ],
+    "Reliquary Keys": [
+      {
+        "name": "Xesht's Reliquary Key",
+        "price": 0.63
+      }
     ],
     "Gold Liquids": [
-      "Concentrated Liquid Isolation"
+      {
+        "name": "Concentrated Liquid Isolation",
+        "price": 0.6
+      }
     ]
   },
   "T4": {
     "General Currency": [
-      "Orb of Annulment",
-      "Fracturing Orb",
-      "Perfect Jeweller's Orb"
+      {
+        "name": "Fracturing Orb",
+        "price": 0.38
+      },
+      {
+        "name": "Orb of Annulment",
+        "price": 0.33
+      },
+      {
+        "name": "Perfect Jeweller's Orb",
+        "price": 0.18
+      },
+      {
+        "name": "Orb of Chance",
+        "price": 0.1
+      }
     ],
     "Fragments": [
-      "Ancient Crisis Fragment",
-      "Faded Crisis Fragment",
-      "Weathered Crisis Fragment",
-      "Deadly Fate",
-      "Victorious Fate",
-      "Cowardly Fate"
+      {
+        "name": "Ancient Crisis Fragment",
+        "price": 0.27
+      },
+      {
+        "name": "Faded Crisis Fragment",
+        "price": 0.26
+      },
+      {
+        "name": "Weathered Crisis Fragment",
+        "price": 0.2
+      },
+      {
+        "name": "Deadly Fate",
+        "price": 0.13
+      },
+      {
+        "name": "Cowardly Fate",
+        "price": 0.12
+      },
+      {
+        "name": "Victorious Fate",
+        "price": 0.1
+      }
     ],
     "Socketables": [
-      "Saqawal's Rune of the Sky",
-      "The Greatwolf's Rune of Willpower",
-      "Courtesan Mannan's Rune of Cruelty",
-      "Saqawal's Rune of Memory",
-      "Thane Girt's Rune of Wildness",
-      "Iron Rune",
-      "The Greatwolf's Rune of Claws"
+      {
+        "name": "Saqawal's Rune of the Sky",
+        "price": 0.28
+      },
+      {
+        "name": "The Greatwolf's Rune of Willpower",
+        "price": 0.14
+      },
+      {
+        "name": "Courtesan Mannan's Rune of Cruelty",
+        "price": 0.1
+      }
     ],
     "Talismans": [
-      "Rabbit Talisman"
+      {
+        "name": "Rabbit Talisman",
+        "price": 0.15
+      }
     ],
     "Essences": [
-      "Perfect Essence of Battle"
+      {
+        "name": "Lesser Essence of Haste",
+        "price": 0.21
+      },
+      {
+        "name": "Lesser Essence of Opulence",
+        "price": 0.19
+      },
+      {
+        "name": "Perfect Essence of Battle",
+        "price": 0.15
+      }
     ],
     "Soul Cores": [
-      "Soul Core of Tacati",
-      "Soul Core of Quipolatl",
-      "Atmohua's Soul Core of Retreat",
-      "Soul Core of Azcapa"
+      {
+        "name": "Soul Core of Tacati",
+        "price": 0.32
+      },
+      {
+        "name": "Soul Core of Quipolatl",
+        "price": 0.12
+      }
     ],
     "Omens": [
-      "Omen of Abyssal Echoes",
-      "Omen of Sinistral Crystallisation",
-      "Omen of Recombination",
-      "Omen of Dextral Crystallisation",
-      "Omen of Chaotic Rarity"
+      {
+        "name": "Omen of Homogenising Exaltation",
+        "price": 0.45
+      },
+      {
+        "name": "Omen of Abyssal Echoes",
+        "price": 0.3
+      },
+      {
+        "name": "Omen of Recombination",
+        "price": 0.18
+      },
+      {
+        "name": "Omen of Sinistral Crystallisation",
+        "price": 0.17
+      },
+      {
+        "name": "Omen of Chaotic Rarity",
+        "price": 0.13
+      },
+      {
+        "name": "Omen of Dextral Crystallisation",
+        "price": 0.12
+      }
     ],
     "Reliquary Keys": [
-      "Xesht's Reliquary Key",
-      "Ritualistic Reliquary Key"
+      {
+        "name": "Ritualistic Reliquary Key",
+        "price": 0.18
+      }
     ],
     "Lineage Support Gems": [
-      "Esh's Radiance",
-      "Ixchel's Torment",
-      "Tul's Stillness",
-      "Rigwald's Ferocity",
-      "Uhtred's Exodus"
+      {
+        "name": "Ixchel's Torment",
+        "price": 0.18
+      },
+      {
+        "name": "Esh's Radiance",
+        "price": 0.18
+      },
+      {
+        "name": "Rigwald's Ferocity",
+        "price": 0.17
+      },
+      {
+        "name": "Uhtred's Exodus",
+        "price": 0.14
+      }
     ],
     "Gold Liquids": [
-      "Concentrated Liquid Suffering"
+      {
+        "name": "Concentrated Liquid Suffering",
+        "price": 0.18
+      }
     ]
   },
   "T5": {
     "General Currency": [
-      "Orb of Chance",
-      "Perfect Regal Orb",
-      "Greater Chaos Orb",
-      "Chaos Orb",
-      "Greater Exalted Orb"
+      {
+        "name": "Greater Chaos Orb",
+        "price": 0.09
+      },
+      {
+        "name": "Perfect Regal Orb",
+        "price": 0.07
+      },
+      {
+        "name": "Chaos Orb",
+        "price": 0.03
+      },
+      {
+        "name": "Greater Exalted Orb",
+        "price": 0.01
+      }
     ],
     "Socketables": [
-      "Greater Rune of Tithing",
-      "Lesser Storm Rune",
-      "Storm Rune",
-      "Farrul's Rune of Grace",
-      "Lesser Iron Rune",
-      "Thane Grannell's Rune of Mastery",
-      "Greater Rune of Nobility",
-      "Fenumus' Rune of Agony",
-      "Thane Myrk's Rune of Summer",
-      "Fenumus' Rune of Spinning",
-      "Craiceann's Rune of Recovery",
-      "Greater Rune of Alacrity",
-      "Glacial Rune",
-      "Greater Rune of Leadership",
-      "Craiceann's Rune of Warding",
-      "Vision Rune",
-      "Fenumus' Rune of Draining",
-      "Lesser Glacial Rune",
-      "Desert Rune",
-      "Farrul's Rune of the Hunt"
+      {
+        "name": "The Greatwolf's Rune of Claws",
+        "price": 0.1
+      },
+      {
+        "name": "Greater Rune of Tithing",
+        "price": 0.09
+      },
+      {
+        "name": "Saqawal's Rune of Memory",
+        "price": 0.09
+      },
+      {
+        "name": "Rebirth Rune",
+        "price": 0.08
+      },
+      {
+        "name": "Storm Rune",
+        "price": 0.08
+      },
+      {
+        "name": "Iron Rune",
+        "price": 0.07
+      },
+      {
+        "name": "Lesser Storm Rune",
+        "price": 0.07
+      },
+      {
+        "name": "Thane Girt's Rune of Wildness",
+        "price": 0.06
+      },
+      {
+        "name": "Fenumus' Rune of Spinning",
+        "price": 0.05
+      },
+      {
+        "name": "Farrul's Rune of Grace",
+        "price": 0.04
+      },
+      {
+        "name": "Lesser Iron Rune",
+        "price": 0.04
+      },
+      {
+        "name": "Greater Rune of Alacrity",
+        "price": 0.03
+      },
+      {
+        "name": "Vision Rune",
+        "price": 0.03
+      },
+      {
+        "name": "Craiceann's Rune of Recovery",
+        "price": 0.03
+      },
+      {
+        "name": "Thane Grannell's Rune of Mastery",
+        "price": 0.03
+      },
+      {
+        "name": "Fenumus' Rune of Agony",
+        "price": 0.02
+      },
+      {
+        "name": "Thane Myrk's Rune of Summer",
+        "price": 0.02
+      },
+      {
+        "name": "Lesser Adept Rune",
+        "price": 0.02
+      },
+      {
+        "name": "Glacial Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Farrul's Rune of the Hunt",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Body Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Resolve Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Greater Rune of Leadership",
+        "price": 0.01
+      }
     ],
     "Talismans": [
-      "Talisman of Egrin",
-      "Talisman of Eeshta",
-      "Talisman of Thruldana",
-      "Fox Talisman",
-      "Primate Talisman",
-      "Bear Talisman",
-      "Boar Talisman",
-      "Ox Talisman",
-      "Stag Talisman",
-      "Cat Talisman",
-      "Talisman of Maxarius",
-      "Talisman of Grold"
+      {
+        "name": "Talisman of Thruldana",
+        "price": 0.05
+      },
+      {
+        "name": "Talisman of Egrin",
+        "price": 0.04
+      },
+      {
+        "name": "Talisman of Eeshta",
+        "price": 0.03
+      },
+      {
+        "name": "Fox Talisman",
+        "price": 0.03
+      },
+      {
+        "name": "Primate Talisman",
+        "price": 0.02
+      },
+      {
+        "name": "Bear Talisman",
+        "price": 0.01
+      }
     ],
     "Essences": [
-      "Perfect Essence of Haste",
-      "Essence of Delirium",
-      "Lesser Essence of Enhancement",
-      "Lesser Essence of Opulence",
-      "Essence of Haste",
-      "Essence of Abrasion",
-      "Essence of Opulence",
-      "Lesser Essence of Ruin",
-      "Essence of the Abyss",
-      "Essence of Enhancement",
-      "Lesser Essence of Electricity",
-      "Lesser Essence of Insulation",
-      "Lesser Essence of Grounding",
-      "Essence of the Infinite",
-      "Greater Essence of Opulence",
-      "Essence of Insanity",
-      "Essence of the Body",
-      "Perfect Essence of Sorcery",
-      "Essence of Electricity",
-      "Greater Essence of Ruin",
-      "Essence of Command",
-      "Lesser Essence of Command",
-      "Perfect Essence of Electricity",
-      "Essence of Alacrity",
-      "Essence of Seeking",
-      "Lesser Essence of Abrasion",
-      "Essence of Sorcery",
-      "Lesser Essence of the Body"
+      {
+        "name": "Perfect Essence of Haste",
+        "price": 0.08
+      },
+      {
+        "name": "Essence of Delirium",
+        "price": 0.06
+      },
+      {
+        "name": "Essence of the Abyss",
+        "price": 0.06
+      },
+      {
+        "name": "Essence of Opulence",
+        "price": 0.06
+      },
+      {
+        "name": "Essence of the Body",
+        "price": 0.05
+      },
+      {
+        "name": "Lesser Essence of Enhancement",
+        "price": 0.04
+      },
+      {
+        "name": "Lesser Essence of Insulation",
+        "price": 0.04
+      },
+      {
+        "name": "Lesser Essence of Ruin",
+        "price": 0.03
+      },
+      {
+        "name": "Essence of Grounding",
+        "price": 0.03
+      },
+      {
+        "name": "Essence of Seeking",
+        "price": 0.02
+      },
+      {
+        "name": "Greater Essence of Opulence",
+        "price": 0.02
+      },
+      {
+        "name": "Essence of Command",
+        "price": 0.02
+      },
+      {
+        "name": "Lesser Essence of Flames",
+        "price": 0.02
+      },
+      {
+        "name": "Lesser Essence of Sorcery",
+        "price": 0.02
+      },
+      {
+        "name": "Essence of Abrasion",
+        "price": 0.02
+      },
+      {
+        "name": "Perfect Essence of Sorcery",
+        "price": 0.02
+      },
+      {
+        "name": "Greater Essence of Ruin",
+        "price": 0.02
+      },
+      {
+        "name": "Essence of Insanity",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Command",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Haste",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Electricity",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Electricity",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Electricity",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Insulation",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Alacrity",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Alacrity",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Grounding",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Enhancement",
+        "price": 0.01
+      }
     ],
     "Soul Cores": [
-      "Soul Core of Citaqualotl",
-      "Estazunti's Soul Core of Convalescence",
-      "Soul Core of Zantipi",
-      "Soul Core of Zalatl",
-      "Soul Core of Topotante",
-      "Zalatl's Soul Core of Insulation",
-      "Soul Core of Ticaba",
-      "Soul Core of Atmohua",
-      "Soul Core of Cholotl",
-      "Soul Core of Opiloti",
-      "Opiloti's Soul Core of Assault",
-      "Soul Core of Puhuarte",
-      "Soul Core of Tzamoto",
-      "Soul Core of Xopec",
-      "Tzamoto's Soul Core of Ferocity",
-      "Topotante's Soul Core of Dampening",
-      "Tacati's Soul Core of Affliction",
-      "Cholotl's Soul Core of War",
-      "Xopec's Soul Core of Power",
-      "Quipolatl's Soul Core of Flow",
-      "Guatelitzi's Soul Core of Endurance"
+      {
+        "name": "Soul Core of Azcapa",
+        "price": 0.1
+      },
+      {
+        "name": "Atmohua's Soul Core of Retreat",
+        "price": 0.09
+      },
+      {
+        "name": "Soul Core of Zalatl",
+        "price": 0.09
+      },
+      {
+        "name": "Soul Core of Citaqualotl",
+        "price": 0.08
+      },
+      {
+        "name": "Soul Core of Zantipi",
+        "price": 0.05
+      },
+      {
+        "name": "Estazunti's Soul Core of Convalescence",
+        "price": 0.05
+      },
+      {
+        "name": "Tzamoto's Soul Core of Ferocity",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Ticaba",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Cholotl",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Opiloti",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Topotante",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Tzamoto",
+        "price": 0.05
+      },
+      {
+        "name": "Soul Core of Xopec",
+        "price": 0.04
+      },
+      {
+        "name": "Soul Core of Puhuarte",
+        "price": 0.04
+      },
+      {
+        "name": "Soul Core of Atmohua",
+        "price": 0.04
+      },
+      {
+        "name": "Topotante's Soul Core of Dampening",
+        "price": 0.03
+      },
+      {
+        "name": "Guatelitzi's Soul Core of Endurance",
+        "price": 0.02
+      },
+      {
+        "name": "Opiloti's Soul Core of Assault",
+        "price": 0.02
+      },
+      {
+        "name": "Zalatl's Soul Core of Insulation",
+        "price": 0.02
+      },
+      {
+        "name": "Uromoti's Soul Core of Attenuation",
+        "price": 0.02
+      },
+      {
+        "name": "Tacati's Soul Core of Affliction",
+        "price": 0.02
+      },
+      {
+        "name": "Cholotl's Soul Core of War",
+        "price": 0.01
+      }
     ],
     "Omens": [
-      "Omen of Amelioration",
-      "Omen of Secret Compartments",
-      "Omen of Corruption",
-      "Omen of the Hunt",
-      "Omen of Sinistral Necromancy",
-      "Omen of the Ancients",
-      "Omen of Homogenising Coronation",
-      "Omen of the Blessed",
-      "Omen of Reinforcements",
-      "Omen of Chaotic Quantity",
-      "Omen of Putrefaction",
-      "Omen of Dextral Exaltation",
-      "Omen of Catalysing Exaltation",
-      "Omen of Sinistral Exaltation",
-      "Omen of Bartering",
-      "Omen of Answered Prayers",
-      "Omen of Chaotic Monsters"
+      {
+        "name": "Omen of Secret Compartments",
+        "price": 0.09
+      },
+      {
+        "name": "Omen of the Hunt",
+        "price": 0.08
+      },
+      {
+        "name": "Omen of Amelioration",
+        "price": 0.05
+      },
+      {
+        "name": "Omen of Sinistral Necromancy",
+        "price": 0.04
+      },
+      {
+        "name": "Omen of Corruption",
+        "price": 0.03
+      },
+      {
+        "name": "Omen of Homogenising Coronation",
+        "price": 0.03
+      },
+      {
+        "name": "Omen of Reinforcements",
+        "price": 0.03
+      },
+      {
+        "name": "Omen of the Ancients",
+        "price": 0.03
+      },
+      {
+        "name": "Omen of Dextral Exaltation",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of Catalysing Exaltation",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of Bartering",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of Chaotic Quantity",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of Answered Prayers",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of the Blessed",
+        "price": 0.02
+      },
+      {
+        "name": "Omen of Putrefaction",
+        "price": 0.01
+      },
+      {
+        "name": "Omen of Sinistral Exaltation",
+        "price": 0.01
+      },
+      {
+        "name": "Omen of Chaotic Monsters",
+        "price": 0.01
+      }
     ],
     "Reliquary Keys": [
-      "Twilight Reliquary Key"
+      {
+        "name": "Twilight Reliquary Key",
+        "price": 0.04
+      }
     ],
     "Catalyst": [
-      "Reaver Catalyst",
-      "Esh's Catalyst"
+      {
+        "name": "Reaver Catalyst",
+        "price": 0.03
+      },
+      {
+        "name": "Esh's Catalyst",
+        "price": 0.02
+      }
     ],
     "Abyssal Bones": [
-      "Kulemak's Invitation",
-      "Preserved Collarbone",
-      "Preserved Cranium",
-      "Preserved Vertebrae"
+      {
+        "name": "Kulemak's Invitation",
+        "price": 0.07
+      },
+      {
+        "name": "Preserved Collarbone",
+        "price": 0.07
+      },
+      {
+        "name": "Preserved Cranium",
+        "price": 0.05
+      },
+      {
+        "name": "Preserved Vertebrae",
+        "price": 0.01
+      }
     ],
     "Lineage Support Gems": [
-      "Brutus' Brain",
-      "Paquate's Pact",
-      "Garukhan's Resolve",
-      "Atziri's Allure",
-      "Xoph's Pyre",
-      "Ailith's Chimes",
-      "Arbiter's Ignition",
-      "Ahn's Citadel",
-      "Piety's Mercy",
-      "Einhar's Beastrite",
-      "Zarokh's Refrain",
-      "Kaom's Madness",
-      "Vilenta's Propulsion",
-      "Tawhoa's Tending",
-      "Tecrod's Revenge",
-      "Doedre's Undoing"
+      {
+        "name": "Tul's Stillness",
+        "price": 0.09
+      },
+      {
+        "name": "Brutus' Brain",
+        "price": 0.04
+      },
+      {
+        "name": "Garukhan's Resolve",
+        "price": 0.04
+      },
+      {
+        "name": "Arbiter's Ignition",
+        "price": 0.03
+      },
+      {
+        "name": "Atziri's Allure",
+        "price": 0.03
+      },
+      {
+        "name": "Piety's Mercy",
+        "price": 0.03
+      },
+      {
+        "name": "Ailith's Chimes",
+        "price": 0.03
+      },
+      {
+        "name": "Doedre's Undoing",
+        "price": 0.02
+      },
+      {
+        "name": "Kulemak's Dominion",
+        "price": 0.02
+      },
+      {
+        "name": "Xoph's Pyre",
+        "price": 0.01
+      },
+      {
+        "name": "Varashta's Blessing",
+        "price": 0.01
+      },
+      {
+        "name": "Tecrod's Revenge",
+        "price": 0.01
+      },
+      {
+        "name": "Einhar's Beastrite",
+        "price": 0.01
+      },
+      {
+        "name": "Zarokh's Refrain",
+        "price": 0.01
+      },
+      {
+        "name": "Vilenta's Propulsion",
+        "price": 0.01
+      },
+      {
+        "name": "Sione's Temper",
+        "price": 0.01
+      }
     ],
     "Gold Liquids": [
-      "Concentrated Liquid Fear",
-      "Liquid Paranoia",
-      "Liquid Despair",
-      "Diluted Liquid Greed"
+      {
+        "name": "Concentrated Liquid Fear",
+        "price": 0.08
+      },
+      {
+        "name": "Liquid Paranoia",
+        "price": 0.02
+      },
+      {
+        "name": "Liquid Despair",
+        "price": 0.02
+      }
     ]
   },
   "T6": {
     "General Currency": [
-      "Perfect Orb of Augmentation",
-      "Chance Shard",
-      "Exalted Orb",
-      "Vaal Orb",
-      "Greater Regal Orb",
-      "Gemcutter's Prism",
-      "Transmutation Shard",
-      "Glassblower's Bauble",
-      "Greater Jeweller's Orb",
-      "Perfect Orb of Transmutation",
-      "Arcanist's Etcher",
-      "Armourer's Scrap",
-      "Regal Orb",
-      "Artificer's Shard",
-      "Blacksmith's Whetstone",
-      "Regal Shard",
-      "Artificer's Orb",
-      "Greater Orb of Augmentation",
-      "Orb of Alchemy",
-      "Greater Orb of Transmutation"
+      {
+        "name": "Chance Shard",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Orb of Augmentation",
+        "price": 0.01
+      },
+      {
+        "name": "Exalted Orb",
+        "price": 0
+      },
+      {
+        "name": "Vaal Orb",
+        "price": 0
+      },
+      {
+        "name": "Arcanist's Etcher",
+        "price": 0
+      },
+      {
+        "name": "Greater Regal Orb",
+        "price": 0
+      },
+      {
+        "name": "Glassblower's Bauble",
+        "price": 0
+      },
+      {
+        "name": "Gemcutter's Prism",
+        "price": 0
+      },
+      {
+        "name": "Transmutation Shard",
+        "price": 0
+      },
+      {
+        "name": "Greater Jeweller's Orb",
+        "price": 0
+      },
+      {
+        "name": "Regal Orb",
+        "price": 0
+      },
+      {
+        "name": "Perfect Orb of Transmutation",
+        "price": 0
+      },
+      {
+        "name": "Armourer's Scrap",
+        "price": 0
+      },
+      {
+        "name": "Artificer's Shard",
+        "price": 0
+      },
+      {
+        "name": "Blacksmith's Whetstone",
+        "price": 0
+      },
+      {
+        "name": "Artificer's Orb",
+        "price": 0
+      },
+      {
+        "name": "Regal Shard",
+        "price": 0
+      },
+      {
+        "name": "Greater Orb of Augmentation",
+        "price": 0
+      },
+      {
+        "name": "Orb of Alchemy",
+        "price": 0
+      },
+      {
+        "name": "Greater Orb of Transmutation",
+        "price": 0
+      }
     ],
     "Fragments": [
-      "Runic Splinter",
-      "Simulacrum Splinter",
-      "Breach Splinter"
+      {
+        "name": "Runic Splinter",
+        "price": 0.01
+      },
+      {
+        "name": "Simulacrum Splinter",
+        "price": 0
+      },
+      {
+        "name": "Breach Splinter",
+        "price": 0
+      }
     ],
     "Socketables": [
-      "Lesser Rebirth Rune",
-      "Body Rune",
-      "Lady Hestra's Rune of Winter",
-      "Lesser Body Rune",
-      "Robust Rune",
-      "Greater Iron Rune",
-      "Lesser Inspiration Rune",
-      "Mind Rune",
-      "Adept Rune",
-      "Resolve Rune",
-      "Lesser Vision Rune",
-      "Lesser Adept Rune",
-      "Rebirth Rune"
+      {
+        "name": "Greater Rune of Nobility",
+        "price": 0.01
+      },
+      {
+        "name": "Fenumus' Rune of Draining",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Glacial Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Desert Rune",
+        "price": 0.01
+      },
+      {
+        "name": "Lady Hestra's Rune of Winter",
+        "price": 0.01
+      },
+      {
+        "name": "Craiceann's Rune of Warding",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Inspiration Rune",
+        "price": 0
+      },
+      {
+        "name": "Lesser Vision Rune",
+        "price": 0
+      },
+      {
+        "name": "Lesser Rebirth Rune",
+        "price": 0
+      },
+      {
+        "name": "Body Rune",
+        "price": 0
+      },
+      {
+        "name": "Mind Rune",
+        "price": 0
+      },
+      {
+        "name": "Robust Rune",
+        "price": 0
+      },
+      {
+        "name": "Greater Iron Rune",
+        "price": 0
+      },
+      {
+        "name": "Adept Rune",
+        "price": 0
+      }
     ],
     "Talismans": [
-      "Serpent Talisman",
-      "Owl Talisman",
-      "Wolf Talisman"
+      {
+        "name": "Owl Talisman",
+        "price": 0.01
+      },
+      {
+        "name": "Serpent Talisman",
+        "price": 0.01
+      },
+      {
+        "name": "Ox Talisman",
+        "price": 0.01
+      },
+      {
+        "name": "Cat Talisman",
+        "price": 0.01
+      },
+      {
+        "name": "Talisman of Grold",
+        "price": 0.01
+      },
+      {
+        "name": "Talisman of Maxarius",
+        "price": 0
+      },
+      {
+        "name": "Boar Talisman",
+        "price": 0
+      },
+      {
+        "name": "Stag Talisman",
+        "price": 0
+      },
+      {
+        "name": "Wolf Talisman",
+        "price": 0
+      }
     ],
     "Essences": [
-      "Essence of Insulation",
-      "Greater Essence of Haste",
-      "Essence of Thawing",
-      "Essence of Battle",
-      "Perfect Essence of Command",
-      "Essence of Grounding",
-      "Perfect Essence of Enhancement",
-      "Essence of Ruin",
-      "Lesser Essence of Battle",
-      "Lesser Essence of Ice",
-      "Lesser Essence of Haste",
-      "Lesser Essence of the Mind",
-      "Lesser Essence of Thawing",
-      "Lesser Essence of Alacrity",
-      "Lesser Essence of Seeking",
-      "Essence of the Mind",
-      "Perfect Essence of Ruin",
-      "Perfect Essence of Abrasion",
-      "Perfect Essence of Ice",
-      "Greater Essence of Seeking",
-      "Perfect Essence of Seeking",
-      "Greater Essence of Abrasion",
-      "Greater Essence of Grounding",
-      "Perfect Essence of Flames",
-      "Perfect Essence of Alacrity",
-      "Greater Essence of Insulation",
-      "Greater Essence of Thawing",
-      "Lesser Essence of Flames",
-      "Lesser Essence of the Infinite",
-      "Lesser Essence of Sorcery",
-      "Perfect Essence of Opulence",
-      "Perfect Essence of Thawing",
-      "Perfect Essence of the Infinite",
-      "Essence of Flames",
-      "Essence of Ice",
-      "Perfect Essence of the Mind",
-      "Greater Essence of Battle",
-      "Perfect Essence of the Body",
-      "Perfect Essence of Insulation",
-      "Greater Essence of Alacrity",
-      "Perfect Essence of Grounding",
-      "Greater Essence of Electricity",
-      "Greater Essence of Flames",
-      "Greater Essence of Sorcery",
-      "Greater Essence of Enhancement",
-      "Greater Essence of Command",
-      "Greater Essence of Ice",
-      "Greater Essence of the Body",
-      "Greater Essence of the Infinite",
-      "Greater Essence of the Mind"
+      {
+        "name": "Essence of Ruin",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Thawing",
+        "price": 0.01
+      },
+      {
+        "name": "Greater Essence of Haste",
+        "price": 0.01
+      },
+      {
+        "name": "Lesser Essence of Battle",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Thawing",
+        "price": 0.01
+      },
+      {
+        "name": "Essence of Sorcery",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Enhancement",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Abrasion",
+        "price": 0.01
+      },
+      {
+        "name": "Greater Essence of Seeking",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Command",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Ice",
+        "price": 0.01
+      },
+      {
+        "name": "Perfect Essence of Seeking",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Grounding",
+        "price": 0
+      },
+      {
+        "name": "Essence of Flames",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of Ice",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of Abrasion",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of Seeking",
+        "price": 0
+      },
+      {
+        "name": "Essence of Ice",
+        "price": 0
+      },
+      {
+        "name": "Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Ruin",
+        "price": 0
+      },
+      {
+        "name": "Essence of the Mind",
+        "price": 0
+      },
+      {
+        "name": "Essence of Battle",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Abrasion",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of the Mind",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Opulence",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Thawing",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Alacrity",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Thawing",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Grounding",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Insulation",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Flames",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of Insulation",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of the Body",
+        "price": 0
+      },
+      {
+        "name": "Perfect Essence of the Body",
+        "price": 0
+      },
+      {
+        "name": "Lesser Essence of the Mind",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Sorcery",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Alacrity",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Electricity",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Command",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Enhancement",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Ice",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Battle",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of the Infinite",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of Flames",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of the Body",
+        "price": 0
+      },
+      {
+        "name": "Greater Essence of the Mind",
+        "price": 0
+      }
     ],
     "Soul Cores": [
-      "Uromoti's Soul Core of Attenuation",
-      "Hayoxi's Soul Core of Heatproofing",
-      "Citaqualotl's Soul Core of Foulness",
-      "Xipocado's Soul Core of Dominion"
+      {
+        "name": "Citaqualotl's Soul Core of Foulness",
+        "price": 0.01
+      },
+      {
+        "name": "Xopec's Soul Core of Power",
+        "price": 0.01
+      },
+      {
+        "name": "Quipolatl's Soul Core of Flow",
+        "price": 0.01
+      },
+      {
+        "name": "Hayoxi's Soul Core of Heatproofing",
+        "price": 0.01
+      },
+      {
+        "name": "Xipocado's Soul Core of Dominion",
+        "price": 0
+      }
     ],
     "Campaign & Exotics Currencies": [
-      "Exotic Coinage",
-      "Black Scythe Artifact",
-      "Sun Artifact",
-      "Broken Circle Artifact",
-      "Order Artifact"
+      {
+        "name": "Exotic Coinage",
+        "price": 0
+      },
+      {
+        "name": "Black Scythe Artifact",
+        "price": 0
+      },
+      {
+        "name": "Sun Artifact",
+        "price": 0
+      },
+      {
+        "name": "Broken Circle Artifact",
+        "price": 0
+      },
+      {
+        "name": "Order Artifact",
+        "price": 0
+      }
     ],
     "Omens": [
-      "Omen of Greater Exaltation",
-      "Omen of Resurgence",
-      "Omen of the Sovereign",
-      "Omen of the Blackblooded",
-      "Omen of Dextral Necromancy",
-      "Petition Splinter",
-      "Omen of Gambling",
-      "Omen of Refreshment",
-      "Omen of the Liege"
+      {
+        "name": "Omen of Greater Exaltation",
+        "price": 0.01
+      },
+      {
+        "name": "Omen of the Sovereign",
+        "price": 0.01
+      },
+      {
+        "name": "Omen of the Blackblooded",
+        "price": 0
+      },
+      {
+        "name": "Omen of Dextral Necromancy",
+        "price": 0
+      },
+      {
+        "name": "Omen of Resurgence",
+        "price": 0
+      },
+      {
+        "name": "Petition Splinter",
+        "price": 0
+      },
+      {
+        "name": "Omen of Gambling",
+        "price": 0
+      },
+      {
+        "name": "Omen of Refreshment",
+        "price": 0
+      },
+      {
+        "name": "Omen of the Liege",
+        "price": 0
+      }
     ],
     "Catalyst": [
-      "Chayula's Catalyst",
-      "Flesh Catalyst",
-      "Xoph's Catalyst",
-      "Tul's Catalyst",
-      "Sibilant Catalyst",
-      "Adaptive Catalyst",
-      "Carapace Catalyst",
-      "Neural Catalyst",
-      "Uul-Netol's Catalyst",
-      "Skittering Catalyst"
+      {
+        "name": "Chayula's Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Flesh Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Xoph's Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Tul's Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Adaptive Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Uul-Netol's Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Carapace Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Sibilant Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Neural Catalyst",
+        "price": 0
+      },
+      {
+        "name": "Skittering Catalyst",
+        "price": 0
+      }
     ],
     "Abyssal Bones": [
-      "Gnawed Collarbone",
-      "Preserved Rib",
-      "Gnawed Rib",
-      "Gnawed Jawbone",
-      "Preserved Jawbone"
+      {
+        "name": "Gnawed Collarbone",
+        "price": 0.01
+      },
+      {
+        "name": "Preserved Rib",
+        "price": 0
+      },
+      {
+        "name": "Gnawed Rib",
+        "price": 0
+      },
+      {
+        "name": "Gnawed Jawbone",
+        "price": 0
+      },
+      {
+        "name": "Preserved Jawbone",
+        "price": 0
+      }
     ],
     "Lineage Support Gems": [
-      "Sione's Temper",
-      "Uruk's Smelting",
-      "Kulemak's Dominion",
-      "Varashta's Blessing",
-      "Daresso's Passion",
-      "Arakaali's Lust",
-      "Kurgal's Leash",
-      "Tacati's Ire"
+      {
+        "name": "Kaom's Madness",
+        "price": 0.01
+      },
+      {
+        "name": "Ahn's Citadel",
+        "price": 0.01
+      },
+      {
+        "name": "Daresso's Passion",
+        "price": 0
+      },
+      {
+        "name": "Tawhoa's Tending",
+        "price": 0
+      },
+      {
+        "name": "Paquate's Pact",
+        "price": 0
+      },
+      {
+        "name": "Uruk's Smelting",
+        "price": 0
+      },
+      {
+        "name": "Arakaali's Lust",
+        "price": 0
+      },
+      {
+        "name": "Kurgal's Leash",
+        "price": 0
+      },
+      {
+        "name": "Tacati's Ire",
+        "price": 0
+      }
     ],
     "Gold Liquids": [
-      "Liquid Disgust",
-      "Diluted Liquid Guilt",
-      "Liquid Envy",
-      "Diluted Liquid Ire"
+      {
+        "name": "Diluted Liquid Greed",
+        "price": 0.01
+      },
+      {
+        "name": "Liquid Disgust",
+        "price": 0.01
+      },
+      {
+        "name": "Diluted Liquid Guilt",
+        "price": 0
+      },
+      {
+        "name": "Liquid Envy",
+        "price": 0
+      },
+      {
+        "name": "Diluted Liquid Ire",
+        "price": 0
+      }
     ]
   }
 }

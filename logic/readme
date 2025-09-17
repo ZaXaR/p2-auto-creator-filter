@@ -1,0 +1,8 @@
+Logic/
+├── bootstrap.js              // Инициализация окружения (__dirname, пути)
+├── leagueSelector.js         // Выбор лиги через inquirer
+├── processItems.js           // Обработка предметов, категоризация, suppression
+├── buildFilterBlocks.js      // Генерация блоков фильтра
+├── saveOutput.js             // Сохранение фильтра и last-filter.json
+├── reportSummary.js          // Вывод статистики suppression и категорий
+index.js                      // Главная точка входа
