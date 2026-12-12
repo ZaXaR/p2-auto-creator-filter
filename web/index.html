@@ -812,7 +812,8 @@ async function initDesktop() {
 // ---------- покупки під білд ----------
 const T = window.PoeTrade;
 let tradeStats = null, shopBuild = null;
-const SH = Object.assign({ amt: 1, cur: 'divine', status: 'securable', same: false, league: '' }, store.get('shop', {}));
+const SH = Object.assign({ amt: 1, cur: 'divine', status: 'available', same: false, league: '' }, store.get('shop', {}));
+if (SH.status === 'securable' && !SH.v2) { SH.status = 'available'; SH.v2 = 1; }
 
 function showTab(shop) {
   $('tab-filter').setAttribute('aria-selected', String(!shop));
@@ -839,7 +840,7 @@ function initShop() {
   try { $('shop-code').value = localStorage.getItem('p2f:shopcode') || ''; } catch {}
   $('shop-how').textContent = app && appAccess
     ? 'У застосунку топ-10 можна показати прямо тут; купувати — на сайті трейду (кнопка біля кожного предмета).'
-    : 'Кнопка «Відкрити на трейді» відкриває офіційний сайт уже з усіма фільтрами: там топ предметів з повним описом, ціною й кнопкою покупки. Вхід на сайт потрібен лише для самої покупки.';
+    : 'Кнопка «Відкрити на трейді» відкриває офіційний сайт (pathofexile2.com) уже з усіма фільтрами: там предмети з повним описом, ціною й кнопкою покупки. Вхід на сайт потрібен лише для самої покупки.';
   shopRate();
   if ($('shop-code').value.trim()) shopRun(true);
 }
@@ -851,7 +852,7 @@ function shopRate() {
   return ex;
 }
 ['shop-amt', 'shop-cur', 'shop-status', 'shop-league', 'shop-same'].forEach(id => $(id).addEventListener('change', () => {
-  SH.amt = +$('shop-amt').value || 1; SH.cur = $('shop-cur').value; SH.status = $('shop-status').value; SH.league = $('shop-league').value; SH.same = $('shop-same').checked;
+  SH.amt = +$('shop-amt').value || 1; SH.cur = $('shop-cur').value; SH.status = $('shop-status').value; SH.league = $('shop-league').value; SH.same = $("shop-same").checked; SH.v2 = 1;
   store.set('shop', SH); shopRate();
   if (shopBuild) renderShop();
 }));
@@ -903,7 +904,6 @@ function renderShop() {
   const head = `<p class="cap">${esc([b.ascendancy || b.className, b.level ? 'рівень ' + b.level : ''].filter(Boolean).join(' · '))} — ${b.items.length} предметів. Бюджет: до ${esc($('shop-amt').value)} ${esc(T.CURRENCIES.find(c => c.id === $('shop-cur').value).name)} за предмет.</p>`;
   $('shop-out').innerHTML = head + b.items.map((it, i) => {
     const q = shopQuery(it);
-    const url = T.searchUrl(league, q.query);
     const what = q.mode === 'unique' ? `<div class="weights"><span>Та сама унікалка, від найдешевших</span></div>`
       : q.weights.length ? `<div class="weights">${q.weights.map(w => `<span>${esc(w.label)} <b>${esc(String(w.value))}</b></span>`).join('')}</div>`
         + (q.skipped.length ? `<div class="cap" style="margin:0">Не знайшли на трейді: ${esc(q.skipped.join('; '))}</div>` : '')
@@ -914,20 +914,26 @@ function renderShop() {
       ${q.mode === 'weight' ? '<div class="cap" style="margin:10px 0 0">Шукаємо предмети, де ці стати сумарно найбільші (зверху — найкращі за бюджет):</div>' : ''}
       ${what}
       <div class="row">
-        <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Відкрити на трейді</a>
+        <a class="btn" data-link="${i}" href="${esc(T.TRADE)}" target="_blank" rel="noopener">Відкрити на трейді</a>
         <button data-copy="${i}">Копіювати посилання</button>
         ${app && appAccess ? `<button data-top="${i}">Показати топ-10 тут</button>` : ''}
       </div>
       <div id="res-${i}"></div>
     </div>`;
   }).join('');
+  const gen = renderShop.gen = (renderShop.gen || 0) + 1;
+  b.items.forEach(async (it, i) => {
+    const url = await T.searchUrl(league, shopQuery(it).query);
+    const a = gen === renderShop.gen && document.querySelector(`[data-link="${i}"]`);
+    if (a) a.href = url;
+  });
 }
 
 $('shop-out').addEventListener('click', async e => {
   const c = e.target.closest('[data-copy]');
   if (c) {
     const it = shopBuild.items[+c.dataset.copy];
-    const url = T.searchUrl($('shop-league').value, shopQuery(it).query);
+    const url = await T.searchUrl($('shop-league').value, shopQuery(it).query);
     try { await navigator.clipboard.writeText(url); toast('Посилання скопійовано'); } catch { prompt('Скопіюй посилання:', url); }
     return;
   }
@@ -960,7 +966,7 @@ async function shopTop(i, btn) {
     const ids = (s.result || []).slice(0, 10);
     if (!ids.length) { box.innerHTML = '<div class="note">Нічого не знайшлося за цей бюджет. Збільш суму або зніми «таку саму базу».</div>'; return; }
     const f = await curlTrade(T.apiFetchUrl(ids, s.id));
-    const page = `${T.TRADE}/trade2/search/poe2/${encodeURIComponent(league)}/${s.id}`;
+    const page = `https://pathofexile2.com/trade/search/poe2/${encodeURIComponent(league)}/${s.id}`;
     box.innerHTML = `<p class="cap" style="margin:12px 0 0">Знайдено ${s.total ?? ids.length}; топ-${ids.length}. <a href="${esc(page)}" target="_blank" rel="noopener">Цей пошук на трейді</a></p>
       <div class="results">${(f.result || []).filter(Boolean).map(r => {
         const v = T.listingView(r);

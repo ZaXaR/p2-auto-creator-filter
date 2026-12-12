@@ -27,8 +27,8 @@
     { id: 'chaos', name: 'Chaos Orb' }
   ];
   const STATUS = [
-    { id: 'securable', ua: 'Миттєвий викуп' },
     { id: 'available', ua: 'Викуп і особисто (онлайн)' },
+    { id: 'securable', ua: 'Лише миттєвий викуп' },
     { id: 'online', ua: 'Лише особисто (онлайн)' },
     { id: 'any', ua: 'Усі' }
   ];
@@ -206,9 +206,9 @@
     const o = opts || {};
     const filters = { trade_filters: { filters: { price: { max: Math.max(1, Math.floor(o.maxEx || 0)) } } } };
     if (!o.maxEx) delete filters.trade_filters.filters.price;
-    const query = { status: { option: o.status || 'securable' }, stats: [{ type: 'and', filters: [] }], filters };
+    const query = { status: { option: o.status || 'available' }, stats: [{ type: 'and', filters: [] }], filters };
     if (item.rarity === 'UNIQUE' || item.rarity === 'RELIC') {
-      query.name = item.name;
+      query.name = item.name.replace(/^Foulborn\s+/, '');
       query.type = item.base;
       filters.type_filters = { filters: { rarity: { option: 'unique' } } };
       return { query: { query, sort: { price: 'asc' } }, weights: [], skipped: [], mode: 'unique' };
@@ -218,15 +218,34 @@
     if (item.category) filters.type_filters.filters.category = { option: item.category };
     if (o.sameBase && item.base) query.type = item.base;
     if (w.weights.length) {
-      query.stats = [{ type: 'weight', filters: w.weights.map(x => ({ id: x.id, value: { weight: x.weight } })), value: {} }];
+      // Поріг: щонайменше ~40% «суми» поточного предмета (його сума ≈ 100 × кількість статів),
+      // щоб у результатах не було предметів з одним випадковим статом
+      const min = Math.round(40 * w.weights.filter(x => x.weight > 0).length);
+      query.stats = [{ type: 'weight', filters: w.weights.map(x => ({ id: x.id, value: { weight: x.weight } })), value: { min } }];
       return { query: { query, sort: { 'statgroup.0': 'desc' } }, ...w, mode: 'weight' };
     }
     return { query: { query, sort: { price: 'asc' } }, ...w, mode: 'plain' };
   }
 
   const leaguePath = league => encodeURIComponent(league || 'Standard');
-  // q — повне тіло запиту { query, sort }, як для API
-  const searchUrl = (league, q) => `${TRADE}/trade2/search/poe2/${leaguePath(league)}?q=${encodeURIComponent(JSON.stringify(q))}`;
+  // Посилання як у самого сайту трейду і Path of Building: фільтри (лише query, без сортування)
+  // стиснуті gzip і закодовані base64url прямо в адресі. Сайт сам їх розгортає й одразу шукає.
+  const SITE = 'https://pathofexile2.com/trade/search/poe2';
+  async function gzipB64(text) {
+    let bytes;
+    if (typeof CompressionStream === 'function') {
+      const stream = new Blob([new TextEncoder().encode(text)]).stream().pipeThrough(new CompressionStream('gzip'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else bytes = require('zlib').gzipSync(Buffer.from(text, 'utf8'));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const b64 = typeof btoa === 'function' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64');
+    return b64.replace(/\+/g, '-').replace(/\//g, '_');
+  }
+  // body — { query, sort } з itemQuery; у посилання йде лише query
+  async function searchUrl(league, body) {
+    return `${SITE}/${leaguePath(league)}/${await gzipB64(JSON.stringify(body.query || body))}`;
+  }
   const apiSearchUrl = league => `${TRADE}/api/trade2/search/poe2/${leaguePath(league)}`;
   const apiFetchUrl = (ids, queryId) => `${TRADE}/api/trade2/fetch/${ids.join(',')}?query=${queryId}&realm=poe2`;
 
