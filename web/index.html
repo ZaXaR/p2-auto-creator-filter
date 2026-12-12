@@ -112,6 +112,21 @@ input[type=file]{font-size:14px;max-width:100%}
       <div class="log hide" id="log"></div>
     </section>
 
+    <section class="step" id="s-ns">
+      <h2><b>★</b>Основа: фільтр NeverSink</h2>
+      <p>Необовʼязково. Якщо завантажити його фільтр, він стане основою (спорядження, цінні бази, прокачка), а наш шар — живі ціни, твої кольори й звуки, унікалки та правила під клас — піде поверх.</p>
+      <div class="row">
+        <label class="note" style="margin:0;border:0;padding:0">Файл .filter: <input type="file" id="ns-file" accept=".filter,.txt,text/plain"></label>
+      </div>
+      <div id="ns-box" class="hide">
+        <div class="note" id="ns-info"></div>
+        <div class="row">
+          <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="ns-merge" style="width:20px;height:20px;accent-color:var(--gold)"> Обʼєднати з нашим фільтром</label>
+          <button id="ns-clear">Прибрати</button>
+        </div>
+      </div>
+    </section>
+
     <section class="step">
       <h2><b>1</b>Строгість</h2>
       <p>Скільки фільтр показує. Числа — скільки позицій економіки видно / сховано на картах для поточних даних.</p>
@@ -174,8 +189,8 @@ const store = {
   set(k, v) { try { localStorage.setItem('p2f:' + k, JSON.stringify(v)); } catch {} }
 };
 
-let config = null, snap = null, local = false, result = null, known = null;
-const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [] }, store.get('state', {}));
+let config = null, snap = null, local = false, result = null, known = null, baseKnown = null, nsText = null, nsInfo = null;
+const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true }, store.get('state', {}));
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 function save() { store.set('state', S); }
@@ -273,7 +288,8 @@ function opts() {
   const L = G.LEVELS[S.level];
   const who = classMode ? S.classes.join('+').replace(/\s+/g, '') : 'all';
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `P2Auto-${L.key}-${who}`, known };
+  const pre = nsText && S.merge ? 'P2Auto+NeverSink' : 'P2Auto';
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `${pre}-${L.key}-${who}`, known };
 }
 
 function previewItems() {
@@ -304,7 +320,11 @@ function run() {
   renderFacts(); renderClasses(); renderItems(); renderPreview();
   if (!snap || !config) return;
   const o = opts();
-  result = G.generate(snap, config, o);
+  try {
+    result = nsText && S.merge ? G.mergeWithNeverSink(nsText, snap, config, o) : G.generate(snap, config, o);
+  } catch (e) {
+    toast(e.message); result = G.generate(snap, config, o);
+  }
   $('fname').textContent = o.filterName + '.filter';
   $('out').textContent = result.text;
   const max = Math.max(1, ...result.stats.sections.map(s => s.count));
@@ -316,6 +336,18 @@ function run() {
   $('changes-sum').textContent = `Зміни відносно минулого завантаження: ${ch.length}`;
   $('changes').textContent = ch.join('\n');
   save();
+}
+
+function setNeverSink(text, fromUser) {
+  nsText = text; nsInfo = text ? G.neverSinkInfo(text) : null;
+  known = baseKnown ? [...new Set([...baseKnown, ...(text ? G.namesFromFilter(text) : [])])] : (text ? G.namesFromFilter(text) : null);
+  $('ns-box').classList.toggle('hide', !text);
+  $('ns-merge').checked = !!S.merge;
+  if (nsInfo) {
+    $('ns-info').textContent = (nsInfo.isNeverSink ? '' : '⚠ Схоже, це не фільтр NeverSink. ') +
+      `Версія ${nsInfo.version || '?'} · тип ${nsInfo.type || '?'} · стиль ${nsInfo.style || '?'}. Наш шар економіки йде першим, правила під клас — перед його Hide Layer [[1200]].`;
+    if (fromUser && nsInfo.level != null && nsInfo.level !== S.level) { S.level = nsInfo.level; renderLevels(); toast(`Строгість ${nsInfo.level} — як у фільтрі NeverSink`); }
+  }
 }
 
 function markDownloaded() { if (result) store.set('lastTiered', result.tiered); }
@@ -334,6 +366,14 @@ $('weapons').addEventListener('click', e => { const b = e.target.closest('[data-
 $('defences').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; S.defences = S.defences.includes(d) ? S.defences.filter(x => x !== d) : [...S.defences, d]; run(); });
 $('uniques').addEventListener('change', e => { const u = e.target.dataset.u; if (!u) return; S.offUniques = e.target.checked ? S.offUniques.filter(x => x !== u) : [...S.offUniques, u]; run(); });
 $('league').addEventListener('change', updateLeagueNote);
+$('ns-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text();
+  try { localStorage.setItem('p2f:ns', text); } catch {}
+  S.merge = true; setNeverSink(text, true); run();
+});
+$('ns-merge').addEventListener('change', e => { S.merge = e.target.checked; run(); });
+$('ns-clear').addEventListener('click', () => { try { localStorage.removeItem('p2f:ns'); } catch {} $('ns-file').value = ''; setNeverSink(null); run(); });
 
 $('copy').addEventListener('click', async () => {
   if (!result) return;
@@ -392,7 +432,8 @@ $('file').addEventListener('change', async e => {
   $('save').classList.toggle('hide', !local);
   try { config = await getJson('config.json'); } catch (e) { $('facts').textContent = 'Не знайдено config.json: ' + e.message; return; }
   try { snap = await getJson('snapshot.json'); } catch { snap = null; }
-  try { known = (await getJson('known-basetypes.json')).names; } catch { known = null; }
+  try { baseKnown = known = (await getJson('known-basetypes.json')).names; } catch { known = null; }
+  try { const t = localStorage.getItem('p2f:ns'); if (t) setNeverSink(t, false); } catch {}
   if (snap) S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
   renderLeagues(); renderLevels(); run();
   if (!local && window.claude?.use) {

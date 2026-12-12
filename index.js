@@ -3,6 +3,7 @@
 //   node index.js --level 3 --class Deadeye         — під клас
 //   node index.js --league "Conquerors of Wraeclast" --level 4 --class "Infernalist,Lich"
 //   node index.js --offline                         — без запитів, з data/snapshot.json
+//   node index.js --neversink "NeverSink.filter" --level 0 --class Deadeye — обʼєднати з фільтром NeverSink
 const fs = require('fs');
 const path = require('path');
 const { collect } = require('./lib/collect');
@@ -37,10 +38,15 @@ function arg(name, def) {
 
   let known = null;
   try { known = require('./web/known-basetypes.json').names; } catch { /* без перевірки назв */ }
-  const r = G.generate(snapshot, config, { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known });
+  const nsPath = arg('neversink');
+  const nsText = typeof nsPath === 'string' ? fs.readFileSync(nsPath, 'utf8') : null;
+  if (nsText) known = [...new Set([...(known || []), ...G.namesFromFilter(nsText)])];
+  const o = { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName: nsText ? filterName.replace('P2Auto', 'P2Auto+NeverSink') : filterName, known };
+  const r = nsText ? G.mergeWithNeverSink(nsText, snapshot, config, o) : G.generate(snapshot, config, o);
+  if (nsText) console.log(`🧩 Основа NeverSink ${r.neverSink.version} · ${r.neverSink.type}`);
 
   fs.mkdirSync(path.join(__dirname, 'output'), { recursive: true });
-  const out = path.join(__dirname, 'output', `${filterName}.filter`);
+  const out = path.join(__dirname, 'output', `${o.filterName}.filter`);
   fs.writeFileSync(out, r.text);
 
   const lastPath = path.join(__dirname, 'data', 'last-filter.json');

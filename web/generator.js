@@ -277,6 +277,7 @@
       `# Джерела: poe.ninja, poe2scout, maxroll.gg · згенеровано p2-auto-creator-filter`,
       ''
     );
+    const headerLen = out.length;
 
     // ---------- 1. Економіка: розкладаємо по секціях і тирах ----------
     const byCat = {};
@@ -400,11 +401,13 @@
       }
       ucount += bases.length;
     }
-    // невідомі/нові унікалки — завжди показувати
-    ublocks.push(block('Show', '🟠 Unique — інші (невідома ціна)', ['Rarity Unique'], styleOf(config, 'Uniques', 'T5')));
+    // невідомі/нові унікалки — завжди показувати (в режимі NeverSink їх обробляє його фільтр)
+    if (!opts.layerOnly) ublocks.push(block('Show', '🟠 Unique — інші (невідома ціна)', ['Rarity Unique'], styleOf(config, 'Uniques', 'T5')));
     out.push(section(++n, 'Унікальні предмети — за ціною бази'));
     out.push(...ublocks);
     stats.sections.push({ name: 'Унікалки (бази)', count: ucount });
+
+    const topLayer = out.slice(headerLen).join('\n');
 
     // ---------- 3. Вейстоуни, таблетки, самоцвіти ----------
     const g = config.gear || {};
@@ -465,7 +468,86 @@
     out.push(section(++n, `Спорядження — ${classMode ? 'під клас' : 'універсальне'}`));
     out.push(...gb);
 
-    return { text: out.join('\n'), stats, warnings, tiered, level: L };
+    // ---------- Шар «під клас» для злиття з NeverSink: тільки приховування чужого ----------
+    // Ставиться ПІСЛЯ його цінних баз / UnidentifiedItemTier / крафтових баз, тож ті не зникнуть.
+    const mg = [];
+    if (classMode) {
+      const otherWeapons = WEAPONS.filter(w => !weapons.includes(w));
+      const otherDef = Object.keys(DEFENCES).filter(d => !defences.includes(d));
+      const rar = [];
+      if (!L.otherRares) rar.push('Rare');
+      if (L.magic !== 'all') rar.push('Magic');
+      if (L.normal !== 'all') rar.push('Normal');
+      if (rar.length) {
+        if (otherWeapons.length) mg.push(block('Hide', `❌ Зброя не свого класу на картах (${rar.join('/')})`, ['AreaLevel >= 65', `Rarity ${rar.join(' ')}`, `Class == ${qList(otherWeapons)}`]));
+        for (const d of otherDef) mg.push(block('Hide', `❌ Броня не свого класу: ${DEFENCES[d]}`, ['AreaLevel >= 65', `Rarity ${rar.join(' ')}`, `Class == ${qList(ARMOUR_CLASSES)}`, ...defenceConds(d)]));
+      }
+      if (L.rareIlvl) mg.push(block('Hide', `❌ Rare свого класу з ilvl < ${L.rareIlvl} на картах`, ['AreaLevel >= 65', 'Rarity Rare', `Class == ${qList([...weapons, ...ARMOUR_CLASSES])}`, `ItemLevel < ${L.rareIlvl}`]));
+    }
+
+    return {
+      text: out.join('\n'), stats, warnings, tiered, level: L,
+      parts: { header: out.slice(0, headerLen).join('\n'), top: topLayer, classHide: mg.join('\n') }
+    };
+  }
+
+  // ================= Злиття з фільтром NeverSink =================
+  // Фільтр NeverSink — основа (спорядження, цінні бази, UnidentifiedItemTier, прокачка).
+  // Наш шар (живі ціни, твої кольори/звуки, унікалки під білд) іде першим — у PoE спрацьовує
+  // перший блок, що підійшов. Правила «під клас» — перед його [[1200]] Hide Layer.
+  function neverSinkInfo(text) {
+    const t = String(text || '');
+    const type = /^# TYPE:\s*(.+)$/m.exec(t)?.[1].trim() || null;
+    const lvl = type ? +(/^(\d)/.exec(type)?.[1] ?? NaN) : NaN;
+    return {
+      isNeverSink: /NeverSink/i.test(t.slice(0, 3000)) && /# \[\[\d{4}\]\]/.test(t),
+      type, version: /^# VERSION:\s*(.+)$/m.exec(t)?.[1].trim() || null,
+      style: /^# STYLE:\s*(.+)$/m.exec(t)?.[1].trim() || null,
+      level: Number.isFinite(lvl) ? lvl : null
+    };
+  }
+
+  // Усі назви BaseType з фільтра — щоб розширити список відомих грі назв
+  function namesFromFilter(text) {
+    const names = new Set();
+    for (const line of String(text || '').split(/\r?\n/)) {
+      const t = line.replace(/^#/, '').trim();
+      if (/^BaseType\b/.test(t)) for (const m of t.matchAll(/"([^"]+)"/g)) names.add(m[1]);
+    }
+    return [...names];
+  }
+
+  function mergeWithNeverSink(nsText, snapshot, config, opts) {
+    const info = neverSinkInfo(nsText);
+    const lines = String(nsText).replace(/^\uFEFF/, '').split(/\r?\n/);
+    const bar = l => /^#={20,}/.test(l);
+    const heads = [];
+    for (let i = 1; i < lines.length - 1; i++) {
+      const m = /^# \[\[(\d{4})\]\]/.exec(lines[i]);
+      if (m && bar(lines[i - 1]) && bar(lines[i + 1])) heads.push({ id: m[1], at: i - 1 });
+    }
+    if (!heads.length) throw new Error('Це не схоже на фільтр NeverSink: не знайдено розділів [[0100]]…');
+
+    const r = generate(snapshot, config, { ...opts, layerOnly: true });
+    const B = '#' + '='.repeat(111);
+    const topLayer = [B, '# [[0050]] P2Auto — живі ціни, твої кольори/звуки, унікалки під білд (перекриває NeverSink)', B, '', r.parts.top, ''].join('\n');
+    const classLayer = r.parts.classHide
+      ? [B, `# [[1150]] P2Auto — приховування речей не свого класу (${(opts.classes || []).join(', ')})`, B, '', r.parts.classHide, ''].join('\n')
+      : '';
+    const gearHead = heads.find(h => h.id === '1200') || heads.find(h => h.id === '1400');
+
+    const inserts = [{ at: heads[0].at, text: topLayer }];
+    if (classLayer) inserts.push({ at: gearHead ? gearHead.at : heads[0].at, text: classLayer });
+    inserts.sort((a, b) => b.at - a.at);
+    for (const ins of inserts) lines.splice(ins.at, 0, ins.text);
+
+    const header = [
+      r.parts.header,
+      `# Основа: NeverSink ${info.version || ''} · ${info.type || ''} · ${info.style || ''}`.trim(),
+      '# Порядок: [[0050]] наш шар економіки → правила NeverSink → [[1150]] наш шар класу → решта NeverSink',
+      ''
+    ].join('\n');
+    return { ...r, text: header + '\n' + lines.join('\n'), neverSink: info, classLayerAt: gearHead?.id || null };
   }
 
   // Порівняння з попередньою версією (з core/compareVersions.js)
@@ -486,6 +568,6 @@
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
     baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
-    generate, compareVersions
+    generate, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter
   };
 });
