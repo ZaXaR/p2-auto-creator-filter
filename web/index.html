@@ -174,7 +174,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('p2f:' + k, JSON.stringify(v)); } catch {} }
 };
 
-let config = null, snap = null, local = false, result = null;
+let config = null, snap = null, local = false, result = null, known = null;
 const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [] }, store.get('state', {}));
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
@@ -218,7 +218,7 @@ function updateLeagueNote() {
 }
 
 function renderLevels() {
-  const counts = snap ? G.LEVELS.map(l => G.generate(snap, config, { level: l.id, mode: 'all' }).stats) : [];
+  const counts = snap ? G.LEVELS.map(l => G.generate(snap, config, { level: l.id, mode: 'all', known }).stats) : [];
   $('levels').innerHTML = G.LEVELS.map((l, i) => `
     <button class="lvl" data-l="${l.id}" aria-pressed="${S.level === l.id}">
       <span class="n">${l.id}</span><span class="t">${esc(l.name)} <span style="color:var(--mute);font-weight:400">· ${esc(l.key)}</span></span>
@@ -273,7 +273,7 @@ function opts() {
   const L = G.LEVELS[S.level];
   const who = classMode ? S.classes.join('+').replace(/\s+/g, '') : 'all';
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `P2Auto-${L.key}-${who}` };
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `P2Auto-${L.key}-${who}`, known };
 }
 
 function previewItems() {
@@ -392,6 +392,7 @@ $('file').addEventListener('change', async e => {
   $('save').classList.toggle('hide', !local);
   try { config = await getJson('config.json'); } catch (e) { $('facts').textContent = 'Не знайдено config.json: ' + e.message; return; }
   try { snap = await getJson('snapshot.json'); } catch { snap = null; }
+  try { known = (await getJson('known-basetypes.json')).names; } catch { known = null; }
   if (snap) S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
   renderLeagues(); renderLevels(); run();
   if (!local && window.claude?.use) {

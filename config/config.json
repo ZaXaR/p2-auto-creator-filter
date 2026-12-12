@@ -1292,6 +1292,32 @@
       "alertSound": "4 200",
       "effect": "Purple Temp",
       "minimapIcon": "1 Purple Square"
+    },
+    "tablet": {
+      "fontSize": 42,
+      "textColor": "255 255 255 255",
+      "borderColor": "255 255 255 255",
+      "backgroundColor": "40 90 120 230",
+      "alertSound": "4 200",
+      "effect": "Cyan Temp",
+      "minimapIcon": "1 Cyan Triangle"
+    },
+    "relic": {
+      "fontSize": 42,
+      "textColor": "164 234 166 255",
+      "borderColor": "164 234 166 255",
+      "backgroundColor": "20 40 20 230",
+      "alertSound": "3 300",
+      "effect": "Green Temp",
+      "minimapIcon": "1 Green Hexagon"
+    },
+    "goldBig": {
+      "fontSize": 42,
+      "textColor": "255 255 255 255",
+      "borderColor": "255 255 255 255",
+      "backgroundColor": "20 20 0 255",
+      "effect": "Orange Temp",
+      "minimapIcon": "1 Yellow Cross"
     }
   },
   "suppressionWarnEx": 3

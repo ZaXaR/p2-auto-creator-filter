@@ -35,7 +35,9 @@ function arg(name, def) {
   const L = G.LEVELS[level];
   const filterName = `P2Auto-${L.key}-${mode === 'class' ? classes.join('+').replace(/\s+/g, '') : 'all'}`;
 
-  const r = G.generate(snapshot, config, { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName });
+  let known = null;
+  try { known = require('./web/known-basetypes.json').names; } catch { /* без перевірки назв */ }
+  const r = G.generate(snapshot, config, { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known });
 
   fs.mkdirSync(path.join(__dirname, 'output'), { recursive: true });
   const out = path.join(__dirname, 'output', `${filterName}.filter`);

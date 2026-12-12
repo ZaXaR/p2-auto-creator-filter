@@ -29,6 +29,9 @@
 ├── web/generator.js     # генерація фільтра (тири, suppression, строгість, класи) — браузер і Node
 ├── web/index.html       # інтерфейс (той самий, що в артефакті Claude)
 ├── web/snapshot.json    # вбудований знімок даних для артефакту
+├── web/known-basetypes.json # назви BaseType, які точно є в грі (з фільтра NeverSink).
+│                        #   Оновити: node tools/known-basetypes.js "NeverSink.filter"
+│                        #   У фільтр потрапляють лише ці назви або ті, що торгуються на poe.ninja.
 ├── server.js            # локальний сервер для інтерфейсу
 ├── index.js             # CLI
 ├── data/                # snapshot.json, last-filter.json (порівняння версій), cache/

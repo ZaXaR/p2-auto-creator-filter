@@ -79,13 +79,15 @@
     Templar: []
   };
 
-  // Класи предметів у фільтрі (poe2db.tw/us/Items)
+  // Класи предметів у фільтрі — точно як у фільтрі NeverSink для PoE2 1.0
   const WEAPONS = [
     'Bows', 'Quivers', 'Crossbows', 'Spears', 'Bucklers', 'Quarterstaves', 'Wands', 'Staves',
-    'Sceptres', 'Foci', 'Talismans', 'Daggers', 'Claws', 'One Hand Swords', 'Two Hand Swords',
-    'One Hand Maces', 'Two Hand Maces', 'One Hand Axes', 'Two Hand Axes', 'Shields'
+    'Sceptres', 'Foci', 'Talismans', 'Daggers', 'One Hand Swords', 'Two Hand Swords',
+    'One Hand Maces', 'Two Hand Maces', 'Targes', 'Crest Shields', 'Tower Shields', 'Traps'
   ];
   const ARMOUR_CLASSES = ['Body Armours', 'Helmets', 'Gloves', 'Boots'];
+  const RELICS = ['Amphora Relic', 'Coffer Relic', 'Incense Relic', 'Seal Relic', 'Tapestry Relic', 'Urn Relic', 'Vase Relic'];
+  const TRIAL_KEYS = ['Djinn Barya', 'Inscribed Ultimatum', 'Test of Cunning Barya', 'Test of Strength Barya', 'Test of Time Barya', 'Test of Will Barya'];
   const JEWELLERY = ['Rings', 'Amulets', 'Belts'];
   // Профілі захисту броні: ar = Armour (Str), ev = Evasion (Dex), es = Energy Shield (Int)
   const DEFENCES = {
@@ -97,16 +99,16 @@
   const CLASS_GEAR = {
     Ranger: { w: ['Bows', 'Quivers'], d: ['ev'] },
     Huntress: { w: ['Spears', 'Bucklers'], d: ['ev', 'ar_ev'] },
-    Shadow: { w: ['Daggers', 'Claws'], d: ['ev_es', 'ev'] },
+    Shadow: { w: ['Daggers', 'Traps'], d: ['ev_es', 'ev'] },
     Monk: { w: ['Quarterstaves'], d: ['ev_es', 'ev'] },
     Witch: { w: ['Wands', 'Staves', 'Sceptres', 'Foci'], d: ['es'] },
     Sorceress: { w: ['Wands', 'Staves', 'Foci'], d: ['es'] },
-    Warrior: { w: ['One Hand Maces', 'Two Hand Maces', 'Shields'], d: ['ar'] },
-    Duelist: { w: ['One Hand Swords', 'Two Hand Swords', 'Shields'], d: ['ar_ev', 'ar'] },
+    Warrior: { w: ['One Hand Maces', 'Two Hand Maces', 'Tower Shields'], d: ['ar'] },
+    Duelist: { w: ['One Hand Swords', 'Two Hand Swords', 'Targes'], d: ['ar_ev', 'ar'] },
     Mercenary: { w: ['Crossbows'], d: ['ar_ev', 'ev'] },
     Druid: { w: ['Talismans', 'Staves'], d: ['ar_es', 'es'] },
-    Marauder: { w: ['Two Hand Axes', 'Two Hand Maces'], d: ['ar'] },
-    Templar: { w: ['Sceptres', 'One Hand Maces', 'Shields'], d: ['ar_es'] }
+    Marauder: { w: ['Two Hand Maces', 'Tower Shields'], d: ['ar'] },
+    Templar: { w: ['Sceptres', 'One Hand Maces', 'Crest Shields'], d: ['ar_es'] }
   };
 
   const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -217,9 +219,10 @@
     return out;
   }
 
-  // «Uncut Skill Gem (Level 19)» → { base: 'Uncut Skill Gem', level: 19 }
+  // «Uncut Skill Gem (Level 19)» → { base: 'Uncut Skill Gem', level: 19 } (у грі це GemLevel).
+  // Інші «(Level N)», напр. Thaumaturgic Flux, — у грі це повна назва BaseType, не розбиваємо.
   function splitLevel(name) {
-    const m = /^(.*) \((?:Level|Tier) (\d+)\)$/.exec(name);
+    const m = /^(Uncut .*) \(Level (\d+)\)$/.exec(name);
     return m ? { base: m[1], level: +m[2] } : { base: name, level: null };
   }
 
@@ -241,21 +244,23 @@
   function defenceConds(key) {
     const parts = key.split('_');
     const c = [];
-    c.push(parts.includes('ar') ? 'BaseArmour > 0' : 'BaseArmour < 1');
-    c.push(parts.includes('ev') ? 'BaseEvasion > 0' : 'BaseEvasion < 1');
-    c.push(parts.includes('es') ? 'BaseEnergyShield > 0' : 'BaseEnergyShield < 1');
+    c.push(parts.includes('ar') ? 'BaseArmour > 0' : 'BaseArmour 0');
+    c.push(parts.includes('ev') ? 'BaseEvasion > 0' : 'BaseEvasion 0');
+    c.push(parts.includes('es') ? 'BaseEnergyShield > 0' : 'BaseEnergyShield 0');
     return c;
   }
 
   /**
    * opts: { level: 0..6, mode: 'all'|'class', classes: [names], weapons: [...], defences: [...],
-   *         buildUniques: [names], filterName }
+   *         buildUniques: [names], filterName, known: [назви BaseType, що існують у грі] }
    */
   function generate(snapshot, config, opts) {
     const L = LEVELS[opts.level] || LEVELS[2];
     const classMode = opts.mode === 'class' && (opts.classes || []).length > 0;
     const divEx = snapshot.divineInEx || 0;
     const overrides = config.overrides || {};
+    // список назв BaseType, які точно є в грі (web/known-basetypes.json); без нього — без перевірки
+    const known = opts.known ? new Set(opts.known) : null;
     const order = config.order || Object.keys(config.categories);
     const out = [];
     const stats = { sections: [], shown: 0, hidden: 0 };
@@ -280,6 +285,10 @@
       const category = GROUP_TO_CATEGORY[it.group];
       if (!category || !config.categories[category]) continue;
       if (seen.has(it.name)) continue;
+      // poe2scout тримає й застарілі назви з минулих версій гри (напр. «Distilled …», «… Precursor Tablet»).
+      // Без ціни й без ручного override такі не беремо: невідома грі назва BaseType може зламати фільтр.
+      if (it.src === 'poe2scout' && it.priceDiv == null && !overrides[it.name]) continue;
+      if (known && it.src !== 'poe.ninja' && !known.has(it.name) && !overrides[it.name]) continue;
       seen.add(it.name);
       let tier;
       if (overrides[it.name]) tier = overrides[it.name];
@@ -295,7 +304,7 @@
     const buildUniques = classMode ? (opts.buildUniques || []) : [];
     if (buildUniques.length) {
       const idx = uniqueIndex(snapshot);
-      const bases = [...new Set(buildUniques.map(u => idx[u]?.base).filter(Boolean))].sort();
+      const bases = [...new Set(buildUniques.map(u => idx[u]?.base).filter(b => b && (!known || known.has(b))))].sort();
       if (bases.length) {
         out.push(section(++n, `Унікалки під білд — ${opts.classes.join(', ')}`));
         out.push(`# ${buildUniques.join(', ')}`);
@@ -333,7 +342,7 @@
         const groups = [];
         if (plain.length) groups.push({ conds: [`BaseType == ${qList(plain)}`], n: plain.length });
         for (const [base, lvl] of Object.entries(levelled)) {
-          groups.push({ conds: [`BaseType == ${q(base)}`, `ItemLevel >= ${lvl}`], n: 1 });
+          groups.push({ conds: [`BaseType == ${q(base)}`, `GemLevel >= ${lvl}`], n: 1 });
         }
         for (const g of groups) {
           if (!hidden) {
@@ -367,7 +376,10 @@
     // ---------- 2. Унікалки за ціною (тир бази = найдорожча унікалка на ній) ----------
     const baseTier = {};
     for (const u of snapshot.uniques || []) {
-      const t = overrides[u.name] || (u.priceDiv == null ? (config.unpricedTier || 'T5') : tierOf(u.priceDiv));
+      // унікалки без ціни ловить загальний блок «Rarity Unique» нижче (там же й застарілі бази)
+      if (u.priceDiv == null && !overrides[u.name]) continue;
+      if (known && !known.has(u.base)) continue;
+      const t = overrides[u.name] || tierOf(u.priceDiv);
       if (!baseTier[u.base] || tierIdx(t) < tierIdx(baseTier[u.base])) baseTier[u.base] = t;
     }
     const uHide = L.uniqueHideFrom ? tierIdx(L.uniqueHideFrom) : 99;
@@ -396,10 +408,17 @@
 
     // ---------- 3. Вейстоуни, таблетки, самоцвіти ----------
     const g = config.gear || {};
-    out.push(section(++n, 'Карти та самоцвіти'));
+    out.push(section(++n, 'Карти, ключі, таблетки, реліквії, золото'));
     out.push(block('Show', '🗺 Waystone T15+', ['Class == "Waystones"', 'WaystoneTier >= 15'], g.waystoneHigh));
     out.push(block('Show', '🗺 Waystone', ['Class == "Waystones"'], g.waystone));
     out.push(block('Show', '🧿 Rare jewels', ['Class == "Jewels"', 'Rarity Rare'], g.rareJewellery));
+    out.push(block('Show', '🔑 Pinnacle keys', ['Class == "Pinnacle Keys"'], styleOf(config, 'Fragments', 'T2')));
+    out.push(block('Show', '📜 Tablets', ['Class == "Tablet"'], g.tablet));
+    out.push(block('Show', '📘 Expedition Logbook', ['Class == "Expedition Logbook"'], g.tablet));
+    out.push(block('Show', '⚱ Relics', [`BaseType == ${qList(RELICS)}`], g.relic));
+    out.push(block('Show', '🏛 Trial keys', [`BaseType == ${qList(TRIAL_KEYS)}`], g.tablet));
+    out.push(block('Show', '💰 Gold ≥ 2000', ['BaseType == "Gold"', 'StackSize >= 2000'], g.goldBig));
+    if (L.id >= 4) out.push(block('Hide', '❌ Gold < 200 на картах', ['AreaLevel >= 65', 'BaseType == "Gold"', 'StackSize < 200']));
 
     // ---------- 4. Спорядження ----------
     const weapons = classMode ? (opts.weapons || []) : WEAPONS;
