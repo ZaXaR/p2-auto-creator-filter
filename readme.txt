@@ -39,9 +39,20 @@
 
 Тири (ціна в Divine): T0 ≥100 · T1 ≥10 · T2 ≥1 · T3 ≥0.5 · T4 ≥0.1 · T5 ≥0.01 · T6 <0.01
 Предмети без ціни → unpricedTier (T5).
+Предмети ліги (Forgemarks) беруться з poe.ninja; яких там ще немає — config.json → extraItems + overrides.
 
 Строгість (як у NeverSink, 0–6):
-  0 toosoft · 1 regular · 2 semistr · 3 strict · 4 verystr · 5 uberstr · 6 uberplu
+  Строгість       Рівень персонажа / контент (наша рекомендація)
+  0-SOFT             1–60 · кампанія, старт ліги, SSF
+  1-REGULAR          1–70 · кампанія, вейстоуни T1–T5
+  2-SEMI-STRICT      1–85 · кампанія, вейстоуни T1–T10 (рекомендований)
+  3-STRICT          70–90 · вейстоуни T6–T15
+  4-VERY-STRICT       85+ · вейстоуни T13+, не для прокачки
+  5-UBER-STRICT       90+ · вейстоуни T15+
+  6-UBER-PLUS-STRICT  95+ · T16, фарм пінаклів
+  Таблиця в CLI: node index.js --levels. Рекомендація також пишеться в шапку фільтра.
+  Файли називаються як у NeverSink: «ZaXaR's filter 2 - 2-SEMI-STRICT.filter»,
+  під клас — «ZaXaR's filter 2 - 3-STRICT (Shadow, Monk).filter».
   Що ховається — див. LEVELS у web/generator.js (усе приховане ховається лише на картах,
   AreaLevel ≥ 65; у кампанії видно, крім рівнів 4–6 для білих/синіх речей не свого класу).
 

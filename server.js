@@ -46,7 +46,7 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/save' && req.method === 'POST') {
       const { filename, text } = JSON.parse(await readBody(req));
-      const safe = String(filename || 'filter.filter').replace(/[^A-Za-z0-9._-]/g, '_');
+      const safe = String(filename || 'filter.filter').replace(/[^A-Za-z0-9._ '(),+-]/g, '_').replace(/^\.+/, '');
       fs.mkdirSync(OUTPUT, { recursive: true });
       const file = path.join(OUTPUT, safe);
       fs.writeFileSync(file, text);

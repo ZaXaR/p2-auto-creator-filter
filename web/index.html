@@ -40,6 +40,7 @@ section.step>p{color:var(--mute);margin:8px 0 14px;font-size:15px}
 .lvl .n{font:700 20px Cinzel,serif;color:var(--gold)}
 .lvl .t{font-weight:600}
 .lvl .h{grid-column:2/4;color:var(--mute);font-size:13.5px}
+.lvl .rec{color:var(--gold, #c8a24a);font-size:12.5px}
 .lvl .k{font-size:13px;color:var(--mute);text-align:right}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold2);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent}
@@ -241,6 +242,7 @@ function renderLevels() {
       <span class="n">${l.id}</span><span class="t">${esc(l.name)} <span style="color:var(--mute);font-weight:400">· ${esc(l.key)}</span></span>
       <span class="k">${counts[i] ? counts[i].shown + ' / ' + counts[i].hidden : ''}</span>
       <span class="h">${esc(l.hint)}</span>
+      <span class="h rec">Рівень персонажа: ${esc(l.rec.ua)}</span>
     </button>`).join('');
 }
 
@@ -288,10 +290,8 @@ function renderItems() {
 function opts() {
   const classMode = S.mode === 'class' && S.classes.length;
   const L = G.LEVELS[S.level];
-  const who = classMode ? S.classes.join('+').replace(/\s+/g, '') : 'all';
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
-  const pre = nsText && S.merge ? 'P2Auto+NeverSink' : 'P2Auto';
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `${pre}-${L.key}-${who}`, known, restyle: S.restyle };
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: G.filterName(L, classMode ? S.classes : []), known, restyle: S.restyle };
 }
 
 function previewItems() {

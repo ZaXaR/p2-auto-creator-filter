@@ -9,9 +9,13 @@
       "Divine Orb",
       "Hinekora's Lock"
     ],
+    "Omens": [
+      "Omen of Chance"
+    ],
     "Lineage Support Gems": [
       "Dialla's Desire",
       "Rakiata's Flow",
+      "Trickster's Shard",
       "Atziri's Communion"
     ]
   },
@@ -21,7 +25,6 @@
       "Perfect Jeweller's Orb"
     ],
     "Fragments": [
-      "An Audience with the King",
       "Origin Cradle",
       "Head of the King",
       "Origin Core",
@@ -42,6 +45,7 @@
       "Omen of Abyssal Echoes",
       "Omen of Dextral Crystallisation",
       "Omen of Light",
+      "Omen of Dextral Annulment",
       "Omen of Dextral Erasure",
       "Omen of Sinistral Annulment",
       "Omen of Sinistral Erasure",
@@ -58,8 +62,10 @@
       "Atalui's Bloodletting",
       "Zerphi's Infamy",
       "Darktongue's Reproach",
+      "Ngamahu's Fire",
       "Olroth's Hubris",
       "Seraph's Heart",
+      "Doedre's Undoing",
       "Hayoxi's Fulmination",
       "Hyrri's Draw",
       "Kaom's Madness",
@@ -75,9 +81,17 @@
     ],
     "Gold Liquids": [
       "Concentrated Liquid Isolation",
-      "Concentrated Liquid Suffering",
       "Potent Liquid Ferocity",
       "Potent Liquid Contempt"
+    ],
+    "Idols": [
+      "Carved Majesty"
+    ],
+    "Forgemarks": [
+      "Bloodvial of Komaki",
+      "Eternal Gold",
+      "Sovereign Iron",
+      "Mark of Silas"
     ]
   },
   "T3": {
@@ -87,6 +101,7 @@
       "Vaal Cultivation Orb"
     ],
     "Fragments": [
+      "An Audience with the King",
       "Kulemak's Invitation",
       "Ancient Crisis Fragment",
       "Faded Crisis Fragment",
@@ -100,11 +115,11 @@
       "Essence of Hysteria"
     ],
     "Soul Cores": [
-      "Soul Core of Azcapa"
+      "Tzamoto's Soul Core of Ferocity"
     ],
     "Campaign & Exotics Currencies": [
-      "Thaumaturgic Flux (Level 20)",
-      "Expedition Logbook"
+      "Expedition Logbook",
+      "Thaumaturgic Flux (Level 20)"
     ],
     "Omens": [
       "Omen of Sinistral Crystallisation"
@@ -119,14 +134,19 @@
     "Lineage Support Gems": [
       "Dominus' Grasp",
       "Oisín's Oath",
-      "Sione's Temper",
-      "Doedre's Undoing"
+      "Sione's Temper"
     ],
     "Gold Liquids": [
-      "Concentrated Liquid Fear"
+      "Ancient Diluted Liquid Greed",
+      "Concentrated Liquid Fear",
+      "Concentrated Liquid Suffering"
     ],
     "Idols": [
       "Rabbit Idol"
+    ],
+    "Forgemarks": [
+      "Undying Hide",
+      "Sanguine Iron"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 20)"
@@ -157,7 +177,6 @@
       "Countess Seske's Rune of Archery",
       "Farrul's Rune of the Chase",
       "Saqawal's Rune of the Sky",
-      "Kolr's Hunt",
       "Greater Rune of Leadership",
       "Greater Rune of Nobility",
       "Serle's Triumph",
@@ -170,10 +189,11 @@
       "Essence of Horror"
     ],
     "Soul Cores": [
-      "Atmohua's Soul Core of Retreat",
+      "Citaqualotl's Soul Core of Foulness",
+      "Soul Core of Azcapa",
       "Xipocado's Soul Core of Dominion",
-      "Cholotl's Soul Core of War",
       "Jiquani's Soul Core of Abundance",
+      "Guatelitzi's Soul Core of Endurance",
       "Quipolatl's Soul Core of Flow",
       "Jiquani's Soul Core of Malediction",
       "Jiquani's Soul Core of Rippling",
@@ -185,8 +205,11 @@
       "Soul Core of Quipolatl",
       "Soul Core of Tzamoto",
       "Tacati's Soul Core of Affliction",
-      "Tzamoto's Soul Core of Ferocity",
-      "Xopec's Soul Core of Power"
+      "Xopec's Soul Core of Power",
+      "Cholotl's Soul Core of War"
+    ],
+    "Campaign & Exotics Currencies": [
+      "Carved Tenacity"
     ],
     "Omens": [
       "Omen of Greater Exaltation",
@@ -198,14 +221,15 @@
       "Omen of Putrefaction"
     ],
     "Catalyst": [
-      "Sibilant Catalyst",
-      "Neural Catalyst"
+      "Necrotic Catalyst",
+      "Sibilant Catalyst"
     ],
     "Abyssal Bones": [
       "Ancient Collarbone",
       "Preserved Cranium",
       "Preserved Collarbone",
-      "Preserved Rib"
+      "Preserved Rib",
+      "Ulaman's Gaze"
     ],
     "Lineage Support Gems": [
       "Atziri's Allure",
@@ -222,25 +246,35 @@
       "Zarokh's Revolt"
     ],
     "Gold Liquids": [
+      "Ancient Liquid Envy",
       "Liquid Despair",
+      "Ancient Potent Liquid Melancholy",
       "Potent Liquid Melancholy"
     ],
     "Idols": [
       "Idol of Eeshta",
       "Idol of Egrin",
+      "Idol of Maxarius",
       "Idol of Ralakesh",
       "Primate Idol",
       "Idol of Sirrius",
       "Idol of the Martyr",
       "Idol of the Pharisee",
-      "Idol of Thruldana",
-      "Carved Tenacity"
+      "Idol of Thruldana"
     ],
     "Verisium": [
       "Celestial Alloy",
       "Transcendent Alloy",
       "Liquid Verisium",
-      "The Runebinder's Alloy"
+      "The Runebinder's Alloy",
+      "The Runefather's Alloy"
+    ],
+    "Forgemarks": [
+      "Bloodvial of Eldra",
+      "Bloodvial of Sevira",
+      "Auric Gold",
+      "Bloodvial of Rithva",
+      "Incurable Hide"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 19)",
@@ -257,6 +291,7 @@
       "Core Destabiliser",
       "Kopec's Orb of Sacrifice",
       "Gemcutter's Prism",
+      "Kamasa's Orb of Sacrifice",
       "Perfect Orb of Augmentation",
       "Perfect Orb of Transmutation",
       "Vaal Catalysing Infuser"
@@ -282,6 +317,7 @@
       "Body Rune",
       "Breath of Aldur",
       "Cadigan's Epiphany",
+      "Ancient Rune of Witchcraft",
       "Courtesan Mannan's Rune of Cruelty",
       "Craiceann's Rune of Recovery",
       "Craiceann's Rune of Warding",
@@ -290,14 +326,7 @@
       "Fenumus' Rune of Draining",
       "Fenumus' Rune of Spinning",
       "Glacial Rune",
-      "Greater Adept Rune",
-      "Greater Desert Rune",
-      "Greater Inspiration Rune",
-      "Greater Resolve Rune",
-      "Greater Robust Rune",
-      "Greater Vision Rune",
       "Iron Rune",
-      "Lesser Resolve Rune",
       "Masterwork Rune",
       "Resolve Rune",
       "Robust Rune",
@@ -306,38 +335,32 @@
       "Rune of Foundations",
       "Rune of the Blossom",
       "Storm Rune",
+      "Thane Girt's Rune of Wildness",
       "Thane Grannell's Rune of Mastery",
       "The Greatwolf's Rune of Willpower",
       "Warding Rune of Equinox",
+      "Warding Rune of Reinforcement",
+      "Charging Rune",
       "Desert Rune",
+      "Kolr's Hunt",
       "Emergent Instinct",
       "Emergent Vigour",
       "Ancient Rune of Extraction",
-      "Ancient Rune of Witchcraft",
       "Lesser Ward Rune",
-      "Rune of Confrontation",
-      "Thane Girt's Rune of Wildness",
       "Thane Leld's Rune of Spring",
       "Warding Rune of Hollowing",
       "Warding Rune of Obsession",
       "Farrul's Rune of Grace",
-      "Greater Body Rune",
       "Greater Charging Rune",
-      "Greater Glacial Rune",
       "Greater Iron Rune",
-      "Greater Rebirth Rune",
       "Greater Rune of Tithing",
-      "Greater Storm Rune",
       "Greater Ward Rune",
-      "Inspiration Rune",
       "Ire of Aldur",
       "Katla's Gloom",
       "Lady Hestra's Rune of Winter",
       "Lesser Adept Rune",
-      "Lesser Glacial Rune",
       "Lesser Inspiration Rune",
       "Lesser Iron Rune",
-      "Lesser Robust Rune",
       "Lesser Storm Rune",
       "Medved's Tending",
       "Mind Rune",
@@ -350,26 +373,25 @@
       "Rune of the Hunt",
       "Rune of the Prism",
       "Rune of Vitality",
-      "Saqawal's Rune of Erosion",
       "Saqawal's Rune of Memory",
-      "Stone Rune",
       "Thane Myrk's Rune of Summer",
       "The Greatwolf's Rune of Claws",
       "Thrud's Might",
       "Uhtred's Sidereus",
       "Vision Rune",
       "Warding Rune of Annihilation",
+      "Warding Rune of Armature",
       "Warding Rune of Bodyguards",
       "Warding Rune of Courage",
       "Warding Rune of Disintegration",
       "Warding Rune of Heart",
       "Warding Rune of Nourishment",
       "Warding Rune of Protection",
-      "Warding Rune of Reinforcement",
       "Warding Rune of Salvaging",
       "Ward Rune",
-      "Rune of Vital Flame",
-      "Ancient Rune of Control"
+      "Rune of Confrontation",
+      "Ancient Rune of Control",
+      "Rune of Vital Flame"
     ],
     "Essences": [
       "Essence of Electricity",
@@ -391,6 +413,7 @@
       "Greater Essence of Sorcery",
       "Greater Essence of the Body",
       "Lesser Essence of Ice",
+      "Lesser Essence of Opulence",
       "Perfect Essence of Abrasion",
       "Perfect Essence of Electricity",
       "Perfect Essence of Enhancement",
@@ -411,7 +434,6 @@
       "Essence of Battle",
       "Essence of Delirium",
       "Lesser Essence of Alacrity",
-      "Lesser Essence of Opulence",
       "Perfect Essence of Alacrity",
       "Greater Essence of Abrasion",
       "Greater Essence of Battle",
@@ -448,14 +470,13 @@
       "Lesser Essence of Battle"
     ],
     "Soul Cores": [
-      "Citaqualotl's Soul Core of Foulness",
+      "Atmohua's Soul Core of Retreat",
       "Jiquani's Soul Core of Quaking",
       "Soul Core of Citaqualotl",
       "Soul Core of Opiloti",
       "Soul Core of Tacati",
       "Soul Core of Topotante",
       "Estazunti's Soul Core of Convalescence",
-      "Guatelitzi's Soul Core of Endurance",
       "Soul Core of Jiquani",
       "Soul Core of Ticaba",
       "Soul Core of Zantipi",
@@ -503,11 +524,11 @@
     "Catalyst": [
       "Adaptive Catalyst",
       "Esh's Catalyst",
-      "Necrotic Catalyst",
+      "Flesh Catalyst",
       "Xoph's Catalyst",
       "Chayula's Catalyst",
       "Carapace Catalyst",
-      "Flesh Catalyst",
+      "Neural Catalyst",
       "Reaver Catalyst",
       "Tul's Catalyst",
       "Uul-Netol's Catalyst"
@@ -557,7 +578,6 @@
       "Cat Idol",
       "Bear Idol",
       "Idol of Alira",
-      "Idol of Maxarius",
       "Stag Idol",
       "Stoat Idol",
       "Idol of Oak",
@@ -586,11 +606,18 @@
       "Mystic Alloy",
       "Olroth's Crest of the Sun",
       "Prismatic Alloy",
-      "The Runefather's Alloy",
       "Uhtred's Crest of the Chalice",
+      "Venerable Starlit Ore",
       "Veridical Starlit Ore",
       "Vorana's Crest of the Scythe",
       "Warding Starlit Ore"
+    ],
+    "Forgemarks": [
+      "Scarlet Hide",
+      "Crimson Iron",
+      "Crimson Silver",
+      "Raw Bloodstone",
+      "Vermilion Gold"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 12)",
@@ -633,33 +660,26 @@
     "General Currency": [
       "Orb of Alchemy",
       "Artificer's Orb",
-      "Orb of Augmentation",
       "Glassblower's Bauble",
       "Chance Shard",
       "Arcanist's Etcher",
-      "Lesser Jeweller's Orb",
       "Regal Orb",
       "Armourer's Scrap",
       "Artificer's Shard",
       "Greater Orb of Augmentation",
       "Greater Orb of Transmutation",
-      "Orb of Transmutation",
       "Vaal Orb",
       "Blacksmith's Whetstone",
-      "Scroll of Wisdom",
       "Regal Shard"
     ],
     "Socketables": [
-      "Greater Stone Rune",
-      "Lesser Desert Rune",
       "Lesser Rebirth Rune",
-      "Greater Mind Rune",
       "Lesser Body Rune",
-      "Lesser Mind Rune",
-      "Lesser Stone Rune"
+      "Lesser Glacial Rune"
     ],
     "Essences": [
       "Essence of the Mind",
+      "Lesser Essence of the Mind",
       "Greater Essence of the Mind"
     ],
     "Catalyst": [
@@ -668,6 +688,10 @@
     "Verisium": [
       "Verisium",
       "Runic Alloy"
+    ],
+    "Forgemarks": [
+      "Crimson Leather",
+      "Crimson Copper"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 6)",

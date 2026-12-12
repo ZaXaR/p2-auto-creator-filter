@@ -28,7 +28,7 @@
     Essences: 'Essences', SoulCores: 'Soul Cores', Idols: 'Idols',
     Expedition: 'Campaign & Exotics Currencies', Ritual: 'Omens', Breach: 'Catalyst',
     Abyss: 'Abyssal Bones', UncutGems: 'Uncut Gems', LineageSupportGems: 'Lineage Support Gems',
-    Delirium: 'Gold Liquids', Verisium: 'Verisium',
+    Delirium: 'Gold Liquids', Verisium: 'Verisium', Forgemarks: 'Forgemarks', 'scout:forgemarks': 'Forgemarks',
     'scout:currency': 'General Currency', 'scout:fragments': 'Fragments', 'scout:runes': 'Socketables',
     'scout:essences': 'Essences', 'scout:ultimatum': 'Soul Cores',
     'scout:vaal': 'Soul Cores', 'scout:expedition': 'Campaign & Exotics Currencies',
@@ -47,19 +47,19 @@
   //  campaignHide  — що ховати ще в кампанії: '' | 'normal' | 'normal+magic'
   //  uniqueHideFrom — з якого тиру ховати дешеві унікалки на картах
   const LEVELS = [
-    { id: 0, key: '0toosoft', name: 'Дуже мʼякий', hint: 'Показує майже все. Для старту ліги та SSF.',
+    { id: 0, key: '0-SOFT', rec: { char: '1-60', content: 'campaign, league start, SSF', ua: '1–60 · кампанія, старт ліги, SSF' }, name: 'Дуже мʼякий', hint: 'Показує майже все. Для старту ліги та SSF.',
       hideFrom: null, suppression: false, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'all', campaignHide: '', uniqueHideFrom: null },
-    { id: 1, key: '1regular', name: 'Звичайний', hint: 'Ховає звичайні речі не свого класу на картах.',
+    { id: 1, key: '1-REGULAR', rec: { char: '1-70', content: 'campaign, waystones T1-T5', ua: '1–70 · кампанія, вейстоуни T1–T5' }, name: 'Звичайний', hint: 'Ховає звичайні речі не свого класу на картах.',
       hideFrom: null, suppression: true, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'class', campaignHide: '', uniqueHideFrom: null },
-    { id: 2, key: '2semistr', name: 'Напівстрогий', hint: 'Найпопулярніший. Ховає найдешевшу валюту T6 і сміттєві magic на картах.',
+    { id: 2, key: '2-SEMI-STRICT', rec: { char: '1-85', content: 'campaign, waystones T1-T10', ua: '1–85 · кампанія, вейстоуни T1–T10 (рекомендований)' }, name: 'Напівстрогий', hint: 'Найпопулярніший. Ховає найдешевшу валюту T6 і сміттєві magic на картах.',
       hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: true, magic: 'class', normal: 'none', campaignHide: '', uniqueHideFrom: null },
-    { id: 3, key: '3strict', name: 'Строгий', hint: 'Рідкісні — тільки свого класу та біжутерія. Magic не видно на картах.',
+    { id: 3, key: '3-STRICT', rec: { char: '70-90', content: 'waystones T6-T15', ua: '70–90 · вейстоуни T6–T15' }, name: 'Строгий', hint: 'Рідкісні — тільки свого класу та біжутерія. Magic не видно на картах.',
       hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: false, magic: 'none', normal: 'none', campaignHide: '', uniqueHideFrom: null },
-    { id: 4, key: '4verystr', name: 'Дуже строгий', hint: 'Валюта від T4. Рідкісні класу з ilvl 75+. У кампанії ховає білі речі не свого класу.',
+    { id: 4, key: '4-VERY-STRICT', rec: { char: '85+', content: 'waystones T13+, not for leveling', ua: '85+ · вейстоуни T13+, не для прокачки' }, name: 'Дуже строгий', hint: 'Валюта від T4. Рідкісні класу з ilvl 75+. У кампанії ховає білі речі не свого класу.',
       hideFrom: 'T5', suppression: true, rareIlvl: 75, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal', uniqueHideFrom: null },
-    { id: 5, key: '5uberstr', name: 'Убер-строгий', hint: 'Рідкісні класу з ilvl 81+. Дешеві унікалки T6 сховані.',
+    { id: 5, key: '5-UBER-STRICT', rec: { char: '90+', content: 'waystones T15+, juiced maps', ua: '90+ · вейстоуни T15+, «соковиті» карти' }, name: 'Убер-строгий', hint: 'Рідкісні класу з ilvl 81+. Дешеві унікалки T6 сховані.',
       hideFrom: 'T5', suppression: true, rareIlvl: 81, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T6' },
-    { id: 6, key: '6uberplu', name: 'Убер+', hint: 'Тільки цінне: валюта від T3, рідкісні класу ilvl 82+, унікалки від T4.',
+    { id: 6, key: '6-UBER-PLUS-STRICT', rec: { char: '95+', content: 'T16, pinnacle farming', ua: '95+ · T16, фарм пінаклів' }, name: 'Убер+', hint: 'Тільки цінне: валюта від T3, рідкісні класу ilvl 82+, унікалки від T4.',
       hideFrom: 'T4', suppression: true, rareIlvl: 82, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T5' }
   ];
 
@@ -87,6 +87,7 @@
   ];
   const ARMOUR_CLASSES = ['Body Armours', 'Helmets', 'Gloves', 'Boots'];
   const RELICS = ['Amphora Relic', 'Coffer Relic', 'Incense Relic', 'Seal Relic', 'Tapestry Relic', 'Urn Relic', 'Vase Relic'];
+  const TABLETS = ['Abyss Tablet', 'Breach Tablet', 'Delirium Tablet', 'Expedition Tablet', 'Irradiated Tablet', 'Overseer Tablet', 'Ritual Tablet', 'Temple Tablet'];
   const TRIAL_KEYS = ['Djinn Barya', 'Inscribed Ultimatum', 'Test of Cunning Barya', 'Test of Strength Barya', 'Test of Time Barya', 'Test of Will Barya'];
   const JEWELLERY = ['Rings', 'Amulets', 'Belts'];
   // Профілі захисту броні: ar = Armour (Str), ev = Evasion (Dex), es = Energy Shield (Int)
@@ -236,6 +237,14 @@
     return b.join('\n');
   }
 
+  // Назва як у NeverSink: «NeverSink's filter 2 - 2-SEMI-STRICT (aura)» → «ZaXaR's filter 2 - 2-SEMI-STRICT (Shadow)»
+  const FILTER_AUTHOR = "ZaXaR's filter 2";
+  function filterName(level, classes) {
+    const L = typeof level === 'object' ? level : (LEVELS[level] || LEVELS[2]);
+    const who = (classes || []).length ? ` (${classes.join(', ')})` : '';
+    return `${FILTER_AUTHOR} - ${L.key}${who}`;
+  }
+
   function section(n, title) {
     return ['###############################################', `## ${n}. ${title}`, '###############################################'].join('\n');
   }
@@ -270,10 +279,11 @@
 
     const dt = new Date(snapshot.generatedAt || Date.now());
     out.push(
-      `# ${opts.filterName || 'P2Auto filter'}`,
+      `# ${opts.filterName || filterName(L)}`,
       `# Game: Path of Exile 2 ${config.gameVersion || ''}`.trimEnd(),
       `# League: ${snapshot.league?.name || '?'}`,
       `# Strictness: ${L.key}`,
+      `# Recommended: character level ${L.rec.char}, ${L.rec.content}`,
       `# Mode: ${classMode ? 'class (' + opts.classes.join(', ') + ')' : 'all classes'}`,
       `# Date: ${dt.toISOString().slice(0, 16).replace('T', ' ')} UTC`,
       ''
@@ -283,8 +293,10 @@
     // ---------- 1. Економіка: розкладаємо по секціях і тирах ----------
     const byCat = {};
     const seen = new Set();
-    for (const it of snapshot.economy || []) {
-      const category = GROUP_TO_CATEGORY[it.group];
+    // extraItems — предмети, яких ще немає на poe.ninja/poe2scout (тир задає overrides)
+    const extra = (config.extraItems || []).map(e => ({ name: e.name, cat: e.category, priceDiv: null, src: 'config' }));
+    for (const it of [...(snapshot.economy || []), ...extra]) {
+      const category = it.cat || GROUP_TO_CATEGORY[it.group];
       if (!category || !config.categories[category]) continue;
       if (seen.has(it.name)) continue;
       // poe2scout тримає й застарілі назви з минулих версій гри (напр. «Distilled …», «… Precursor Tablet»).
@@ -416,7 +428,7 @@
     out.push(block('Show', null, ['Class == "Waystones"'], g.waystone));
     out.push(block('Show', null, ['Class == "Jewels"', 'Rarity Rare'], g.rareJewellery));
     out.push(block('Show', null, ['Class == "Pinnacle Keys"'], styleOf(config, 'Fragments', 'T2')));
-    out.push(block('Show', null, ['Class == "Tablet"'], g.tablet));
+    out.push(block('Show', null, [`BaseType == ${qList(TABLETS)}`], g.tablet));
     out.push(block('Show', null, ['Class == "Expedition Logbook"'], g.tablet));
     out.push(block('Show', null, [`BaseType == ${qList(RELICS)}`], g.relic));
     out.push(block('Show', null, [`BaseType == ${qList(TRIAL_KEYS)}`], g.tablet));
@@ -569,9 +581,9 @@
 
     const r = generate(snapshot, config, { ...opts, layerOnly: true });
     const B = '#' + '='.repeat(111);
-    const topLayer = [B, '# [[0050]] P2Auto economy', B, '', r.parts.top, ''].join('\n');
+    const topLayer = [B, '# [[0050]] ZaXaR economy', B, '', r.parts.top, ''].join('\n');
     const classLayer = r.parts.classHide
-      ? [B, '# [[1150]] P2Auto class hide', B, '', r.parts.classHide, ''].join('\n')
+      ? [B, '# [[1150]] ZaXaR class hide', B, '', r.parts.classHide, ''].join('\n')
       : '';
     const gearHead = heads.find(h => h.id === '1200') || heads.find(h => h.id === '1400');
 
@@ -604,6 +616,6 @@
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
     baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
-    generate, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter
+    generate, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
   };
 });

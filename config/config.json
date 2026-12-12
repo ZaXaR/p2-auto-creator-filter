@@ -1217,6 +1217,9 @@
           "minimapIcon": "0 Red Star"
         }
       }
+    },
+    "Forgemarks": {
+      "tiers": "@General Currency"
     }
   },
   "order": [
@@ -1235,6 +1238,7 @@
     "Gold Liquids",
     "Idols",
     "Verisium",
+    "Forgemarks",
     "Uncut Gems"
   ],
   "unpricedTier": "T5",
@@ -1242,7 +1246,8 @@
     "Mirror of Kalandra": "T0",
     "Divine Orb": "T1",
     "Perfect Jeweller's Orb": "T2",
-    "Orb of Chance": "T3"
+    "Orb of Chance": "T3",
+    "Mark of Silas": "T2"
   },
   "gear": {
     "rareClass": {
@@ -1390,5 +1395,11 @@
     "maps_regularlow": "gear:waystone",
     "gold_pilehuge": "gear:goldBig",
     "gold_pilelarge": "gear:goldBig"
-  }
+  },
+  "extraItems": [
+    {
+      "name": "Mark of Silas",
+      "category": "Forgemarks"
+    }
+  ]
 }
