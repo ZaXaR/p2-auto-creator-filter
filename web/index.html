@@ -908,13 +908,18 @@ function renderShop() {
   $('shop-out').innerHTML = head + b.items.map((it, i) => {
     const q = shopQuery(it);
     const what = q.mode === 'unique' ? `<div class="weights"><span>Та сама унікалка, від найдешевших (без ліміту бюджету — щоб було видно ціну)</span></div>`
-      : q.weights.length ? `<div class="weights">${q.weights.map(w => `<span>${esc(w.label)} <b>≥ ${esc(String(w.min))}</b> <small>(у тебе ${esc(String(w.value))})</small></span>`).join('')}</div>`
+      : (q.weights.length || q.defs.length) ? `<div class="weights">${[
+          ...q.defs.map(d => `<span>${esc(d.label)} <b>≥ ${d.min}</b> <small>(у тебе ${d.value})</small></span>`),
+          ...q.weights.map(w => w.value > 0
+            ? `<span>${esc(w.label)} <b>≥ ${esc(String(w.min))}</b> <small>(у тебе ${esc(String(w.value))})</small></span>`
+            : `<span>${esc(w.text.replace(/[+-]?\d+(?:\.\d+)?/g, '#'))} <b>≥ ${esc(String(-w.max))}</b> <small>(у тебе ${esc(String(-w.value))})</small></span>`)
+        ].join('')}</div>`
         + (q.skipped.length ? `<div class="cap" style="margin:0">Не знайшли на трейді: ${esc(q.skipped.join('; '))}</div>` : '')
       : `<div class="weights"><span>Статів для пошуку немає — шукаємо будь-який предмет цього типу, від найдешевших</span></div>`;
     return `<div class="slot" id="slot-${i}">
       <h3>${esc(it.slotUa)}${it.cls ? ' · ' + esc(it.cls) : ''}</h3>
       ${tipHtml(it)}
-      ${q.mode === 'exact' ? `<div class="cap" style="margin:10px 0 0">Шукаємо в межах бюджету предмети, де ${/-1$/.test($('shop-min').value) ? 'є всі ці стати, крім хіба одного' : 'є кожен з цих статів'}, не менше за вказане; на сайті зверху — найдешевші:</div>` : ''}
+      ${q.mode === 'exact' ? `<div class="cap" style="margin:10px 0 0">Шукаємо в межах бюджету предмети, де ${/-1$/.test($('shop-min').value) ? 'є всі ці стати, крім хіба одного' : 'є кожен з цих статів'}, не менше за вказане; на сайті зверху — найдешевші. Імпліцити задає база${/^weapon\./.test(it.category || '') ? ' (зброя — та сама база)' : ''}; руни не враховуються:</div>` : ''}
       ${what}
       <div class="row">
         <a class="btn" data-link="${i}" href="${esc(T.TRADE)}" target="_blank" rel="noopener">Відкрити на трейді</a>

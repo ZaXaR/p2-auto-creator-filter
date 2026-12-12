@@ -143,23 +143,6 @@
     return { className: attr('Build', 'className'), ascendancy: asc, level: +attr('Build', 'level') || null, items: out };
   }
 
-  // Мод → стат трейду. Опори, життя, мана й атрибути — через «pseudo» (рахує й імпліцити, і руни).
-  const PSEUDO = [
-    [/^# to maximum Life$/, [['pseudo_total_life', 1]], 'Життя'],
-    [/^# to maximum Mana$/, [['pseudo_total_mana', 1]], 'Мана'],
-    [/^#% to (Fire|Cold|Lightning) Resistance$/, [['pseudo_total_elemental_resistance', 1]], 'Опір стихіям (сумарно)'],
-    [/^#% to all Elemental Resistances$/, [['pseudo_total_elemental_resistance', 3]], 'Опір стихіям (сумарно)'],
-    [/^#% to (Fire|Cold|Lightning) and (Fire|Cold|Lightning) Resistances$/, [['pseudo_total_elemental_resistance', 2]], 'Опір стихіям (сумарно)'],
-    [/^#% to Chaos Resistance$/, [['pseudo_total_chaos_resistance', 1]], 'Опір хаосу'],
-    [/^# to Strength$/, [['pseudo_total_strength', 1]], 'Сила'],
-    [/^# to Dexterity$/, [['pseudo_total_dexterity', 1]], 'Спритність'],
-    [/^# to Intelligence$/, [['pseudo_total_intelligence', 1]], 'Інтелект'],
-    [/^# to all Attributes$/, [['pseudo_total_strength', 1], ['pseudo_total_dexterity', 1], ['pseudo_total_intelligence', 1]], 'Атрибути'],
-    [/^# to (Strength|Dexterity|Intelligence) and (Strength|Dexterity|Intelligence)$/, null, null]
-  ];
-  const PSEUDO_UA = { pseudo_total_life: 'Життя', pseudo_total_mana: 'Мана', pseudo_total_elemental_resistance: 'Опір стихіям (сумарно)', pseudo_total_chaos_resistance: 'Опір хаосу', pseudo_total_strength: 'Сила', pseudo_total_dexterity: 'Спритність', pseudo_total_intelligence: 'Інтелект' };
-  const ATTR = { Strength: 'pseudo_total_strength', Dexterity: 'pseudo_total_dexterity', Intelligence: 'pseudo_total_intelligence' };
-
   function modKey(text) {
     const nums = [];
     const key = text.replace(/[+-]?\d+(?:\.\d+)?/g, n => { nums.push(Math.abs(+n)); return '#'; }).replace(/\s+/g, ' ').trim();
@@ -167,35 +150,27 @@
     return { key, value };
   }
 
-  // Ваги статів під цей предмет: кожен мод поточного предмета дає ~100 балів,
-  // тож предмет «як твій» набере ~100 × кількість модів, а кращі — більше.
+  // Стати предмета для пошуку — кожен мод своїм точним статом трейду.
+  // Не беремо: імпліцити (їх задає база), руни й зачарування (їх вставляють/міняють),
+  // pseudo-стати (трейд PoE2 рахує в них руни — так само їх уникає Path of Building).
+  // «Reduced»-моди (від'ємне значення) шукаються як «не більше ніж», напр. Attribute Requirements ≤ −24%.
   function itemWeights(item, tradeStats) {
     const ts = tradeStats || {};
     const local = /^(armour|weapon)\./.test(item.category || '') && !/quiver|focus/.test(item.category || '');
-    const pseudo = new Map(), plain = new Map(), skipped = [];
-    const all = [...item.implicits, ...item.mods];
-    for (const m of all) {
-      if (m.kind === 'rune' || m.kind === 'enchant') continue; // руни/зачарування міняються, у вагу не йдуть
+    const plain = new Map(), skipped = [];
+    for (const m of item.mods) {
+      if (m.kind === 'rune' || m.kind === 'enchant') continue;
       const { key, value } = modKey(m.text);
-      const two = /^# to (Strength|Dexterity|Intelligence) and (Strength|Dexterity|Intelligence)$/.exec(key);
-      if (two) { for (const a of [two[1], two[2]]) pseudo.set(ATTR[a], (pseudo.get(ATTR[a]) || 0) + value); continue; }
-      const p = PSEUDO.find(([re, ids]) => ids && re.test(key));
-      if (p) { for (const [id, mul] of p[1]) pseudo.set(id, (pseudo.get(id) || 0) + value * mul); continue; }
       let st = ts[key];
       if (st && !Array.isArray(st)) st = (local ? st.l : st.g) || st.g || st.l;
-      if (!st) { skipped.push(m.text); continue; }
-      const [num, kinds, neg] = st;
-      const kind = m.kind === 'implicit' ? 'implicit' : 'explicit';
-      if (!kinds.includes(kind[0])) { skipped.push(m.text); continue; }
-      const id = `${kind}.${num}`;
-      const v = (neg ? -1 : 1) * value;
+      if (!st || !st[1].includes('e')) { skipped.push(m.text); continue; }
+      const [num, , neg] = st;
+      const id = `explicit.${num}`;
       const prev = plain.get(id);
-      plain.set(id, { id, label: m.text.replace(/[+-]?\d+(?:\.\d+)?/g, '#'), value: (prev ? prev.value : 0) + v });
+      const label = (neg ? key.replace(/\breduced\b/, 'increased').replace(/\bless\b/, 'more') : key);
+      plain.set(id, { id, label, text: m.text, value: (prev ? prev.value : 0) + (neg ? -1 : 1) * value });
     }
-    const out = [];
-    for (const [id, v] of pseudo) if (v > 0) out.push({ id: 'pseudo.' + id, label: PSEUDO_UA[id], value: Math.round(v * 10) / 10 });
-    for (const p of plain.values()) if (p.value) out.push(p);
-    for (const w of out) w.weight = Math.round(1000 / Math.abs(w.value)) / 10 * Math.sign(w.value);
+    const out = [...plain.values()].filter(p => p.value);
     return { weights: out.slice(0, MAX_STATS), skipped, cut: Math.max(0, out.length - MAX_STATS) };
   }
 
@@ -212,7 +187,7 @@
   // Запит для трейду. opts: { maxEx, status, sameBase, tradeStats }
   function itemQuery(item, opts) {
     const o = opts || {};
-    const filters = { trade_filters: { filters: { price: { max: Math.max(1, Math.floor(o.maxEx || 0)) } } } };
+    const filters = { trade_filters: { disabled: false, filters: { price: { max: Math.max(1, Math.floor(o.maxEx || 0)) } } } };
     const unique = item.rarity === 'UNIQUE' || item.rarity === 'RELIC';
     // Унікалка: без ліміту ціни — сайт сортує від найдешевших, тож одразу видно, скільки вона коштує
     if (!o.maxEx || unique) delete filters.trade_filters;
@@ -220,28 +195,40 @@
     if (item.rarity === 'UNIQUE' || item.rarity === 'RELIC') {
       query.name = item.name.replace(/^Foulborn\s+/, '');
       query.type = item.base;
-      filters.type_filters = { filters: { rarity: { option: 'unique' } } };
+      filters.type_filters = { disabled: false, filters: { rarity: { option: 'unique' } } };
       return { query: { query, sort: { price: 'asc' } }, weights: [], skipped: [], mode: 'unique' };
     }
     const w = itemWeights(item, o.tradeStats);
-    filters.type_filters = { filters: { rarity: { option: 'nonunique' } } };
+    filters.type_filters = { disabled: false, filters: { rarity: { option: 'nonunique' } } };
     if (item.category) filters.type_filters.filters.category = { option: item.category };
     // Зброя: шкода залежить від бази, тож шукаємо ту саму базу завжди; решта — за галочкою
     if ((o.sameBase || /^weapon\./.test(item.category || '')) && item.base) query.type = item.base;
-    // Від'ємні стати («30% reduced Attribute Requirements») у пошук не беремо — це не те, за що платять
-    const stats = w.weights.filter(x => x.value > 0);
-    if (stats.length) {
-      const mode = String(o.minPct == null ? '80' : o.minPct);
-      const pct = parseInt(mode, 10) / 100;
-      const minOf = v => { const m = v * pct; return m >= 10 ? Math.floor(m) : Number.isInteger(v) ? Math.max(1, Math.ceil(m)) : Math.round(m * 10) / 10; };
-      for (const x of stats) x.min = minOf(x.value);
-      const filters = stats.map(x => ({ id: x.id, value: { min: x.min } }));
-      query.stats = /-1$/.test(mode) && stats.length > 1
-        ? [{ type: 'count', value: { min: stats.length - 1 }, filters }]
-        : [{ type: 'and', filters }];
-      return { query: { query, sort: { price: 'asc' } }, ...w, weights: stats, mode: 'exact' };
+    const mode = String(o.minPct == null ? '80' : o.minPct);
+    const pct = parseInt(mode, 10) / 100;
+    const minOf = v => { const m = v * pct; return m >= 10 ? Math.floor(m) : Number.isInteger(v) ? Math.max(1, Math.ceil(m)) : Math.round(m * 10) / 10; };
+    // Захист броні (броня / ухилення / енергощит) — як на твоєму предметі, з тим самим відсотком
+    const DEF = { Armour: 'ar', Evasion: 'ev', 'Evasion Rating': 'ev', 'Energy Shield': 'es' };
+    const defs = [];
+    if (/^armour\.(helmet|chest|gloves|boots|shield|buckler|focus)$/.test(item.category || '')) {
+      for (const [k, f] of Object.entries(DEF)) {
+        const v = +item.props[k];
+        if (v > 0 && !defs.some(d => d.f === f)) defs.push({ f, label: { ar: 'Броня', ev: 'Ухилення', es: 'Енергощит' }[f], value: v, min: minOf(v) });
+      }
+      if (defs.length) filters.equipment_filters = { disabled: false, filters: Object.fromEntries(defs.map(d => [d.f, { min: d.min }])) };
     }
-    return { query: { query, sort: { price: 'asc' } }, ...w, mode: 'plain' };
+    const stats = w.weights;
+    for (const x of stats) {
+      if (x.value > 0) x.min = minOf(x.value);
+      else x.max = -minOf(-x.value); // «reduced»: значення від'ємне, шукаємо «не більше ніж»
+    }
+    if (stats.length || defs.length) {
+      const sf = stats.map(x => ({ id: x.id, value: x.value > 0 ? { min: x.min } : { max: x.max } }));
+      query.stats = /-1$/.test(mode) && stats.length > 1
+        ? [{ type: 'count', value: { min: stats.length - 1 }, filters: sf }]
+        : [{ type: 'and', filters: sf }];
+      return { query: { query, sort: { price: 'asc' } }, ...w, weights: stats, defs, mode: 'exact' };
+    }
+    return { query: { query, sort: { price: 'asc' } }, ...w, defs: [], mode: 'plain' };
   }
 
   const leaguePath = league => encodeURIComponent(league || 'Standard');
