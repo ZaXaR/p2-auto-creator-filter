@@ -48,11 +48,12 @@
 
 Тири (ціна в Divine): T0 ≥100 · T1 ≥10 · T2 ≥1 · T3 ≥0.5 · T4 ≥0.1 · T5 ≥0.01 · T6 <0.01
 Предмети без ціни → unpricedTier (T5).
-Сміття (suppression) рахується за цінами поточної ліги (config.json → junk):
-  є ціна і вона < maxEx (1 ex) → сміття (на картах сховано, у кампанії видно);
-  дорожче → у звичайні тири, навіть якщо стоїть у твоєму старому списку baseTypes;
-  ціни немає → за списком baseTypes. auto — категорії, де все дешеве йде в сміття саме
-  (General Currency не входить: там Exalted Orb = 1 ex). never — ніколи не сміття (сплінтери).
+Сміття рахується за живими цінами, поріг залежить від строгості (config.json → junk.maxExByLevel):
+  0-SOFT 0 (видно все) · 1-REGULAR 0.1 ex · 2-SEMI-STRICT 0.3 · 3-STRICT 0.7 · 4-VERY-STRICT 1.5
+  · 5-UBER-STRICT 4 · 6-UBER-PLUS-STRICT 10 ex.
+  Дешевше за поріг → ховається на картах (на 5–6 і в кампанії); купка, що разом варта порогу,
+  лишається видимою (StackSize). Без ціни → за твоїм списком suppression.baseTypes.
+  never — ніколи не сміття: Exalted, Chaos, Divine, Annulment, Jeweller's, сплінтери.
 Предмети ліги (Forgemarks) беруться з poe.ninja; яких там ще немає — config.json → extraItems + overrides.
 
 Строгість (як у NeverSink, 0–6):

@@ -255,9 +255,15 @@ function renderJunk(junk, L) {
   $('junk-sum').textContent = `Сміття за цінами ліги: ${auto + list} (нове ${auto}) · повернуто зі старого списку: ${rescued.length}`;
   const line = (t, arr) => arr.length ? `<b>${esc(t)}</b> ${arr.map(esc).join(', ')}<br>` : '';
   $('junk').innerHTML =
-    `<p style="margin:0 0 8px;color:var(--mute)">Дешевше за ${esc(String(junk[0]?.maxEx ?? 1))} ex — ховається на картах, у кампанії видно. Дорожче — повертається у звичайні тири. Без ціни — за твоїм списком із config.json.</p>` +
+    `<p style="margin:0 0 8px;color:var(--mute)">Строгість ${esc(L.key)}: дешевше за ${esc(String(junk[0]?.maxEx ?? 0))} ex — ${L.junkCampaign ? 'ховається на картах, у кампанії видно' : 'ховається всюди'}; купка, що разом варта порогу, лишається видимою. Дорожче — у звичайних тирах. Без ціни — за твоїм списком із config.json.</p>` +
     (rescued.length ? `<b>Повернуто (подорожчало):</b> ${rescued.map(r => esc(`${r.name} ${r.ex} ex`)).join(', ')}<br><br>` : '') +
     junk.map(j => line(j.category + ':', [...j.fromList, ...j.auto])).join('');
+}
+
+function junkLine(l) {
+  const ex = config ? G.junkExFor(config, l.id) : l.junkEx;
+  if (!ex) return 'Валюта: показується вся';
+  return `Валюта дешевша за ${ex} ex ховається ${l.junkCampaign ? 'на картах' : 'всюди'} (купка, що варта ${ex} ex, видна)`;
 }
 
 function renderLevels() {
@@ -268,6 +274,7 @@ function renderLevels() {
       <span class="k">${counts[i] ? counts[i].shown + ' / ' + counts[i].hidden : ''}</span>
       <span class="h">${esc(l.hint)}</span>
       <span class="h rec">Рівень персонажа: ${esc(l.rec.ua)}</span>
+      <span class="h">${esc(junkLine(l))}</span>
     </button>`).join('');
 }
 

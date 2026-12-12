@@ -40,27 +40,29 @@
   };
 
   // Рівні строгості (як у NeverSink: 0 toosoft … 6 uberplus)
-  //  hideFrom      — з якого тиру економіка ховається на картах (AreaLevel ≥ 65)
+  //  junkEx        — валюта/руни/есенції… дешевші за стільки Exalted (за живими цінами) — сміття,
+  //                  ховається на картах (AreaLevel ≥ 65); можна змінити в config.json → junk.maxExByLevel
+  //  junkCampaign  — показувати сміття в кампанії (дрібним стилем suppression)
   //  rareIlvl      — мін. ItemLevel рідкісних речей класу на картах
   //  otherRares    — показувати рідкісні НЕ свого класу на картах
   //  magic/normal  — 'all' | 'class' | 'none' (на картах)
   //  campaignHide  — що ховати ще в кампанії: '' | 'normal' | 'normal+magic'
   //  uniqueHideFrom — з якого тиру ховати дешеві унікалки на картах
   const LEVELS = [
-    { id: 0, key: '0-SOFT', rec: { char: '1-60', content: 'campaign, league start, SSF', ua: '1–60 · кампанія, старт ліги, SSF' }, name: 'Дуже мʼякий', hint: 'Показує майже все. Для старту ліги та SSF.',
-      hideFrom: null, suppression: false, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'all', campaignHide: '', uniqueHideFrom: null },
-    { id: 1, key: '1-REGULAR', rec: { char: '1-70', content: 'campaign, waystones T1-T5', ua: '1–70 · кампанія, вейстоуни T1–T5' }, name: 'Звичайний', hint: 'Ховає звичайні речі не свого класу на картах.',
-      hideFrom: null, suppression: true, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'class', campaignHide: '', uniqueHideFrom: null },
-    { id: 2, key: '2-SEMI-STRICT', rec: { char: '1-85', content: 'campaign, waystones T1-T10', ua: '1–85 · кампанія, вейстоуни T1–T10 (рекомендований)' }, name: 'Напівстрогий', hint: 'Найпопулярніший. Ховає найдешевшу валюту T6 і сміттєві magic на картах.',
-      hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: true, magic: 'class', normal: 'none', campaignHide: '', uniqueHideFrom: null },
+    { id: 0, key: '0-SOFT', rec: { char: '1-60', content: 'campaign, league start, SSF', ua: '1–60 · кампанія, старт ліги, SSF' }, name: 'Дуже мʼякий', hint: 'Показує все: уся валюта й усі речі. Для проходження кампанії, старту ліги та SSF.',
+      junkEx: 0, junkCampaign: true, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'all', campaignHide: '', uniqueHideFrom: null },
+    { id: 1, key: '1-REGULAR', rec: { char: '1-70', content: 'campaign, waystones T1-T5', ua: '1–70 · кампанія, вейстоуни T1–T5' }, name: 'Звичайний', hint: 'Ховає на картах лише зовсім дешеве сміття і білі речі не свого класу.',
+      junkEx: 0.1, junkCampaign: true, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'class', campaignHide: '', uniqueHideFrom: null },
+    { id: 2, key: '2-SEMI-STRICT', rec: { char: '1-85', content: 'campaign, waystones T1-T10', ua: '1–85 · кампанія, вейстоуни T1–T10 (рекомендований)' }, name: 'Напівстрогий', hint: 'Найпопулярніший. Ховає на картах дешеву валюту та сміттєві magic.',
+      junkEx: 0.3, junkCampaign: true, rareIlvl: 0, otherRares: true, magic: 'class', normal: 'none', campaignHide: '', uniqueHideFrom: null },
     { id: 3, key: '3-STRICT', rec: { char: '70-90', content: 'waystones T6-T15', ua: '70–90 · вейстоуни T6–T15' }, name: 'Строгий', hint: 'Рідкісні — тільки свого класу та біжутерія. Magic не видно на картах.',
-      hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: false, magic: 'none', normal: 'none', campaignHide: '', uniqueHideFrom: null },
-    { id: 4, key: '4-VERY-STRICT', rec: { char: '85+', content: 'waystones T13+, not for leveling', ua: '85+ · вейстоуни T13+, не для прокачки' }, name: 'Дуже строгий', hint: 'Валюта від T4. Рідкісні класу з ilvl 75+. У кампанії ховає білі речі не свого класу.',
-      hideFrom: 'T5', suppression: true, rareIlvl: 75, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal', uniqueHideFrom: null },
-    { id: 5, key: '5-UBER-STRICT', rec: { char: '90+', content: 'waystones T15+, juiced maps', ua: '90+ · вейстоуни T15+, «соковиті» карти' }, name: 'Убер-строгий', hint: 'Рідкісні класу з ilvl 81+. Дешеві унікалки T6 сховані.',
-      hideFrom: 'T5', suppression: true, rareIlvl: 81, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T6' },
-    { id: 6, key: '6-UBER-PLUS-STRICT', rec: { char: '95+', content: 'T16, pinnacle farming', ua: '95+ · T16, фарм пінаклів' }, name: 'Убер+', hint: 'Тільки цінне: валюта від T3, рідкісні класу ilvl 82+, унікалки від T4.',
-      hideFrom: 'T4', suppression: true, rareIlvl: 82, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T5' }
+      junkEx: 0.7, junkCampaign: true, rareIlvl: 0, otherRares: false, magic: 'none', normal: 'none', campaignHide: '', uniqueHideFrom: null },
+    { id: 4, key: '4-VERY-STRICT', rec: { char: '85+', content: 'waystones T13+, not for leveling', ua: '85+ · вейстоуни T13+, не для прокачки' }, name: 'Дуже строгий', hint: 'Рідкісні класу з ilvl 75+. У кампанії ховає білі речі не свого класу.',
+      junkEx: 1.5, junkCampaign: true, rareIlvl: 75, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal', uniqueHideFrom: null },
+    { id: 5, key: '5-UBER-STRICT', rec: { char: '90+', content: 'waystones T15+, juiced maps', ua: '90+ · вейстоуни T15+, «соковиті» карти' }, name: 'Убер-строгий', hint: 'Сміття сховане й у кампанії. Рідкісні класу з ilvl 81+, дешеві унікалки T6 сховані.',
+      junkEx: 4, junkCampaign: false, rareIlvl: 81, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T6' },
+    { id: 6, key: '6-UBER-PLUS-STRICT', rec: { char: '95+', content: 'T16, pinnacle farming', ua: '95+ · T16, фарм пінаклів' }, name: 'Убер+', hint: 'Тільки цінне: рідкісні класу ilvl 82+, унікалки від T4.',
+      junkEx: 10, junkCampaign: false, rareIlvl: 82, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T5' }
   ];
 
   // Класи й асцендансі PoE2 (poe2db.tw/us/Ascendancy_class)
@@ -194,6 +196,14 @@
     return { weapons: [...w], defences: [...d] };
   }
 
+  // Розміри купок, для яких сміття ще показується (ціна купки ≥ порогу строгості)
+  const STACKS = [2, 3, 5, 10, 20];
+  function junkExFor(config, levelId) {
+    const arr = config?.junk?.maxExByLevel;
+    const v = Array.isArray(arr) ? arr[levelId] : undefined;
+    return typeof v === 'number' ? v : (LEVELS[levelId] || LEVELS[2]).junkEx;
+  }
+
   const tierOf = div => (THRESHOLDS.find(t => div >= t.min) || { name: 'T6' }).name;
   const tierIdx = t => TIERS.indexOf(t);
   const q = s => `"${String(s).replace(/"/g, '')}"`;
@@ -315,15 +325,14 @@
     // Є ціна → вирішує тільки ціна: дешевше за maxEx — сміття, дорожче — у звичайні тири
     //          (навіть якщо колись стояло у твоєму списку baseTypes).
     // Ціни немає → довіряємо старому списку з config.json.
-    // auto: категорії, де все дешеве автоматично йде в сміття (не General Currency: там Exalted = 1 ex).
+    // Поріг (junkEx) залежить від строгості; never — ніколи не сміття (ключова валюта, сплінтери).
     const junkCfg = config.junk || {};
     const junk = [];
     const never = new Set(junkCfg.never || []);
     function junkFor(category, cat, items) {
       const list = new Set(cat.suppression?.baseTypes || []);
-      const auto = (junkCfg.auto || []).includes(category);
-      if (!list.size && !auto) return [];
-      const maxEx = cat.suppression?.maxEx ?? junkCfg.maxEx ?? 1;
+      const auto = true;
+      const maxEx = junkEx;
       const rep = { category, maxEx, auto: [], fromList: [], rescued: [] };
       const res = [];
       const seenNames = new Set();
@@ -344,7 +353,7 @@
     }
 
     let n = 0;
-    const hideIdx = L.hideFrom ? tierIdx(L.hideFrom) : 99;
+    const junkEx = junkExFor(config, L.id);
 
     // Секція «Під білд» першою — щоб ці речі не перехопили інші блоки
     const buildUniques = classMode ? (opts.buildUniques || []) : [];
@@ -364,7 +373,7 @@
       const items = byCat[category];
       if (!items?.length) continue;
       const cat = config.categories[category];
-      const suppressed = L.suppression ? junkFor(category, cat, items) : [];
+      const suppressed = junkEx > 0 ? junkFor(category, cat, items) : [];
       const blocks = [];
       let count = 0;
 
@@ -374,8 +383,6 @@
         inTier.forEach(i => { (tiered[tier][category] = tiered[tier][category] || []).push(i.name); });
         const st = styleOf(config, category, tier);
         if (!st) continue;
-        const hidden = tierIdx(tier) >= hideIdx;
-
         // предмети з рівнем (Uncut gems, Flux) — окремо, з ItemLevel
         const plain = inTier.filter(i => splitLevel(i.name).level == null).map(i => i.name).sort();
         const levelled = {};
@@ -390,23 +397,31 @@
           groups.push({ conds: [`BaseType == ${q(base)}`, `GemLevel >= ${lvl}`], n: 1 });
         }
         for (const g of groups) {
-          if (!hidden) {
-            blocks.push(block('Show', TIER_LABEL[tier], g.conds, st));
-          } else {
-            blocks.push(block('Show', `${tier} campaign`, ['AreaLevel <= 64', ...g.conds], st));
-            blocks.push(block('Hide', `${tier} maps`, ['AreaLevel >= 65', ...g.conds]));
-          }
+          blocks.push(block('Show', TIER_LABEL[tier], g.conds, st));
           count += g.n;
-          if (hidden) stats.hidden += g.n; else stats.shown += g.n;
+          stats.shown += g.n;
         }
       }
 
-      // Suppression з конфігу (твої списки «сміття»)
+      // Сміття: купка, що разом варта порогу, лишається видимою (як стаки в NeverSink)
       if (suppressed.length) {
         const sup = cat.suppression || config.categories['General Currency'].suppression;
-        const showSt = { fontSize: sup.show.fontSize, textColor: sup.show.textColor, borderColor: sup.show.borderColor, backgroundColor: sup.show.backgroundColor };
-        blocks.push(block('Show', 'Suppression campaign', [`AreaLevel ${sup.show.areaLevel}`, `BaseType == ${qList(suppressed)}`], showSt));
-        blocks.push(block('Hide', 'Suppression maps', [`AreaLevel ${sup.hide.areaLevel}`, `BaseType == ${qList(suppressed)}`]));
+        const st = items.find(i => i.tier) ? styleOf(config, category, 'T6') || styleOf(config, category, 'T5') : null;
+        const priceEx = Object.fromEntries(items.filter(i => i.priceDiv > 0).map(i => [i.name, i.priceDiv * divEx]));
+        let prev = 1;
+        for (const size of STACKS) {
+          const names = suppressed.filter(nm => priceEx[nm] && Math.ceil(junkEx / priceEx[nm]) > prev && Math.ceil(junkEx / priceEx[nm]) <= size);
+          if (names.length && st) blocks.push(block('Show', `Stack ${size}+`, [`StackSize >= ${size}`, `BaseType == ${qList(names)}`], st));
+          prev = size;
+        }
+        if (L.junkCampaign) {
+          const showSt = { fontSize: sup.show.fontSize, textColor: sup.show.textColor, borderColor: sup.show.borderColor, backgroundColor: sup.show.backgroundColor };
+          blocks.push(block('Show', 'Junk campaign', ['AreaLevel <= 64', `BaseType == ${qList(suppressed)}`], showSt));
+          blocks.push(block('Hide', 'Junk maps', ['AreaLevel >= 65', `BaseType == ${qList(suppressed)}`]));
+        } else {
+          blocks.push(block('Hide', 'Junk', [`BaseType == ${qList(suppressed)}`]));
+        }
+        stats.hidden += suppressed.length;
       }
 
       if (blocks.length) {
@@ -646,6 +661,6 @@
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
     baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
-    generate, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
+    generate, junkExFor, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
   };
 });

@@ -1402,21 +1402,24 @@
     }
   ],
   "junk": {
-    "_про": "Сміття (suppression) за поточними цінами: з ціною < maxEx (Exalted) — сміття, дорожче — у тири, навіть якщо стоїть у baseTypes. Без ціни — за списком baseTypes. auto — категорії, де все дешеве йде в сміття автоматично. maxEx можна задати й у suppression категорії. never — ніколи не сміття (ціна за штуку, збираються стаками).",
-    "maxEx": 1,
-    "auto": [
-      "Socketables",
-      "Essences",
-      "Soul Cores",
-      "Omens",
-      "Catalyst",
-      "Abyssal Bones",
-      "Gold Liquids",
-      "Idols",
-      "Verisium",
-      "Forgemarks"
+    "_про": "Сміття за живими цінами. Поріг у Exalted для кожної строгості 0–6 (maxExByLevel): дешевше — ховається на картах (на 0-SOFT не ховається нічого, на 5–6 і в кампанії). Купка, яка разом коштує не менше порогу, лишається видимою. Предмети без ціни — за твоїм списком suppression.baseTypes. never — ніколи не сміття (ключова валюта, сплінтери).",
+    "maxExByLevel": [
+      0,
+      0.1,
+      0.3,
+      0.7,
+      1.5,
+      4,
+      10
     ],
     "never": [
+      "Exalted Orb",
+      "Chaos Orb",
+      "Divine Orb",
+      "Orb of Annulment",
+      "Greater Jeweller's Orb",
+      "Perfect Jeweller's Orb",
+      "Mirror of Kalandra",
       "Breach Splinter",
       "Simulacrum Splinter",
       "Verisium"
