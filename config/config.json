@@ -1324,6 +1324,22 @@
       "backgroundColor": "20 20 0 255",
       "effect": "Orange Temp",
       "minimapIcon": "1 Yellow Cross"
+    },
+    "buildBase": {
+      "fontSize": 45,
+      "textColor": "255 255 119 255",
+      "borderColor": "227 26 232 255",
+      "backgroundColor": "40 30 0 240",
+      "alertSound": "2 300",
+      "effect": "Yellow",
+      "minimapIcon": "1 Yellow Star"
+    },
+    "buildCraft": {
+      "fontSize": 40,
+      "textColor": "255 255 255 255",
+      "borderColor": "227 26 232 255",
+      "backgroundColor": "20 20 20 230",
+      "minimapIcon": "2 White Star"
     }
   },
   "neverSinkStyles": {

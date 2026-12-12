@@ -355,17 +355,28 @@
     let n = 0;
     const junkEx = junkExFor(config, L.id);
 
-    // Секція «Під білд» першою — щоб ці речі не перехопили інші блоки
+    // Секція «Під білд» першою — щоб ці речі не перехопили інші блоки.
+    // Джерела: гайди maxroll (у режимі під клас) і білди топ-гравців, вставлені кодом Path of Building.
     const buildUniques = classMode ? (opts.buildUniques || []) : [];
-    if (buildUniques.length) {
-      const idx = uniqueIndex(snapshot);
-      const bases = [...new Set(buildUniques.map(u => idx[u]?.base).filter(b => b && (!known || known.has(b))))].sort();
-      if (bases.length) {
-        out.push(section(++n, 'Build uniques'));
-        out.push(block('Show', null, ['Rarity Unique', `BaseType == ${qList(bases)}`], styleOf(config, 'Build Uniques', 'T1')));
-        stats.sections.push({ name: 'Унікалки під білд', count: buildUniques.length });
-        stats.shown += buildUniques.length;
+    const pob = opts.pobBuilds || [];
+    const okBase = b => b && (!known || known.has(b));
+    const idx = uniqueIndex(snapshot);
+    const uBases = [...new Set([
+      ...buildUniques.map(u => idx[u]?.base),
+      ...pob.flatMap(b => b.uniques.map(u => u.base || idx[u.name]?.base))
+    ].filter(okBase))].sort();
+    const rBases = [...new Set(pob.flatMap(b => b.rareBases).filter(okBase))].sort();
+    if (uBases.length || rBases.length) {
+      out.push(section(++n, 'Build items'));
+      const gs = config.gear || {};
+      if (uBases.length) out.push(block('Show', null, ['Rarity Unique', `BaseType == ${qList(uBases)}`], styleOf(config, 'Build Uniques', 'T1')));
+      if (rBases.length) {
+        out.push(block('Show', null, ['Rarity Rare', `BaseType == ${qList(rBases)}`], gs.buildBase || gs.rareClass));
+        out.push(block('Show', null, ['Rarity Normal Magic', 'ItemLevel >= 80', `BaseType == ${qList(rBases)}`], gs.buildCraft || gs.normalClass));
       }
+      const nu = new Set([...buildUniques, ...pob.flatMap(b => b.uniques.map(u => u.name))]).size;
+      stats.sections.push({ name: 'Під білд', count: nu + rBases.length });
+      stats.shown += nu + rBases.length;
     }
 
     for (const category of order) {
@@ -548,6 +559,55 @@
     };
   }
 
+  // ================= Path of Building: спорядження топ-гравців =================
+  // Код PoB = base64url(zlib(XML)). Розпаковка — ззовні (браузер: DecompressionStream, Node: zlib).
+  function pobCodeToBytes(code) {
+    const b64 = String(code).trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    const bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+    return Uint8Array.from(bin, c => c.charCodeAt(0));
+  }
+  const unXml = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&');
+
+  // XML білда → клас, асцендансі, рівень, унікалки (назва + база), бази рідкісних речей
+  function parsePobXml(xml, knownNames) {
+    const known = knownNames ? new Set(knownNames) : null;
+    const attr = (tag, name) => new RegExp(`<${tag}\\b[^>]*\\b${name}="([^"]*)"`).exec(xml)?.[1] || '';
+    const build = { className: unXml(attr('Build', 'className')), ascendancy: unXml(attr('Build', 'ascendClassName')), level: +attr('Build', 'level') || null, uniques: [], rareBases: [] };
+    if (build.ascendancy === 'None') build.ascendancy = '';
+    const baseOf = line => {
+      const l = line.replace(/^Superior\s+/, '').trim();
+      if (!known || known.has(l)) return l;
+      let best = null;
+      for (const k of known) if (l.endsWith(' ' + k) && (!best || k.length > best.length)) best = k;
+      return best;
+    };
+    for (const m of xml.matchAll(/<Item\b[^>]*>([\s\S]*?)<\/Item>/g)) {
+      const lines = unXml(m[1]).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const r = lines.findIndex(l => /^Rarity:/i.test(l));
+      if (r < 0) continue;
+      const rarity = lines[r].split(':')[1].trim().toUpperCase();
+      if (rarity === 'UNIQUE' && lines[r + 2]) {
+        const base = baseOf(lines[r + 2]);
+        if (base) build.uniques.push({ name: lines[r + 1], base });
+      } else if (rarity === 'RARE' && lines[r + 2]) {
+        const base = baseOf(lines[r + 2]);
+        if (base) build.rareBases.push(base);
+      }
+    }
+    build.uniques = build.uniques.filter((u, i, a) => a.findIndex(x => x.name === u.name) === i);
+    build.rareBases = [...new Set(build.rareBases)];
+    if (!build.className && !build.uniques.length && !build.rareBases.length) throw new Error('У коді немає білда Path of Building');
+    return build;
+  }
+
+  // Чи підходить білд під вибрані класи (асцендансі, базовий клас або асцендансі базового класу)
+  function pobMatches(build, classes) {
+    if (!classes?.length) return true;
+    return classes.some(c => ASCENDANCIES[c]
+      ? c === build.className
+      : c === build.ascendancy || (!build.ascendancy && baseClassOf(c) === build.className));
+  }
+
   // ================= Злиття з фільтром NeverSink =================
   // Фільтр NeverSink — основа (спорядження, цінні бази, UnidentifiedItemTier, прокачка).
   // Наш шар (живі ціни, твої кольори/звуки, унікалки під білд) іде першим — у PoE спрацьовує
@@ -661,6 +721,6 @@
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
     baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
-    generate, junkExFor, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
+    generate, junkExFor, pobCodeToBytes, parsePobXml, pobMatches, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
   };
 });

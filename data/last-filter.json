@@ -303,7 +303,6 @@
       "Adept Rune",
       "Ancient Rune of Animosity",
       "Ancient Rune of Blades",
-      "Ancient Rune of Decay",
       "Ancient Rune of Detonation",
       "Ancient Rune of Discovery",
       "Ancient Rune of Dueling",
@@ -397,7 +396,6 @@
       "Warding Rune of Annihilation",
       "Warding Rune of Armature",
       "Warding Rune of Bodyguards",
-      "Warding Rune of Courage",
       "Warding Rune of Disintegration",
       "Warding Rune of Heart",
       "Warding Rune of Nourishment",
@@ -672,47 +670,11 @@
     ]
   },
   "T6": {
-    "General Currency": [
-      "Orb of Alchemy",
-      "Artificer's Orb",
-      "Glassblower's Bauble",
-      "Chance Shard",
-      "Arcanist's Etcher",
-      "Lesser Jeweller's Orb",
-      "Regal Orb",
-      "Armourer's Scrap",
-      "Artificer's Shard",
-      "Greater Orb of Augmentation",
-      "Greater Orb of Transmutation",
-      "Vaal Orb",
-      "Blacksmith's Whetstone",
-      "Regal Shard"
-    ],
-    "Socketables": [
-      "Greater Stone Rune",
-      "Lesser Desert Rune",
-      "Lesser Rebirth Rune",
-      "Greater Mind Rune",
-      "Lesser Body Rune",
-      "Lesser Glacial Rune",
-      "Lesser Mind Rune",
-      "Lesser Stone Rune"
-    ],
-    "Essences": [
-      "Essence of the Mind",
-      "Lesser Essence of the Mind",
-      "Greater Essence of the Mind"
-    ],
     "Catalyst": [
       "Breach Splinter"
     ],
     "Verisium": [
-      "Verisium",
-      "Runic Alloy"
-    ],
-    "Forgemarks": [
-      "Crimson Leather",
-      "Crimson Copper"
+      "Verisium"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 6)",

@@ -84,6 +84,10 @@ summary{cursor:pointer;color:var(--gold);min-height:32px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1a1209;padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 input[type=file]{font-size:14px;max-width:100%}
+textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospace;background:#241c13;color:var(--ink);border:1px solid var(--gold2);border-radius:6px;padding:10px;resize:vertical}
+.pob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:6px}
+.pob .b{color:var(--mute);font-size:13px;display:block}
+.pob.off{opacity:.45}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -162,6 +166,14 @@ input[type=file]{font-size:14px;max-width:100%}
       <div class="note" id="uq-note"></div>
       <div class="uq" id="uniques"></div>
     </section>
+
+    <section class="step" id="s-pob">
+      <h2><b>4</b>Спорядження топ-гравців</h2>
+      <p>Відкрий poe.ninja → Builds, вибери клас і відкрий когось із верху списку → кнопка Path of Building → скопіюй код і встав сюди. Його унікалки та бази рідкісних речей підсвітяться у фільтрі. У режимі «під клас» беруться лише білди вибраних класів. Код розбирається тут, у тебе, нікуди не надсилається.</p>
+      <textarea id="pob-code" rows="3" placeholder="Код Path of Building" aria-label="Код Path of Building"></textarea>
+      <div class="row" style="margin-top:8px"><button class="main" id="pob-add">Додати білд</button></div>
+      <div class="uq" id="pob-list" style="margin-top:10px"></div>
+    </section>
   </div>
 
   <aside>
@@ -200,7 +212,7 @@ const store = {
 
 let desktop = null, app = false, appAccess = false, appBusy = false, appCollector = null, sys = 'win32';
 let config = null, snap = null, local = false, result = null, known = null, baseKnown = null, nsText = null, nsInfo = null;
-const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true, restyle: true }, store.get('state', {}));
+const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true, restyle: true, pob: [] }, store.get('state', {}));
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 function save() { store.set('state', S); }
@@ -323,19 +335,27 @@ function opts() {
   const classMode = S.mode === 'class' && S.classes.length;
   const L = G.LEVELS[S.level];
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: G.filterName(L, classMode ? S.classes : []), known, restyle: S.restyle };
+  const pobBuilds = (S.pob || []).filter(b => !classMode || G.pobMatches(b, S.classes));
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, pobBuilds, filterName: G.filterName(L, classMode ? S.classes : []), known, restyle: S.restyle };
 }
 
 function previewItems() {
   const pick = t => (snap.economy.filter(e => e.group === 'Currency' && G.tierOf(e.priceDiv ?? 0) === t).sort((a, b) => b.priceDiv - a.priceDiv)[0] || {}).name;
   const L = G.LEVELS[S.level];
-  const hideIdx = L.hideFrom ? G.TIERS.indexOf(L.hideFrom) : 99;
+  const thr = G.junkExFor(config, L.id), never = config.junk?.never || [];
   const items = [];
-  for (const t of G.TIERS) { const n = pick(t); if (n) items.push({ text: n, st: G.styleOf(config, 'General Currency', t), hidden: G.TIERS.indexOf(t) >= hideIdx }); }
+  for (const t of G.TIERS) {
+    const n = pick(t); if (!n) continue;
+    const e = snap.economy.find(x => x.name === n);
+    const hidden = thr > 0 && !never.includes(n) && (e.priceDiv ?? 0) * (snap.divineInEx || 0) < thr;
+    items.push({ text: n, st: G.styleOf(config, 'General Currency', t), hidden });
+  }
   const topU = [...snap.uniques].filter(u => u.priceDiv).sort((a, b) => b.priceDiv - a.priceDiv)[0];
   if (topU) items.splice(1, 0, { text: topU.base, st: G.styleOf(config, 'Uniques', 'T0') });
   const o = opts();
-  if (o.buildUniques.length) { const u = snap.uniques.find(x => x.name === o.buildUniques[0]); if (u) items.splice(2, 0, { text: u.base, st: G.styleOf(config, 'Build Uniques', 'T1') }); }
+  const pu = o.pobBuilds.flatMap(b => b.uniques)[0];
+  if (pu) items.splice(2, 0, { text: pu.base, st: G.styleOf(config, 'Build Uniques', 'T1') });
+  else if (o.buildUniques.length) { const u = snap.uniques.find(x => x.name === o.buildUniques[0]); if (u) items.splice(2, 0, { text: u.base, st: G.styleOf(config, 'Build Uniques', 'T1') }); }
   items.push({ text: o.mode === 'class' ? (o.weapons[0] || 'Rare') .replace(/s$/, '') : 'Rare Bow', st: config.gear?.rareClass });
   items.push({ text: 'Waystone (Tier 16)', st: config.gear?.waystoneHigh });
   return items;
@@ -350,8 +370,55 @@ function renderPreview() {
   }).join('');
 }
 
+// ---------- Білди топ-гравців (код Path of Building) ----------
+async function inflate(bytes) {
+  const ds = new DecompressionStream('deflate');
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
+  return out.text();
+}
+async function pobXmlFrom(input) {
+  const t = input.trim();
+  if (t.startsWith('<')) return t;
+  const m = /pobb\.in\/([A-Za-z0-9_-]+)/.exec(t);
+  if (m) {
+    if (!(app && appAccess)) throw new Error('посилання pobb.in відкриваються лише в застосунку — встав сам код');
+    return pobXmlFrom(await curl(`https://pobb.in/${m[1]}/raw`));
+  }
+  return inflate(G.pobCodeToBytes(t));
+}
+function renderPob() {
+  const list = S.pob || [];
+  const classMode = S.mode === 'class' && S.classes.length;
+  $('pob-list').innerHTML = list.length ? list.map((b, i) => {
+    const on = !classMode || G.pobMatches(b, S.classes);
+    return `<div class="pob${on ? '' : ' off'}"><div><strong>${esc(b.ascendancy || b.className || 'Білд')}</strong>${b.ascendancy && b.className ? ' · ' + esc(b.className) : ''}${b.level ? ' · рівень ' + esc(b.level) : ''}
+      <span class="b">${b.uniques.length} унікалок: ${esc(b.uniques.map(u => u.name).join(', ') || '—')}</span>
+      <span class="b">${b.rareBases.length} баз рідкісних: ${esc(b.rareBases.join(', ') || '—')}</span>
+      ${on ? '' : '<span class="b">не для вибраних класів — у фільтр не йде</span>'}</div>
+      <button data-pob="${i}">Прибрати</button></div>`;
+  }).join('') : '<span class="cap">Ще немає білдів.</span>';
+}
+$('pob-list').addEventListener('click', e => {
+  const i = e.target.closest('[data-pob]')?.dataset.pob; if (i == null) return;
+  S.pob.splice(+i, 1); save(); run();
+});
+$('pob-add').addEventListener('click', async () => {
+  const code = $('pob-code').value; if (!code.trim()) return;
+  const btn = $('pob-add'); btn.disabled = true;
+  try {
+    const b = G.parsePobXml(await pobXmlFrom(code), known);
+    S.pob = [...(S.pob || []), b].slice(-20); save();
+    $('pob-code').value = ''; run();
+    toast(`Додано: ${b.ascendancy || b.className} — ${b.uniques.length} унікалок, ${b.rareBases.length} баз`);
+  } catch (e) {
+    const m = String(e.message || e);
+    toast(/pobb\.in|Path of Building/.test(m) ? m : 'Це не схоже на код Path of Building — скопіюй його ще раз повністю');
+  }
+  btn.disabled = false;
+});
+
 function run() {
-  renderFacts(); renderClasses(); renderItems(); renderPreview();
+  renderFacts(); renderClasses(); renderItems(); renderPreview(); renderPob();
   if (!snap || !config) return;
   const o = opts();
   try {

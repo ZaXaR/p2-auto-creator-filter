@@ -5,6 +5,7 @@
 //   node index.js --offline                         — без запитів, з data/snapshot.json
 //   node index.js --neversink "NeverSink.filter" --level 0 --class Deadeye — обʼєднати з фільтром NeverSink
 //     (+ --ns-colors — лишити його оригінальні кольори замість твоєї палітри)
+//   node index.js --pob builds.txt --class Duelist  — спорядження топ-гравців: файл з кодами Path of Building (по одному в рядку)
 //   node index.js --levels                          — таблиця строгостей і рекомендованих рівнів
 const fs = require('fs');
 const path = require('path');
@@ -48,7 +49,19 @@ function arg(name, def) {
   const nsPath = arg('neversink');
   const nsText = typeof nsPath === 'string' ? fs.readFileSync(nsPath, 'utf8') : null;
   if (nsText) known = [...new Set([...(known || []), ...G.namesFromFilter(nsText)])];
-  const o = { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known, restyle: !arg('ns-colors', false) };
+  const pobBuilds = [];
+  const pobPath = arg('pob');
+  if (typeof pobPath === 'string') {
+    const zlib = require('zlib');
+    for (const code of fs.readFileSync(pobPath, 'utf8').split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+      try {
+        const b = G.parsePobXml(zlib.inflateSync(Buffer.from(G.pobCodeToBytes(code))).toString('utf8'), known);
+        if (G.pobMatches(b, classes)) pobBuilds.push(b);
+        console.log(`🧙 PoB: ${b.ascendancy || b.className} — ${b.uniques.length} унікалок, ${b.rareBases.length} баз` + (G.pobMatches(b, classes) ? '' : ' (не для вибраних класів)'));
+      } catch (e) { console.log('⚠ PoB: не вдалося прочитати код — ' + e.message); }
+    }
+  }
+  const o = { pobBuilds, level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known, restyle: !arg('ns-colors', false) };
   const r = nsText ? G.mergeWithNeverSink(nsText, snapshot, config, o) : G.generate(snapshot, config, o);
   console.log(`🎚 Строгість ${L.key} — рекомендований рівень персонажа: ${L.rec.ua}`);
   if (nsText) console.log(`🧩 Основа NeverSink ${r.neverSink.version} · ${r.neverSink.type}` + (r.restyle ? ` · перефарбовано ${r.restyle.restyled} блоків` : ' · кольори NeverSink'));
