@@ -61,7 +61,15 @@ function arg(name, def) {
       } catch (e) { console.log('⚠ PoB: не вдалося прочитати код — ' + e.message); }
     }
   }
-  const o = { pobBuilds, level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known, restyle: !arg('ns-colors', false) };
+  let guideBases = null;
+  if (classes.length) {
+    try {
+      const g = G.guideBasesFor(snapshot, classes, require('./web/base-classes.json').bases);
+      guideBases = { endgame: g.endgame.map(b => b.name), leveling: g.leveling.map(b => b.name) };
+      console.log(`📚 Бази з гайдів maxroll: ${g.endgame.length} ендгейм, ${g.leveling.length} прокачка`);
+    } catch { /* немає base-classes.json */ }
+  }
+  const o = { pobBuilds, guideBases, level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName, known, restyle: !arg('ns-colors', false) };
   const r = nsText ? G.mergeWithNeverSink(nsText, snapshot, config, o) : G.generate(snapshot, config, o);
   console.log(`🎚 Строгість ${L.key} — рекомендований рівень персонажа: ${L.rec.ua}`);
   if (nsText) console.log(`🧩 Основа NeverSink ${r.neverSink.version} · ${r.neverSink.type}` + (r.restyle ? ` · перефарбовано ${r.restyle.restyled} блоків` : ' · кольори NeverSink'));

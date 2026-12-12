@@ -31,7 +31,7 @@ header .wrap{padding-block:28px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;a
 .facts strong{color:var(--ink);font-weight:600}
 main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding-block:24px 60px}
 @media(max-width:960px){main.wrap{grid-template-columns:minmax(0,1fr)}}
-section.step{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:20px;margin-bottom:18px}
+section.step,details.step{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:20px;margin-bottom:18px}
 section.step>p{color:var(--mute);margin:8px 0 14px;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .levels{display:grid;gap:6px;margin-top:12px}
@@ -165,10 +165,14 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
       <h3 style="font-size:16px">Унікалки з гайдів maxroll</h3>
       <div class="note" id="uq-note"></div>
       <div class="uq" id="uniques"></div>
+      <h3 style="font-size:16px;margin-top:18px">Бази спорядження з гайдів maxroll</h3>
+      <div class="note" id="gb-note"></div>
+      <div class="uq" id="gbases"></div>
     </section>
 
-    <section class="step" id="s-pob">
-      <h2><b>4</b>Білди топ-гравців і гайди</h2>
+    <details class="step" id="s-pob">
+      <summary><h2 style="display:inline;margin:0"><b>4</b>Додатково: свій білд вручну</h2></summary>
+      <p class="cap">Необовʼязково. Унікалки й бази з гайдів maxroll уже підтягуються самі (крок 3). Сюди — лише якщо хочеш додати конкретний білд.</p>
       <p>Встав будь-що з цього — унікалки (і бази рідкісних речей з PoB) підсвітяться у фільтрі:</p>
       <ul class="cap" style="margin:0 0 10px;padding-left:18px">
         <li><strong>poe.ninja</strong> → Builds → топовий персонаж → Path of Building → код;</li>
@@ -179,7 +183,7 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
       <textarea id="pob-code" rows="3" placeholder="Код Path of Building, текст гайда або посилання" aria-label="Код Path of Building, текст гайда або посилання"></textarea>
       <div class="row" style="margin-top:8px"><button class="main" id="pob-add">Додати білд</button></div>
       <div class="uq" id="pob-list" style="margin-top:10px"></div>
-    </section>
+    </details>
   </div>
 
   <aside>
@@ -217,8 +221,9 @@ const store = {
 };
 
 let desktop = null, app = false, appAccess = false, appBusy = false, appCollector = null, sys = 'win32';
+let baseClasses = null;
 let config = null, snap = null, local = false, result = null, known = null, baseKnown = null, nsText = null, nsInfo = null;
-const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true, restyle: true, pob: [] }, store.get('state', {}));
+const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], offBases: [], merge: true, restyle: true, pob: [] }, store.get('state', {}));
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 function save() { store.set('state', S); }
@@ -335,6 +340,15 @@ function renderItems() {
     <label><input type="checkbox" data-u="${esc(u.name)}" ${S.offUniques.includes(u.name) ? '' : 'checked'}>
       <span><span class="nm">${esc(u.name)}</span><span class="b">${esc(u.base)} · у ${u.guides} гайд(ах)</span></span>
       <span class="p">${esc(fmtDiv(u.priceDiv))}</span></label>`).join('');
+  const gbs = G.guideBasesFor(snap, S.classes, baseClasses);
+  const all = [...gbs.endgame.map(b => ({ ...b, lv: false })), ...gbs.leveling.map(b => ({ ...b, lv: true }))].filter(b => !known || known.includes(b.name));
+  $('gb-note').textContent = !baseClasses ? 'Немає base-classes.json — бази з гайдів недоступні.'
+    : all.length ? 'Рідкісні речі на цих базах підсвічуються завжди (ендгейм) або лише в кампанії (прокачка). Знято галочку — база не підсвічується.'
+    : (bu.guides.length && !S.classes.some(c => G.guidesFor(snap, c).some(g => g.items)) ? 'Дані гайдів старі — натисни «Зібрати дані», щоб підтягнути бази.' : 'Гайди не називають конкретних баз для цього класу.');
+  $('gbases').innerHTML = all.map(b => `
+    <label><input type="checkbox" data-gb="${esc(b.name)}" ${S.offBases.includes(b.name) ? '' : 'checked'}>
+      <span><span class="nm">${esc(b.name)}</span><span class="b">${esc(b.cls)} · у ${b.guides} гайд(ах)${b.lv ? ' · прокачка' : ''}</span></span>
+      <span class="p"></span></label>`).join('');
 }
 
 function opts() {
@@ -342,7 +356,12 @@ function opts() {
   const L = G.LEVELS[S.level];
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
   const pobBuilds = (S.pob || []).filter(b => !classMode || G.pobMatches(b, S.classes));
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, pobBuilds, filterName: G.filterName(L, classMode ? S.classes : []), known, restyle: S.restyle };
+  let guideBases = null;
+  if (classMode && baseClasses) {
+    const g = G.guideBasesFor(snap, S.classes, baseClasses), on = b => !S.offBases.includes(b.name);
+    guideBases = { endgame: g.endgame.filter(on).map(b => b.name), leveling: g.leveling.filter(on).map(b => b.name) };
+  }
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, pobBuilds, guideBases, filterName: G.filterName(L, classMode ? S.classes : []), known, restyle: S.restyle };
 }
 
 function previewItems() {
@@ -492,6 +511,7 @@ $('classes').addEventListener('click', e => {
 $('weapons').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w; S.weapons = S.weapons.includes(w) ? S.weapons.filter(x => x !== w) : [...S.weapons, w]; run(); });
 $('defences').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; S.defences = S.defences.includes(d) ? S.defences.filter(x => x !== d) : [...S.defences, d]; run(); });
 $('uniques').addEventListener('change', e => { const u = e.target.dataset.u; if (!u) return; S.offUniques = e.target.checked ? S.offUniques.filter(x => x !== u) : [...S.offUniques, u]; run(); });
+$('gbases').addEventListener('change', e => { const u = e.target.dataset.gb; if (!u) return; S.offBases = e.target.checked ? S.offBases.filter(x => x !== u) : [...S.offBases, u]; run(); });
 $('league').addEventListener('change', updateLeagueNote);
 $('ns-file').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -749,6 +769,7 @@ async function initDesktop() {
   try { config = await getJson('config.json'); } catch (e) { $('facts').textContent = 'Не знайдено config.json: ' + e.message; return; }
   try { snap = await getJson('snapshot.json'); } catch { snap = null; }
   try { baseKnown = known = (await getJson('known-basetypes.json')).names; } catch { known = null; }
+  try { baseClasses = (await getJson('base-classes.json')).bases; } catch { baseClasses = null; }
   try { const t = localStorage.getItem('p2f:ns'); if (t) setNeverSink(t, false); } catch {}
   if (snap) S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
   renderLeagues(); renderLevels(); run();

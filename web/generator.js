@@ -164,6 +164,20 @@
   }
 
   // Топ-унікалки для класу: з гайдів maxroll, без «загальних»
+  // Бази спорядження, які радять гайди maxroll для класів (baseClasses — web/base-classes.json).
+  // Із гайдів на прокачку — окремо: вони підсвічуються лише в кампанії.
+  function guideBasesFor(snapshot, classNames, baseClasses) {
+    const map = baseClasses || {};
+    const end = new Map(), lvl = new Map();
+    for (const c of classNames || []) for (const g of guidesFor(snapshot, c)) {
+      const target = /leveling/.test(g.slug) ? lvl : end;
+      for (const n of g.items || []) if (map[n]) target.set(n, (target.get(n) || 0) + 1);
+    }
+    for (const n of end.keys()) lvl.delete(n);
+    const list = m => [...m.entries()].map(([name, guides]) => ({ name, cls: map[name], guides })).sort((a, b) => a.cls.localeCompare(b.cls) || a.name.localeCompare(b.name));
+    return { endgame: list(end), leveling: list(lvl) };
+  }
+
   function buildUniquesFor(snapshot, classNames) {
     const generic = genericUniques(snapshot);
     const idx = uniqueIndex(snapshot);
@@ -367,8 +381,11 @@
       ...buildUniques.map(u => idx[u]?.base),
       ...pob.flatMap(b => b.uniques.map(u => u.base || idx[u.name]?.base))
     ].filter(okBase))].sort();
-    const rBases = [...new Set(pob.flatMap(b => b.rareBases).filter(okBase))].sort();
-    if (uBases.length || rBases.length) {
+    const gBases = classMode ? (opts.guideBases || {}) : {};
+    const gbn = a => (a || []).map(b => typeof b === 'string' ? b : b.name);
+    const rBases = [...new Set([...pob.flatMap(b => b.rareBases), ...gbn(gBases.endgame)].filter(okBase))].sort();
+    const lBases = gbn(gBases.leveling).filter(b => okBase(b) && !rBases.includes(b)).sort();
+    if (uBases.length || rBases.length || lBases.length) {
       out.push(section(++n, 'Build items'));
       const gs = config.gear || {};
       if (uBases.length) out.push(block('Show', null, ['Rarity Unique', `BaseType == ${qList(uBases)}`], styleOf(config, 'Build Uniques', 'T1')));
@@ -376,9 +393,10 @@
         out.push(block('Show', null, ['Rarity Rare', `BaseType == ${qList(rBases)}`], gs.buildBase || gs.rareClass));
         out.push(block('Show', null, ['Rarity Normal Magic', 'ItemLevel >= 80', `BaseType == ${qList(rBases)}`], gs.buildCraft || gs.normalClass));
       }
+      if (lBases.length) out.push(block('Show', null, ['AreaLevel <= 64', 'Rarity Rare', `BaseType == ${qList(lBases)}`], gs.buildBase || gs.rareClass));
       const nu = new Set([...buildUniques, ...pob.flatMap(b => b.uniques.map(u => u.name))]).size;
-      stats.sections.push({ name: 'Під білд', count: nu + rBases.length });
-      stats.shown += nu + rBases.length;
+      stats.sections.push({ name: 'Під білд', count: nu + rBases.length + lBases.length });
+      stats.shown += nu + rBases.length + lBases.length;
     }
 
     for (const category of order) {
@@ -750,7 +768,7 @@
 
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
-    baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
+    baseClassOf, guideTargets, guidesFor, buildUniquesFor, guideBasesFor, genericUniques, gearFor, tierOf, styleOf,
     generate, junkExFor, pobCodeToBytes, parsePobXml, pobMatches, textToBuild, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
   };
 });

@@ -148,7 +148,10 @@
       const title = (html.match(/<title>([^<]*)<\/title>/i)?.[1] || slug).replace(/\s*[-|]\s*Maxroll.*$/i, '').trim();
       const text = htmlToText(html);
       const found = res.filter(([, re]) => re.test(text)).map(([n]) => n);
-      return { slug, title, uniques: found };
+      // предмети, які автор гайда розмітив як «item» (бази, унікалки, геми) — з них беремо бази спорядження
+      const items = [...new Set([...html.matchAll(/"text":"((?:[^"\\]|\\.)*)","embedType":"poe2-(?:base-)?item"/g)]
+        .map(m => { try { return JSON.parse('"' + m[1] + '"'); } catch { return null; } }).filter(Boolean))];
+      return { slug, title, uniques: found, items };
     })).filter(Boolean);
   }
 
