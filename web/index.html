@@ -87,6 +87,7 @@ input[type=file]{font-size:14px;max-width:100%}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 </head>
 <body>
 <header>
@@ -107,9 +108,11 @@ input[type=file]{font-size:14px;max-width:100%}
       <select id="league" aria-label="Ліга"></select>
       <div class="row" style="margin-top:12px">
         <button class="main" id="collect">Зібрати дані</button>
+        <button id="install" class="hide">Встановити як застосунок</button>
         <label class="note" style="margin:0;border:0;padding:0">або snapshot.json: <input type="file" id="file" accept=".json,application/json"></label>
       </div>
       <div class="note hide" id="league-note"></div>
+      <div class="note hide" id="app-note"></div>
       <div class="log hide" id="log"></div>
     </section>
 
@@ -170,6 +173,7 @@ input[type=file]{font-size:14px;max-width:100%}
         <button class="main" id="dl">Завантажити .filter</button>
         <button id="copy">Копіювати текст</button>
         <button id="save" class="hide">Зберегти в output/</button>
+        <button id="game" class="main hide" title="Запише файл у Documents/My Games/Path of Exile 2 (файл з такою ж назвою буде замінено)">Зберегти в гру</button>
       </div>
       <div class="note hide" id="save-hint"></div>
       <div id="warnings"></div>
@@ -182,6 +186,7 @@ input[type=file]{font-size:14px;max-width:100%}
 </main>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="collector.js"></script>
 <script src="generator.js"></script>
 <script>
 {
@@ -193,6 +198,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('p2f:' + k, JSON.stringify(v)); } catch {} }
 };
 
+let desktop = null, app = false, appAccess = false, appBusy = false, appCollector = null, sys = 'win32';
 let config = null, snap = null, local = false, result = null, known = null, baseKnown = null, nsText = null, nsInfo = null;
 const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true, restyle: true }, store.get('state', {}));
 
@@ -211,7 +217,9 @@ function renderFacts() {
     `<span>1 Divine ≈ <strong>${snap.divineInEx ? snap.divineInEx.toFixed(1) : '?'} Exalted</strong></span>` +
     `<span>Дані на <strong>${d.toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' })}</strong></span>` +
     `<span>${snap.economy.length} валют · ${snap.uniques.length} унікалок · ${snap.guides.length} гайдів</span>`;
-  $('mode').innerHTML = local ? '<span>🟢 Локальний режим — живі дані</span>' : '<span>Знімок даних · онови локально через <strong>npm start</strong></span>';
+  $('mode').innerHTML = local ? '<span>🟢 Локальний режим — живі дані</span>'
+    : app ? (appAccess ? '<span>🟢 Застосунок — ціни оновлюються самі при відкритті</span>' : '<span>Застосунок — дай дозвіл, щоб брати живі ціни</span>')
+    : '<span>Знімок даних · для живих цін встанови як застосунок або запусти <strong>npm start</strong></span>';
 }
 
 function renderLeagues() {
@@ -225,13 +233,14 @@ function renderLeagues() {
 function updateLeagueNote() {
   const n = $('league-note');
   const want = $('league').value;
-  $('collect').disabled = !local;
-  $('collect').title = local ? '' : 'Збирання працює в локальній версії: npm start';
+  const live = local || app;
+  $('collect').disabled = !live || appBusy;
+  $('collect').title = live ? '' : 'Збирання працює в застосунку або локальній версії (npm start)';
   if (snap && want !== snap.league.name) {
-    n.textContent = local ? `Натисни «Зібрати дані», щоб завантажити ${want}.` : `Для «${want}» даних у знімку немає. Запусти локально (npm start) або завантаж snapshot.json цієї ліги.`;
+    n.textContent = live ? `Натисни «Зібрати дані», щоб завантажити ${want}.` : `Для «${want}» даних у знімку немає. Встанови як застосунок, запусти локально (npm start) або завантаж snapshot.json цієї ліги.`;
     n.classList.remove('hide');
-  } else if (!local) {
-    n.textContent = 'Тут кнопка неактивна: сторінка в Claude не може звертатися до poe.ninja. Локально (npm start) вона збирає все наживо.';
+  } else if (!live) {
+    n.textContent = 'Тут сторінка не може звертатися до poe.ninja, тому показує вбудований знімок цін. Встанови її як застосунок (Claude Desktop) — тоді вона сама братиме свіжі ціни при кожному відкритті.';
     n.classList.remove('hide');
   } else n.classList.add('hide');
 }
@@ -450,6 +459,7 @@ $('save').addEventListener('click', async () => {
 });
 
 $('collect').addEventListener('click', async () => {
+  if (app) { if (await ensureAccess()) appCollect($('league').value, false); return; }
   const btn = $('collect'), log = $('log');
   btn.disabled = true; btn.textContent = 'Збираю… (до хвилини)';
   log.classList.remove('hide'); log.textContent = 'poe.ninja, poe2scout, maxroll…';
@@ -471,6 +481,170 @@ $('file').addEventListener('change', async e => {
   } catch (err) { toast('Помилка: ' + err.message); }
 });
 
+// ---------- Застосунок (Claude Desktop): живі дані через curl на компʼютері ----------
+const APP_DIR = '~/.zaxar-filter';
+const APP_SNAP = APP_DIR + '/snapshot.json';
+const HOUR = 3600 * 1000;
+const ageMs = () => snap ? Date.now() - new Date(snap.generatedAt).getTime() : Infinity;
+
+// Запуск програми без оболонки: аргументи не треба екранувати
+function spawnText(bin, args) {
+  return new Promise((resolve, reject) => {
+    let out = '', err = '', done = false;
+    const fin = code => { if (done) return; done = true; code === 0 ? resolve(out) : reject(new Error((err.trim() || `${bin}: код ${code}`).slice(0, 300))); };
+    let p;
+    try { p = desktop.childProcess.spawn(bin, args); } catch (e) { reject(e); return; }
+    p.stdout.on('data', c => { out += c; });
+    p.stderr.on('data', c => { err += c; });
+    p.on('error', e => { if (!done) { done = true; reject(e); } });
+    p.on('close', fin);
+    p.on('exit', c => setTimeout(() => fin(c), 1500));
+  });
+}
+const curl = url => spawnText(sys === 'win32' ? 'curl.exe' : 'curl', ['-sS', '-L', '--fail', '--max-time', '90', '-A', PoeCollector.UA, url]);
+
+const appCache = {
+  async get(key, maxAge) {
+    const f = `${APP_DIR}/cache/${key}`;
+    try { const st = await desktop.fs.stat(f); if (Date.now() - st.mtimeMs < maxAge) return await desktop.fs.readFile(f, 'utf8'); } catch {}
+    return null;
+  },
+  async set(key, text) {
+    const f = `${APP_DIR}/cache/${key}`;
+    await desktop.fs.mkdir(f.slice(0, f.lastIndexOf('/')), { recursive: true });
+    await desktop.fs.writeFile(f, text, 'utf8');
+  }
+};
+
+function appNote(text, manage) {
+  const n = $('app-note');
+  n.textContent = text;
+  if (manage) {
+    const b = document.createElement('button');
+    b.textContent = 'Відкрити дозволи'; b.style.marginTop = '8px'; b.style.display = 'block';
+    b.onclick = () => desktop.permissions.manage().then(checkAccess).catch(() => {});
+    n.appendChild(b);
+  }
+  n.classList.toggle('hide', !text);
+}
+
+async function checkAccess() {
+  const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
+  appAccess = st === 'granted';
+  if (st === 'prompt') appNote('Натисни «Зібрати дані»: застосунок попросить дозвіл запускати curl (щоб завантажувати ціни з poe.ninja, poe2scout і maxroll) і записувати фільтр у папку гри.');
+  else if (st === 'denied') appNote('Доступ заборонено, тому показую вбудований знімок цін. Дозволь «full access», щоб ціни оновлювались самі.', true);
+  else if (st === 'unavailable') appNote('Повний доступ зараз недоступний (можливо, вимкнений для акаунта). Показую вбудований знімок цін.');
+  else appNote('');
+  renderFacts();
+  return st;
+}
+
+async function ensureAccess() {
+  let st = await checkAccess();
+  if (st === 'prompt') {
+    try { st = (await desktop.permissions.request(['full-access']))['full-access']; } catch { st = 'denied'; }
+    await checkAccess();
+  }
+  return st === 'granted';
+}
+
+async function appCollect(league, auto) {
+  if (appBusy || !appAccess) return;
+  appBusy = true;
+  const btn = $('collect'), log = $('log');
+  btn.disabled = true; btn.textContent = 'Оновлюю ціни… (до хвилини)';
+  log.classList.remove('hide');
+  const lines = [];
+  const add = m => { lines.push(m); log.textContent = lines.join('\n'); };
+  try {
+    if (!appCollector) appCollector = PoeCollector.create({ getJson: async u => JSON.parse(await curl(u)), getText: curl, cache: appCache });
+    const s = await appCollector.collect({ league, log: add });
+    if (!s.economy.length) throw new Error('poe.ninja не віддав цін');
+    snap = s;
+    try { await desktop.fs.mkdir(APP_DIR, { recursive: true }); await desktop.fs.writeFile(APP_SNAP, JSON.stringify(s), 'utf8'); } catch {}
+    S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
+    renderLeagues(); renderLevels(); run();
+    toast('Ціни оновлено: ' + s.league.name);
+  } catch (e) {
+    add('Помилка: ' + e.message);
+    toast(auto ? 'Не вдалося оновити ціни — показую останні збережені' : 'Помилка: ' + e.message);
+  }
+  appBusy = false;
+  btn.textContent = 'Зібрати дані';
+  updateLeagueNote(); renderFacts();
+}
+
+async function gameDir() {
+  const c = [];
+  if (sys === 'win32') {
+    try { const d = (await spawnText('powershell', ['-NoProfile', '-Command', "[Environment]::GetFolderPath('MyDocuments')"])).trim(); if (d) c.push(d.replace(/\\/g, '/') + '/My Games/Path of Exile 2'); } catch {}
+  }
+  c.push('~/Documents/My Games/Path of Exile 2', '~/OneDrive/Documents/My Games/Path of Exile 2');
+  for (const d of c) if (await desktop.fs.exists(d).catch(() => false)) return d;
+  return null;
+}
+
+$('game').addEventListener('click', async () => {
+  if (!result || !app) return;
+  if (!(await ensureAccess())) { toast('Потрібен дозвіл застосунку на запис файлу'); return; }
+  const dir = await gameDir();
+  if (!dir) { toast('Не знайшов Documents/My Games/Path of Exile 2 — запусти гру хоч раз або скористайся «Завантажити»'); return; }
+  const file = `${dir}/${$('fname').textContent}`;
+  try {
+    await desktop.fs.writeFile(file, result.text, 'utf8');
+    markDownloaded();
+    const h = $('save-hint');
+    h.textContent = `Збережено: ${file}. У грі: Options → Game → Item Filter → обери «${$('fname').textContent.replace(/\.filter$/, '')}». Якщо він уже вибраний — натисни Reload.`;
+    h.classList.remove('hide');
+    toast('Фільтр записано в папку гри');
+  } catch (e) { toast('Помилка запису: ' + e.message); }
+});
+
+$('install').addEventListener('click', async () => {
+  try {
+    const st = await desktop.install.state();
+    const r = await desktop.install[st === 'installed' && desktop.install.open ? 'open' : 'request']();
+    if (r === 'installed') toast('Застосунок встановлено — відкрий його з меню програм');
+    else if (r === 'failed' || r === 'unavailable') toast('Не вдалося встановити застосунок');
+  } catch { toast('Встановлення доступне лише в Claude Desktop'); }
+});
+
+function drawIcon() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = '#17130f'; x.fillRect(0, 0, 256, 256);
+  x.strokeStyle = '#d4aa5c'; x.lineWidth = 10; x.strokeRect(14, 14, 228, 228);
+  x.fillStyle = '#d4aa5c'; x.font = 'bold 170px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText('Z', 128, 140);
+  return c.toDataURL('image/png');
+}
+
+async function initDesktop() {
+  try { desktop = await window.claude.use('desktop'); } catch { desktop = null; }
+  if (desktop?.fs) {
+    app = true;
+    desktop.app.dock.setIcon(drawIcon()).catch(() => {});
+    sys = await desktop.os.platform().catch(() => 'win32');
+    $('game').classList.remove('hide');
+    $('dl').classList.remove('main');
+    await checkAccess();
+    if (appAccess) {
+      // останні живі дані з диска — одразу, поки тягнуться нові
+      try { const s = JSON.parse(await desktop.fs.readFile(APP_SNAP, 'utf8')); if (!snap || s.generatedAt > snap.generatedAt) { snap = s; renderLeagues(); renderLevels(); run(); } } catch {}
+      if (ageMs() > HOUR) appCollect(undefined, true);
+    }
+    // застосунок відкритий довго — оновлюємо ціни кожні 6 годин
+    setInterval(() => { if (appAccess && ageMs() > 6 * HOUR) appCollect(undefined, true); }, 30 * 60 * 1000);
+  } else {
+    const st = await desktop?.install?.state?.().catch(() => 'unavailable');
+    if (st === 'available' || st === 'installed') {
+      $('install').textContent = st === 'installed' ? 'Відкрити застосунок' : 'Встановити як застосунок';
+      $('install').classList.remove('hide');
+    }
+  }
+  renderFacts(); updateLeagueNote();
+}
+
 // ---------- старт ----------
 (async () => {
   try { const p = await fetch('api/ping', { cache: 'no-store' }); local = p.ok && (await p.json()).local === true; } catch { local = false; }
@@ -482,6 +656,7 @@ $('file').addEventListener('change', async e => {
   if (snap) S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
   renderLeagues(); renderLevels(); run();
   if (!local && window.claude?.use) {
+    initDesktop();
     try { downloads = await window.claude.use('downloads'); } catch { downloads = null; }
   }
 })();
