@@ -33,7 +33,13 @@
     { id: 'any', ua: 'Усі' }
   ];
   const MAX_STATS = 14;
-  const MIN_PCT = [{ v: 100, ua: 'не гірше за мій' }, { v: 80, ua: '≥ 80% від мого' }, { v: 60, ua: '≥ 60% від мого' }, { v: 40, ua: '≥ 40% від мого' }];
+  // Точність пошуку рідкісних: кожен стат — окремий фільтр з мінімумом від значення на твоєму предметі
+  const MIN_PCT = [
+    { v: '100', ua: 'Усі стати, не менше за мої' },
+    { v: '80', ua: 'Усі стати, ≥ 80% моїх' },
+    { v: '60', ua: 'Усі стати, ≥ 60% моїх' },
+    { v: '80-1', ua: '≥ 80% моїх, один стат може бракувати' }
+  ];
 
   const unXml = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&');
 
@@ -220,14 +226,20 @@
     const w = itemWeights(item, o.tradeStats);
     filters.type_filters = { filters: { rarity: { option: 'nonunique' } } };
     if (item.category) filters.type_filters.filters.category = { option: item.category };
-    if (o.sameBase && item.base) query.type = item.base;
-    if (w.weights.length) {
-      // Поріг: частка «суми» поточного предмета (його сума ≈ 100 × кількість статів).
-      // Сайт сортує від найдешевших, тож зверху — найдешевші, не гірші за цю частку.
-      const pct = o.minPct == null ? 80 : o.minPct;
-      const min = Math.round(pct * w.weights.filter(x => x.weight > 0).length);
-      query.stats = [{ type: 'weight', filters: w.weights.map(x => ({ id: x.id, value: { weight: x.weight } })), value: { min } }];
-      return { query: { query, sort: { 'statgroup.0': 'desc' } }, ...w, mode: 'weight' };
+    // Зброя: шкода залежить від бази, тож шукаємо ту саму базу завжди; решта — за галочкою
+    if ((o.sameBase || /^weapon\./.test(item.category || '')) && item.base) query.type = item.base;
+    // Від'ємні стати («30% reduced Attribute Requirements») у пошук не беремо — це не те, за що платять
+    const stats = w.weights.filter(x => x.value > 0);
+    if (stats.length) {
+      const mode = String(o.minPct == null ? '80' : o.minPct);
+      const pct = parseInt(mode, 10) / 100;
+      const minOf = v => { const m = v * pct; return m >= 10 ? Math.floor(m) : Number.isInteger(v) ? Math.max(1, Math.ceil(m)) : Math.round(m * 10) / 10; };
+      for (const x of stats) x.min = minOf(x.value);
+      const filters = stats.map(x => ({ id: x.id, value: { min: x.min } }));
+      query.stats = /-1$/.test(mode) && stats.length > 1
+        ? [{ type: 'count', value: { min: stats.length - 1 }, filters }]
+        : [{ type: 'and', filters }];
+      return { query: { query, sort: { price: 'asc' } }, ...w, weights: stats, mode: 'exact' };
     }
     return { query: { query, sort: { price: 'asc' } }, ...w, mode: 'plain' };
   }

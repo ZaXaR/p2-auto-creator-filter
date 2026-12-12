@@ -245,7 +245,7 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;bord
       <label>Бюджет на один предмет<input type="number" id="shop-amt" min="1" step="any" value="1" inputmode="decimal"></label>
       <label>Валюта<select id="shop-cur"></select></label>
       <label>Як продають<select id="shop-status"></select></label>
-      <label>Рідкісні: наскільки близько до мого<select id="shop-min"></select></label>
+      <label>Рідкісні: точність пошуку<select id="shop-min"></select></label>
     </div>
     <label class="row" style="margin-top:10px;font-size:14px;color:var(--mute)"><input type="checkbox" id="shop-same" style="width:18px;height:18px;accent-color:var(--gold)"> Шукати лише таку саму базу (інакше — будь-яка база цього типу предмета)</label>
     <div class="row" style="margin-top:12px"><button class="main" id="shop-go">Підібрати</button><span class="cap" id="shop-rate" style="margin:0"></span></div>
@@ -813,7 +813,7 @@ async function initDesktop() {
 // ---------- покупки під білд ----------
 const T = window.PoeTrade;
 let tradeStats = null, shopBuild = null;
-const SH = Object.assign({ amt: 1, cur: 'divine', status: 'available', min: 80, same: false, league: '' }, store.get('shop', {}));
+const SH = Object.assign({ amt: 1, cur: 'divine', status: 'available', min: '80', same: false, league: '' }, store.get('shop', {}));
 if (SH.status === 'securable' && !SH.v2) { SH.status = 'available'; SH.v2 = 1; }
 
 function showTab(shop) {
@@ -837,7 +837,7 @@ function initShop() {
   $('shop-status').innerHTML = T.STATUS.map(c => `<option value="${c.id}">${esc(c.ua)}</option>`).join('');
   $('shop-status').value = SH.status;
   $('shop-min').innerHTML = T.MIN_PCT.map(c => `<option value="${c.v}">${esc(c.ua)}</option>`).join('');
-  $('shop-min').value = String(SH.min ?? 80);
+  $('shop-min').value = T.MIN_PCT.some(x => x.v === String(SH.min)) ? String(SH.min) : '80';
   $('shop-amt').value = SH.amt;
   $('shop-same').checked = SH.same;
   try { $('shop-code').value = localStorage.getItem('p2f:shopcode') || ''; } catch {}
@@ -855,7 +855,7 @@ function shopRate() {
   return ex;
 }
 ['shop-amt', 'shop-cur', 'shop-status', 'shop-min', 'shop-league', 'shop-same'].forEach(id => $(id).addEventListener('change', () => {
-  SH.amt = +$('shop-amt').value || 1; SH.cur = $('shop-cur').value; SH.status = $('shop-status').value; SH.min = +$('shop-min').value; SH.league = $('shop-league').value; SH.same = $("shop-same").checked; SH.v2 = 1;
+  SH.amt = +$('shop-amt').value || 1; SH.cur = $('shop-cur').value; SH.status = $('shop-status').value; SH.min = $('shop-min').value; SH.league = $('shop-league').value; SH.same = $("shop-same").checked; SH.v2 = 1;
   store.set('shop', SH); shopRate();
   if (shopBuild) renderShop();
 }));
@@ -899,7 +899,7 @@ function tipHtml(it) {
 }
 
 function shopQuery(it) {
-  return T.itemQuery(it, { maxEx: shopRate(), status: $('shop-status').value, minPct: +$('shop-min').value, sameBase: $('shop-same').checked, tradeStats });
+  return T.itemQuery(it, { maxEx: shopRate(), status: $('shop-status').value, minPct: $('shop-min').value, sameBase: $('shop-same').checked, tradeStats });
 }
 
 function renderShop() {
@@ -908,13 +908,13 @@ function renderShop() {
   $('shop-out').innerHTML = head + b.items.map((it, i) => {
     const q = shopQuery(it);
     const what = q.mode === 'unique' ? `<div class="weights"><span>Та сама унікалка, від найдешевших (без ліміту бюджету — щоб було видно ціну)</span></div>`
-      : q.weights.length ? `<div class="weights">${q.weights.map(w => `<span>${esc(w.label)} <b>${esc(String(w.value))}</b></span>`).join('')}</div>`
+      : q.weights.length ? `<div class="weights">${q.weights.map(w => `<span>${esc(w.label)} <b>≥ ${esc(String(w.min))}</b> <small>(у тебе ${esc(String(w.value))})</small></span>`).join('')}</div>`
         + (q.skipped.length ? `<div class="cap" style="margin:0">Не знайшли на трейді: ${esc(q.skipped.join('; '))}</div>` : '')
       : `<div class="weights"><span>Статів для пошуку немає — шукаємо будь-який предмет цього типу, від найдешевших</span></div>`;
     return `<div class="slot" id="slot-${i}">
       <h3>${esc(it.slotUa)}${it.cls ? ' · ' + esc(it.cls) : ''}</h3>
       ${tipHtml(it)}
-      ${q.mode === 'weight' ? `<div class="cap" style="margin:10px 0 0">Шукаємо в межах бюджету предмети з цими статами, сумарно ${esc(T.MIN_PCT.find(x => x.v === +$('shop-min').value)?.ua || '')}; на сайті зверху — найдешевші з них:</div>` : ''}
+      ${q.mode === 'exact' ? `<div class="cap" style="margin:10px 0 0">Шукаємо в межах бюджету предмети, де ${/-1$/.test($('shop-min').value) ? 'є всі ці стати, крім хіба одного' : 'є кожен з цих статів'}, не менше за вказане; на сайті зверху — найдешевші:</div>` : ''}
       ${what}
       <div class="row">
         <a class="btn" data-link="${i}" href="${esc(T.TRADE)}" target="_blank" rel="noopener">Відкрити на трейді</a>
