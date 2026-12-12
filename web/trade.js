@@ -33,6 +33,7 @@
     { id: 'any', ua: 'Усі' }
   ];
   const MAX_STATS = 14;
+  const MIN_PCT = [{ v: 100, ua: 'не гірше за мій' }, { v: 80, ua: '≥ 80% від мого' }, { v: 60, ua: '≥ 60% від мого' }, { v: 40, ua: '≥ 40% від мого' }];
 
   const unXml = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&');
 
@@ -67,7 +68,8 @@
 
   // Текст одного предмета PoB → опис
   function parseItemText(text, baseClasses) {
-    const lines = unXml(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    // PoB кладе в предмет службові теги (<ModRange id="1" range="0.5"/>) — це не моди
+    const lines = unXml(String(text).replace(/<[^>]*>/g, '\n')).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const r = lines.findIndex(l => /^Rarity:/i.test(l));
     if (r < 0) return null;
     const rarity = lines[r].split(':')[1].trim().toUpperCase();
@@ -205,7 +207,9 @@
   function itemQuery(item, opts) {
     const o = opts || {};
     const filters = { trade_filters: { filters: { price: { max: Math.max(1, Math.floor(o.maxEx || 0)) } } } };
-    if (!o.maxEx) delete filters.trade_filters.filters.price;
+    const unique = item.rarity === 'UNIQUE' || item.rarity === 'RELIC';
+    // Унікалка: без ліміту ціни — сайт сортує від найдешевших, тож одразу видно, скільки вона коштує
+    if (!o.maxEx || unique) delete filters.trade_filters;
     const query = { status: { option: o.status || 'available' }, stats: [{ type: 'and', filters: [] }], filters };
     if (item.rarity === 'UNIQUE' || item.rarity === 'RELIC') {
       query.name = item.name.replace(/^Foulborn\s+/, '');
@@ -218,9 +222,10 @@
     if (item.category) filters.type_filters.filters.category = { option: item.category };
     if (o.sameBase && item.base) query.type = item.base;
     if (w.weights.length) {
-      // Поріг: щонайменше ~40% «суми» поточного предмета (його сума ≈ 100 × кількість статів),
-      // щоб у результатах не було предметів з одним випадковим статом
-      const min = Math.round(40 * w.weights.filter(x => x.weight > 0).length);
+      // Поріг: частка «суми» поточного предмета (його сума ≈ 100 × кількість статів).
+      // Сайт сортує від найдешевших, тож зверху — найдешевші, не гірші за цю частку.
+      const pct = o.minPct == null ? 80 : o.minPct;
+      const min = Math.round(pct * w.weights.filter(x => x.weight > 0).length);
       query.stats = [{ type: 'weight', filters: w.weights.map(x => ({ id: x.id, value: { weight: x.weight } })), value: { min } }];
       return { query: { query, sort: { 'statgroup.0': 'desc' } }, ...w, mode: 'weight' };
     }
@@ -283,5 +288,5 @@
     };
   }
 
-  return { TRADE, SLOTS, SLOT_UA, CURRENCIES, STATUS, CLASS_CAT, parseItemText, parsePobItems, itemWeights, itemQuery, toExalted, searchUrl, apiSearchUrl, apiFetchUrl, listingView, modKey };
+  return { TRADE, MIN_PCT, SLOTS, SLOT_UA, CURRENCIES, STATUS, CLASS_CAT, parseItemText, parsePobItems, itemWeights, itemQuery, toExalted, searchUrl, apiSearchUrl, apiFetchUrl, listingView, modKey };
 });
