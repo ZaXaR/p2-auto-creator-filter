@@ -311,6 +311,38 @@
       (byCat[category] = byCat[category] || []).push({ ...it, tier });
     }
 
+    // ---------- Сміття (suppression) за поточними цінами ліги ----------
+    // Є ціна → вирішує тільки ціна: дешевше за maxEx — сміття, дорожче — у звичайні тири
+    //          (навіть якщо колись стояло у твоєму списку baseTypes).
+    // Ціни немає → довіряємо старому списку з config.json.
+    // auto: категорії, де все дешеве автоматично йде в сміття (не General Currency: там Exalted = 1 ex).
+    const junkCfg = config.junk || {};
+    const junk = [];
+    const never = new Set(junkCfg.never || []);
+    function junkFor(category, cat, items) {
+      const list = new Set(cat.suppression?.baseTypes || []);
+      const auto = (junkCfg.auto || []).includes(category);
+      if (!list.size && !auto) return [];
+      const maxEx = cat.suppression?.maxEx ?? junkCfg.maxEx ?? 1;
+      const rep = { category, maxEx, auto: [], fromList: [], rescued: [] };
+      const res = [];
+      const seenNames = new Set();
+      for (const i of items) {
+        seenNames.add(i.name);
+        if (overrides[i.name] || never.has(i.name) || splitLevel(i.name).level != null) continue;
+        // 0.995 ex і більше = мінімальна ціна біржі (1 ex), не сміття
+        const ex = i.priceDiv != null && divEx ? +(i.priceDiv * divEx).toFixed(2) : null;
+        if (ex == null) { if (list.has(i.name)) { res.push(i.name); rep.fromList.push(i.name); } continue; }
+        if (ex < maxEx && (auto || list.has(i.name))) { res.push(i.name); (list.has(i.name) ? rep.fromList : rep.auto).push(i.name); }
+        else if (list.has(i.name)) rep.rescued.push({ name: i.name, ex: +ex.toFixed(1) });
+      }
+      // зі старого списку, але даних по ньому немає зовсім — лишаємо сміттям (якщо назва відома грі)
+      for (const nm of list) if (!seenNames.has(nm) && !never.has(nm) && (!known || known.has(nm))) { res.push(nm); rep.fromList.push(nm); }
+      rep.rescued.sort((a, b) => b.ex - a.ex);
+      junk.push(rep);
+      return res.sort();
+    }
+
     let n = 0;
     const hideIdx = L.hideFrom ? tierIdx(L.hideFrom) : 99;
 
@@ -332,7 +364,7 @@
       const items = byCat[category];
       if (!items?.length) continue;
       const cat = config.categories[category];
-      const suppressed = L.suppression ? (cat.suppression?.baseTypes || []) : [];
+      const suppressed = L.suppression ? junkFor(category, cat, items) : [];
       const blocks = [];
       let count = 0;
 
@@ -371,9 +403,7 @@
 
       // Suppression з конфігу (твої списки «сміття»)
       if (suppressed.length) {
-        const sup = cat.suppression;
-        const exp = items.filter(i => suppressed.includes(i.name) && i.priceDiv != null && i.priceDiv * divEx >= (config.suppressionWarnEx ?? 3));
-        exp.forEach(i => warnings.push(`«${i.name}» у suppression, але коштує ${(i.priceDiv * divEx).toFixed(1)} ex (${category})`));
+        const sup = cat.suppression || config.categories['General Currency'].suppression;
         const showSt = { fontSize: sup.show.fontSize, textColor: sup.show.textColor, borderColor: sup.show.borderColor, backgroundColor: sup.show.backgroundColor };
         blocks.push(block('Show', 'Suppression campaign', [`AreaLevel ${sup.show.areaLevel}`, `BaseType == ${qList(suppressed)}`], showSt));
         blocks.push(block('Hide', 'Suppression maps', [`AreaLevel ${sup.hide.areaLevel}`, `BaseType == ${qList(suppressed)}`]));
@@ -498,7 +528,7 @@
     }
 
     return {
-      text: out.join('\n'), stats, warnings, tiered, level: L,
+      text: out.join('\n'), stats, warnings, tiered, level: L, junk,
       parts: { header: out.slice(0, headerLen).join('\n'), top: topLayer, classHide: mg.join('\n') }
     };
   }

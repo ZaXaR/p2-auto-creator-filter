@@ -65,6 +65,11 @@ function arg(name, def) {
   }
   fs.writeFileSync(lastPath, JSON.stringify(r.tiered, null, 2));
 
+  if (r.junk?.length) {
+    const rescued = r.junk.flatMap(j => j.rescued);
+    console.log(`\n🗑 Сміття за цінами ліги: ${r.junk.reduce((a, j) => a + j.auto.length + j.fromList.length, 0)} предметів`);
+    if (rescued.length) console.log('  Повернуто зі старого списку (подорожчало): ' + rescued.map(x => `${x.name} ${x.ex} ex`).join(', '));
+  }
   if (r.warnings.length) {
     console.log('\n🚨 Увага:');
     r.warnings.forEach(w => console.log('  – ' + w));

@@ -1326,7 +1326,6 @@
       "minimapIcon": "1 Yellow Cross"
     }
   },
-  "suppressionWarnEx": 3,
   "neverSinkStyles": {
     "_про": "Стиль NeverSink (мітка !назва у рядку Show) → твій стиль. \"Категорія:Тир\" бере тири з categories, \"gear:назва\" — з gear. Чого немає в списку — лишається як у NeverSink.",
     "apex_stier": "General Currency:T0",
@@ -1401,5 +1400,26 @@
       "name": "Mark of Silas",
       "category": "Forgemarks"
     }
-  ]
+  ],
+  "junk": {
+    "_про": "Сміття (suppression) за поточними цінами: з ціною < maxEx (Exalted) — сміття, дорожче — у тири, навіть якщо стоїть у baseTypes. Без ціни — за списком baseTypes. auto — категорії, де все дешеве йде в сміття автоматично. maxEx можна задати й у suppression категорії. never — ніколи не сміття (ціна за штуку, збираються стаками).",
+    "maxEx": 1,
+    "auto": [
+      "Socketables",
+      "Essences",
+      "Soul Cores",
+      "Omens",
+      "Catalyst",
+      "Abyssal Bones",
+      "Gold Liquids",
+      "Idols",
+      "Verisium",
+      "Forgemarks"
+    ],
+    "never": [
+      "Breach Splinter",
+      "Simulacrum Splinter",
+      "Verisium"
+    ]
+  }
 }
