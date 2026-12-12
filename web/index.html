@@ -122,6 +122,7 @@ input[type=file]{font-size:14px;max-width:100%}
         <div class="note" id="ns-info"></div>
         <div class="row">
           <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="ns-merge" style="width:20px;height:20px;accent-color:var(--gold)"> Обʼєднати з нашим фільтром</label>
+          <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="ns-restyle" style="width:20px;height:20px;accent-color:var(--gold)"> Перефарбувати NeverSink у мою палітру</label>
           <button id="ns-clear">Прибрати</button>
         </div>
       </div>
@@ -190,7 +191,7 @@ const store = {
 };
 
 let config = null, snap = null, local = false, result = null, known = null, baseKnown = null, nsText = null, nsInfo = null;
-const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true }, store.get('state', {}));
+const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [], merge: true, restyle: true }, store.get('state', {}));
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 function save() { store.set('state', S); }
@@ -289,7 +290,7 @@ function opts() {
   const who = classMode ? S.classes.join('+').replace(/\s+/g, '') : 'all';
   const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
   const pre = nsText && S.merge ? 'P2Auto+NeverSink' : 'P2Auto';
-  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `${pre}-${L.key}-${who}`, known };
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `${pre}-${L.key}-${who}`, known, restyle: S.restyle };
 }
 
 function previewItems() {
@@ -322,6 +323,7 @@ function run() {
   const o = opts();
   try {
     result = nsText && S.merge ? G.mergeWithNeverSink(nsText, snap, config, o) : G.generate(snap, config, o);
+    if (result.restyle) $('ns-info').textContent = $('ns-info').textContent.replace(/ Перефарбовано: \d+ блоків\.$/, '') + ` Перефарбовано: ${result.restyle.restyled} блоків.`;
   } catch (e) {
     toast(e.message); result = G.generate(snap, config, o);
   }
@@ -343,6 +345,7 @@ function setNeverSink(text, fromUser) {
   known = baseKnown ? [...new Set([...baseKnown, ...(text ? G.namesFromFilter(text) : [])])] : (text ? G.namesFromFilter(text) : null);
   $('ns-box').classList.toggle('hide', !text);
   $('ns-merge').checked = !!S.merge;
+  $('ns-restyle').checked = S.restyle !== false;
   if (nsInfo) {
     $('ns-info').textContent = (nsInfo.isNeverSink ? '' : '⚠ Схоже, це не фільтр NeverSink. ') +
       `Версія ${nsInfo.version || '?'} · тип ${nsInfo.type || '?'} · стиль ${nsInfo.style || '?'}. Наш шар економіки йде першим, правила під клас — перед його Hide Layer [[1200]].`;
@@ -373,6 +376,7 @@ $('ns-file').addEventListener('change', async e => {
   S.merge = true; setNeverSink(text, true); run();
 });
 $('ns-merge').addEventListener('change', e => { S.merge = e.target.checked; run(); });
+$('ns-restyle').addEventListener('change', e => { S.restyle = e.target.checked; run(); });
 $('ns-clear').addEventListener('click', () => { try { localStorage.removeItem('p2f:ns'); } catch {} $('ns-file').value = ''; setNeverSink(null); run(); });
 
 $('copy').addEventListener('click', async () => {

@@ -4,6 +4,7 @@
 //   node index.js --league "Conquerors of Wraeclast" --level 4 --class "Infernalist,Lich"
 //   node index.js --offline                         — без запитів, з data/snapshot.json
 //   node index.js --neversink "NeverSink.filter" --level 0 --class Deadeye — обʼєднати з фільтром NeverSink
+//     (+ --ns-colors — лишити його оригінальні кольори замість твоєї палітри)
 const fs = require('fs');
 const path = require('path');
 const { collect } = require('./lib/collect');
@@ -41,9 +42,9 @@ function arg(name, def) {
   const nsPath = arg('neversink');
   const nsText = typeof nsPath === 'string' ? fs.readFileSync(nsPath, 'utf8') : null;
   if (nsText) known = [...new Set([...(known || []), ...G.namesFromFilter(nsText)])];
-  const o = { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName: nsText ? filterName.replace('P2Auto', 'P2Auto+NeverSink') : filterName, known };
+  const o = { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName: nsText ? filterName.replace('P2Auto', 'P2Auto+NeverSink') : filterName, known, restyle: !arg('ns-colors', false) };
   const r = nsText ? G.mergeWithNeverSink(nsText, snapshot, config, o) : G.generate(snapshot, config, o);
-  if (nsText) console.log(`🧩 Основа NeverSink ${r.neverSink.version} · ${r.neverSink.type}`);
+  if (nsText) console.log(`🧩 Основа NeverSink ${r.neverSink.version} · ${r.neverSink.type}` + (r.restyle ? ` · перефарбовано ${r.restyle.restyled} блоків` : ' · кольори NeverSink'));
 
   fs.mkdirSync(path.join(__dirname, 'output'), { recursive: true });
   const out = path.join(__dirname, 'output', `${o.filterName}.filter`);

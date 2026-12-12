@@ -517,9 +517,48 @@
     return [...names];
   }
 
+  // Перефарбування блоків NeverSink у твою палітру за config.neverSinkStyles
+  const STYLE_KEYS = /^(SetFontSize|SetTextColor|SetBorderColor|SetBackgroundColor|PlayAlertSound|PlayAlertSoundPositional|PlayEffect|MinimapIcon)\b/;
+  function resolveStyle(config, ref) {
+    if (!ref || typeof ref !== 'string') return null;
+    const [a, b] = ref.split(':');
+    if (a === 'gear') return config.gear?.[b] || null;
+    return styleOf(config, a, b);
+  }
+
+  function restyleNeverSink(lines, config) {
+    const map = config.neverSinkStyles || {};
+    const out = [];
+    const stat = { restyled: 0, kept: {}, byStyle: {} };
+    let i = 0;
+    while (i < lines.length) {
+      const head = lines[i];
+      if (!/^Show\b/.test(head)) { out.push(head); i++; continue; }
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() !== '' && !/^#?(Show|Hide)\b/.test(lines[j]) && !/^#={20,}/.test(lines[j])) j++;
+      const body = lines.slice(i + 1, j);
+      const styleName = /!(\S+)/.exec(head)?.[1] || null;
+      const st = styleName && !body.some(l => /^\s*Continue\b/.test(l)) ? resolveStyle(config, map[styleName]) : null;
+      if (st) {
+        const conds = body.filter(l => !STYLE_KEYS.test(l.trim()));
+        out.push(head, ...conds, ...styleLines(st).map(l => '\t' + l.trim()));
+        stat.restyled++;
+        stat.byStyle[styleName] = (stat.byStyle[styleName] || 0) + 1;
+      } else {
+        out.push(head, ...body);
+        const k = styleName || '(без мітки)';
+        stat.kept[k] = (stat.kept[k] || 0) + 1;
+      }
+      i = j;
+    }
+    return { lines: out, stat };
+  }
+
   function mergeWithNeverSink(nsText, snapshot, config, opts) {
     const info = neverSinkInfo(nsText);
-    const lines = String(nsText).replace(/^\uFEFF/, '').split(/\r?\n/);
+    let lines = String(nsText).replace(/^\uFEFF/, '').split(/\r?\n/);
+    let restyle = null;
+    if (opts.restyle !== false) { restyle = restyleNeverSink(lines, config); lines = restyle.lines; }
     const bar = l => /^#={20,}/.test(l);
     const heads = [];
     for (let i = 1; i < lines.length - 1; i++) {
@@ -544,10 +583,11 @@
     const header = [
       r.parts.header,
       `# Основа: NeverSink ${info.version || ''} · ${info.type || ''} · ${info.style || ''}`.trim(),
+      restyle ? `# Перефарбовано у твою палітру: ${restyle.stat.restyled} блоків NeverSink (config.json → neverSinkStyles)` : '# Кольори NeverSink — оригінальні',
       '# Порядок: [[0050]] наш шар економіки → правила NeverSink → [[1150]] наш шар класу → решта NeverSink',
       ''
     ].join('\n');
-    return { ...r, text: header + '\n' + lines.join('\n'), neverSink: info, classLayerAt: gearHead?.id || null };
+    return { ...r, text: header + '\n' + lines.join('\n'), neverSink: info, classLayerAt: gearHead?.id || null, restyle: restyle?.stat || null };
   }
 
   // Порівняння з попередньою версією (з core/compareVersions.js)
