@@ -170,6 +170,7 @@ input[type=file]{font-size:14px;max-width:100%}
         <button id="copy">Копіювати текст</button>
         <button id="save" class="hide">Зберегти в output/</button>
       </div>
+      <div class="note hide" id="save-hint"></div>
       <div id="warnings"></div>
       <div class="bars" id="bars"></div>
       <details id="changes-box" class="hide"><summary id="changes-sum"></summary><div class="log" id="changes"></div></details>
@@ -386,18 +387,41 @@ $('copy').addEventListener('click', async () => {
 });
 
 let downloads = null;
+const DL_ERRORS = {
+  rejected_extension: 'Цей формат файлу тут не дозволено',
+  declined: 'Збереження скасовано',
+  rate_limited: 'Вікно збереження вже відкрите — спробуй ще раз за мить',
+  too_large: 'Файл завеликий для збереження тут — скористайся «Копіювати»',
+  host_unavailable: 'Тут збереження недоступне — відкрий сторінку в браузері на компʼютері',
+  bad_request: 'Помилка збереження (порожній файл?)'
+};
 $('dl').addEventListener('click', async () => {
   if (!result) return;
   const filename = $('fname').textContent;
-  try {
-    if (downloads) { await downloads.save({ filename, data: result.text }); markDownloaded(); return; }
-    if (!local && window.claude) { toast('Завантаження недоступне тут — скористайся «Копіювати»'); return; }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([result.text], { type: 'text/plain' }));
-    a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-    markDownloaded();
-  } catch (e) { toast('Скасовано'); }
+  if (downloads) {
+    // Сторінка в Claude дозволяє лише певні розширення (.filter серед них немає) — зберігаємо як .filter.txt
+    const name = filename + '.txt';
+    try {
+      await downloads.save({ filename: name, data: result.text });
+      markDownloaded();
+      showSaveHint(name);
+    } catch (e) {
+      toast(DL_ERRORS[e?.code] || 'Збереження недоступне тут — скористайся «Копіювати»');
+    }
+    return;
+  }
+  if (!local && window.claude) { toast('Завантаження недоступне тут — скористайся «Копіювати»'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([result.text], { type: 'text/plain' }));
+  a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  markDownloaded();
 });
+
+function showSaveHint(name) {
+  const h = $('save-hint');
+  h.textContent = `Збережено як «${name}». Прибери «.txt» у кінці назви (має бути .filter) і поклади файл у Документи/My Games/Path of Exile 2/. Потім у грі: Options → UI → Item Filter.`;
+  h.classList.remove('hide');
+}
 
 $('save').addEventListener('click', async () => {
   if (!result) return;
