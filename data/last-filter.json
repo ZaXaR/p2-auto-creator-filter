@@ -313,7 +313,6 @@
       "Adept Rune",
       "Ancient Rune of Animosity",
       "Ancient Rune of Blades",
-      "Ancient Rune of Decay",
       "Ancient Rune of Detonation",
       "Ancient Rune of Discovery",
       "Ancient Rune of Dueling",
@@ -382,7 +381,6 @@
       "Katla's Gloom",
       "Lady Hestra's Rune of Winter",
       "Lesser Adept Rune",
-      "Lesser Glacial Rune",
       "Lesser Iron Rune",
       "Lesser Robust Rune",
       "Lesser Storm Rune",
@@ -407,7 +405,6 @@
       "Vision Rune",
       "Warding Rune of Annihilation",
       "Warding Rune of Bodyguards",
-      "Warding Rune of Courage",
       "Warding Rune of Disintegration",
       "Warding Rune of Heart",
       "Warding Rune of Nourishment",
@@ -681,36 +678,11 @@
     ]
   },
   "T6": {
-    "General Currency": [
-      "Orb of Alchemy",
-      "Artificer's Orb",
-      "Glassblower's Bauble",
-      "Greater Orb of Transmutation",
-      "Blacksmith's Whetstone"
-    ],
-    "Socketables": [
-      "Greater Stone Rune",
-      "Lesser Desert Rune",
-      "Lesser Rebirth Rune",
-      "Greater Mind Rune",
-      "Lesser Body Rune",
-      "Lesser Mind Rune",
-      "Lesser Stone Rune"
-    ],
-    "Essences": [
-      "Essence of the Mind",
-      "Lesser Essence of the Mind",
-      "Greater Essence of the Mind"
-    ],
     "Catalyst": [
       "Breach Splinter"
     ],
     "Verisium": [
-      "Verisium",
-      "Runic Alloy"
-    ],
-    "Forgemarks": [
-      "Crimson Copper"
+      "Verisium"
     ],
     "Uncut Gems": [
       "Uncut Skill Gem (Level 6)",
