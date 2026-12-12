@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор фільтра PoE2</title>
+<meta name="claude:search" content="Генератор лут-фільтра для Path of Exile 2: обираєш лігу, рівень строгості від 0 до 6 і універсальний режим або один з топ-10 класів ліги, а сторінка складає готовий .filter з тирами за цінами poe.ninja і poe2scout та унікалками з гайдів maxroll. Темний інтерфейс у стилі гри з живим прев’ю підписів предметів, статистикою секцій і кнопками копіювання та завантаження. Схоже на FilterBlade або фільтри NeverSink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b09;--panel:#17130f;--line:#2e261d;--ink:#ece2cc;--mute:#a8987c;--gold:#d4aa5c;--gold2:#8a6a32;--red:#c0392b;--ok:#7fb069}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,48px);color:var(--gold)}
+h2{font-size:22px;color:var(--gold);display:flex;gap:12px;align-items:baseline}
+h2 b{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--gold);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+a{color:var(--gold)}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--gold2);background:#241c13;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.main{background:var(--gold);color:#1a1209;border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select{min-height:44px;font-size:16px;background:#241c13;border:1px solid var(--gold2);border-radius:6px;padding:0 12px;width:100%}
+header{border-bottom:1px solid var(--line);background:radial-gradient(1200px 300px at 20% -50%,#3a2a12,transparent),var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{padding-block:28px 22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:14px}
+.facts strong{color:var(--ink);font-weight:600}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;padding-block:24px 60px}
+@media(max-width:960px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+section.step{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:20px;margin-bottom:18px}
+section.step>p{color:var(--mute);margin:8px 0 14px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.levels{display:grid;gap:6px;margin-top:12px}
+.lvl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left;min-height:56px;background:#120f0b}
+.lvl[aria-pressed=true]{border-color:var(--gold);background:#2a1f12}
+.lvl .n{font:700 20px Cinzel,serif;color:var(--gold)}
+.lvl .t{font-weight:600}
+.lvl .h{grid-column:2/4;color:var(--mute);font-size:13.5px}
+.lvl .k{font-size:13px;color:var(--mute);text-align:right}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold2);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1209;font-weight:600}
+.classes{display:grid;gap:6px;margin-top:14px}
+.cls{display:grid;grid-template-columns:22px minmax(0,1fr) 64px;gap:2px 12px;align-items:center;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#120f0b;min-height:52px}
+.cls[aria-pressed=true]{border-color:var(--gold);background:#2a1f12}
+.cls .rk{color:var(--mute);font-size:13px}
+.cls .nm{font-weight:600}
+.cls .pc{text-align:right;font-variant-numeric:tabular-nums}
+.cls .bar{grid-column:2/4;height:4px;background:#2a2219;border-radius:2px;overflow:hidden}
+.cls .bar i{display:block;height:100%;background:var(--gold)}
+.cls .sub{grid-column:2/4;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;background:#120f0b;border-color:var(--line)}
+.chip[aria-pressed=true]{background:#3b2b13;border-color:var(--gold);color:#ffe2a8}
+.uq{display:grid;gap:4px;max-height:340px;overflow:auto;padding-right:4px}
+.uq label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer}
+.uq label:hover{background:#201a13}
+.uq input{width:18px;height:18px;accent-color:var(--gold)}
+.uq .nm{color:#e0a060;font-weight:500}
+.uq .b{color:var(--mute);font-size:13px;display:block}
+.uq .p{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--gold2);padding:6px 12px;margin:10px 0}
+.warn{border-left-color:var(--red);color:#f0b4a8}
+aside{position:relative}
+@media(min-width:961px){aside .sticky{position:sticky;top:16px}}
+.preview{background:#000 radial-gradient(600px 300px at 50% 40%,#1d2a1a,#050605);border:1px solid var(--line);border-radius:10px;padding:22px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:center;min-height:240px}
+.lbl{font-family:"Fontin SmallCaps",Cinzel,Georgia,serif;padding:2px 8px;border:1px solid transparent;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cap{color:var(--mute);font-size:13px;margin:8px 2px 16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fname{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--gold);overflow-wrap:anywhere}
+.bars{display:grid;gap:5px;margin:12px 0}
+.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13.5px}
+.bars s{display:block;height:8px;background:var(--gold2);border-radius:2px;text-decoration:none}
+.bars span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+pre{background:#0a0806;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;font-size:12.5px;line-height:1.45;color:#cfc3a8;margin:0}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--gold);min-height:32px}
+.log{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mute);max-height:140px;overflow:auto;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1a1209;padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+input[type=file]{font-size:14px;max-width:100%}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Генератор фільтра PoE2</h1>
+      <div class="facts" id="facts"><span>Завантаження даних…</span></div>
+    </div>
+    <div class="facts" id="mode"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div>
+    <section class="step" id="s-league">
+      <h2><b>0</b>Ліга</h2>
+      <p>Ціни, топ класів і гайди беруться саме для цієї ліги.</p>
+      <select id="league" aria-label="Ліга"></select>
+      <div class="row" style="margin-top:12px">
+        <button class="main" id="collect">Зібрати дані</button>
+        <label class="note" style="margin:0;border:0;padding:0">або snapshot.json: <input type="file" id="file" accept=".json,application/json"></label>
+      </div>
+      <div class="note hide" id="league-note"></div>
+      <div class="log hide" id="log"></div>
+    </section>
+
+    <section class="step">
+      <h2><b>1</b>Строгість</h2>
+      <p>Скільки фільтр показує. Числа — скільки позицій економіки видно / сховано на картах для поточних даних.</p>
+      <div class="levels" id="levels"></div>
+    </section>
+
+    <section class="step">
+      <h2><b>2</b>Для кого фільтр</h2>
+      <p>Універсальний — уся зброя й броня. Під клас — тільки речі обраних класів + їхні унікалки з гайдів.</p>
+      <div class="seg" role="group" aria-label="Режим">
+        <button id="m-all" aria-pressed="true">Універсальний</button>
+        <button id="m-class" aria-pressed="false">Під клас</button>
+      </div>
+      <div id="class-box" class="hide">
+        <div class="classes" id="classes"></div>
+        <p class="cap" id="classes-cap"></p>
+      </div>
+    </section>
+
+    <section class="step hide" id="s-items">
+      <h2><b>3</b>Речі для класу</h2>
+      <p id="items-intro"></p>
+      <h3 style="font-size:16px">Зброя</h3>
+      <div class="chips" id="weapons"></div>
+      <h3 style="font-size:16px">Броня</h3>
+      <div class="chips" id="defences"></div>
+      <h3 style="font-size:16px">Унікалки з гайдів maxroll</h3>
+      <div class="note" id="uq-note"></div>
+      <div class="uq" id="uniques"></div>
+    </section>
+  </div>
+
+  <aside>
+    <div class="sticky">
+      <div class="preview" id="preview" aria-label="Як підписи виглядатимуть у грі"></div>
+      <p class="cap">Так виглядатимуть підписи в грі — твої кольори з config.json, реальні предмети з даних.</p>
+      <div class="fname" id="fname"></div>
+      <div class="actions">
+        <button class="main" id="dl">Завантажити .filter</button>
+        <button id="copy">Копіювати текст</button>
+        <button id="save" class="hide">Зберегти в output/</button>
+      </div>
+      <div id="warnings"></div>
+      <div class="bars" id="bars"></div>
+      <details id="changes-box" class="hide"><summary id="changes-sum"></summary><div class="log" id="changes"></div></details>
+      <details><summary>Текст фільтра</summary><pre id="out"></pre></details>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="generator.js"></script>
+<script>
+{
+const G = window.FilterGen;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('p2f:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('p2f:' + k, JSON.stringify(v)); } catch {} }
+};
+
+let config = null, snap = null, local = false, result = null;
+const S = Object.assign({ level: 2, mode: 'all', classes: [], weapons: null, defences: null, offUniques: [] }, store.get('state', {}));
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+function save() { store.set('state', S); }
+const fmtDiv = d => d == null ? '—' : d >= 1 ? d.toFixed(1) + ' div' : (d * (snap?.divineInEx || 0)).toFixed(1) + ' ex';
+const rgba = s => { if (!s) return 'transparent'; const p = String(s).trim().split(/\s+/).map(Number); return `rgba(${p[0]},${p[1]},${p[2]},${(p[3] ?? 255) / 255})`; };
+
+async function getJson(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.json(); }
+
+function renderFacts() {
+  if (!snap) { $('facts').innerHTML = '<span>Немає даних — натисни «Зібрати дані» або завантаж snapshot.json</span>'; return; }
+  const d = new Date(snap.generatedAt);
+  $('facts').innerHTML =
+    `<span>Ліга <strong>${esc(snap.league.name)}</strong></span>` +
+    `<span>1 Divine ≈ <strong>${snap.divineInEx ? snap.divineInEx.toFixed(1) : '?'} Exalted</strong></span>` +
+    `<span>Дані на <strong>${d.toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' })}</strong></span>` +
+    `<span>${snap.economy.length} валют · ${snap.uniques.length} унікалок · ${snap.guides.length} гайдів</span>`;
+  $('mode').innerHTML = local ? '<span>🟢 Локальний режим — живі дані</span>' : '<span>Знімок даних · онови локально через <strong>npm start</strong></span>';
+}
+
+function renderLeagues() {
+  const sel = $('league');
+  const list = snap?.leagues?.length ? snap.leagues : (snap ? [snap.league] : []);
+  sel.innerHTML = list.map(l => `<option value="${esc(l.name)}">${esc(l.name)}${l.old ? ' (минула)' : ''}${l.name === snap?.league?.name ? ' — є дані' : ''}</option>`).join('');
+  if (snap) sel.value = snap.league.name;
+  updateLeagueNote();
+}
+
+function updateLeagueNote() {
+  const n = $('league-note');
+  const want = $('league').value;
+  $('collect').disabled = !local;
+  $('collect').title = local ? '' : 'Збирання працює в локальній версії: npm start';
+  if (snap && want !== snap.league.name) {
+    n.textContent = local ? `Натисни «Зібрати дані», щоб завантажити ${want}.` : `Для «${want}» даних у знімку немає. Запусти локально (npm start) або завантаж snapshot.json цієї ліги.`;
+    n.classList.remove('hide');
+  } else if (!local) {
+    n.textContent = 'Тут кнопка неактивна: сторінка в Claude не може звертатися до poe.ninja. Локально (npm start) вона збирає все наживо.';
+    n.classList.remove('hide');
+  } else n.classList.add('hide');
+}
+
+function renderLevels() {
+  const counts = snap ? G.LEVELS.map(l => G.generate(snap, config, { level: l.id, mode: 'all' }).stats) : [];
+  $('levels').innerHTML = G.LEVELS.map((l, i) => `
+    <button class="lvl" data-l="${l.id}" aria-pressed="${S.level === l.id}">
+      <span class="n">${l.id}</span><span class="t">${esc(l.name)} <span style="color:var(--mute);font-weight:400">· ${esc(l.key)}</span></span>
+      <span class="k">${counts[i] ? counts[i].shown + ' / ' + counts[i].hidden : ''}</span>
+      <span class="h">${esc(l.hint)}</span>
+    </button>`).join('');
+}
+
+function classGuides(name) { return snap ? G.guidesFor(snap, name).length : 0; }
+
+function renderClasses() {
+  $('m-all').setAttribute('aria-pressed', S.mode === 'all');
+  $('m-class').setAttribute('aria-pressed', S.mode === 'class');
+  $('class-box').classList.toggle('hide', S.mode !== 'class');
+  const cls = snap?.classes || [];
+  const max = Math.max(1, ...cls.map(c => c.pct));
+  $('classes').innerHTML = cls.length ? cls.map((c, i) => {
+    const base = G.baseClassOf(c.name);
+    const g = classGuides(c.name);
+    return `<button class="cls" data-c="${esc(c.name)}" aria-pressed="${S.classes.includes(c.name)}">
+      <span class="rk">${i + 1}</span><span class="nm">${esc(c.name)}</span><span class="pc">${c.pct.toFixed(1)}%</span>
+      <span class="bar"><i style="width:${(c.pct / max * 100).toFixed(1)}%"></i></span>
+      <span class="sub">${base && base !== c.name ? esc(base) + ' · ' : base ? 'без асцендансі · ' : ''}${g ? g + ' гайд(ів) maxroll' : 'гайдів maxroll немає'}</span>
+    </button>`;
+  }).join('') : '<p class="note">Немає статистики класів для цієї ліги.</p>';
+  $('classes-cap').textContent = snap ? `Топ-10 за poe.ninja · ${snap.buildsTotal?.toLocaleString('uk-UA') || '?'} персонажів у рейтингу. Можна обрати кілька.` : '';
+}
+
+function renderItems() {
+  const on = S.mode === 'class' && S.classes.length > 0;
+  $('s-items').classList.toggle('hide', !on);
+  if (!on || !snap) return;
+  const def = G.gearFor(S.classes);
+  if (!S.weapons) S.weapons = def.weapons;
+  if (!S.defences) S.defences = def.defences;
+  $('items-intro').textContent = `Для: ${S.classes.join(', ')}. Типова зброя й броня підставлені за класом — клацай, щоб змінити.`;
+  $('weapons').innerHTML = G.WEAPONS.map(w => `<button class="chip" data-w="${esc(w)}" aria-pressed="${S.weapons.includes(w)}">${esc(w)}</button>`).join('');
+  $('defences').innerHTML = Object.entries(G.DEFENCES).map(([k, v]) => `<button class="chip" data-d="${k}" aria-pressed="${S.defences.includes(k)}">${esc(v)}</button>`).join('');
+  const bu = G.buildUniquesFor(snap, S.classes);
+  const gen = bu.generic.slice(0, 6).join(', ');
+  $('uq-note').textContent = bu.guides.length
+    ? `Знайдено в ${bu.guides.length} гайд(ах). Загальні дорогі унікалки (${gen}…) не включені — вони й так у верхніх тирах за ціною.`
+    : 'Для цього класу на maxroll ще немає гайдів. Фільтр візьме типову зброю/броню класу і всі унікалки за ціною.';
+  $('uniques').innerHTML = bu.list.map(u => `
+    <label><input type="checkbox" data-u="${esc(u.name)}" ${S.offUniques.includes(u.name) ? '' : 'checked'}>
+      <span><span class="nm">${esc(u.name)}</span><span class="b">${esc(u.base)} · у ${u.guides} гайд(ах)</span></span>
+      <span class="p">${esc(fmtDiv(u.priceDiv))}</span></label>`).join('');
+}
+
+function opts() {
+  const classMode = S.mode === 'class' && S.classes.length;
+  const L = G.LEVELS[S.level];
+  const who = classMode ? S.classes.join('+').replace(/\s+/g, '') : 'all';
+  const bu = classMode ? G.buildUniquesFor(snap, S.classes).list.map(u => u.name).filter(n => !S.offUniques.includes(n)) : [];
+  return { level: S.level, mode: classMode ? 'class' : 'all', classes: S.classes, weapons: S.weapons || [], defences: S.defences || [], buildUniques: bu, filterName: `P2Auto-${L.key}-${who}` };
+}
+
+function previewItems() {
+  const pick = t => (snap.economy.filter(e => e.group === 'Currency' && G.tierOf(e.priceDiv ?? 0) === t).sort((a, b) => b.priceDiv - a.priceDiv)[0] || {}).name;
+  const L = G.LEVELS[S.level];
+  const hideIdx = L.hideFrom ? G.TIERS.indexOf(L.hideFrom) : 99;
+  const items = [];
+  for (const t of G.TIERS) { const n = pick(t); if (n) items.push({ text: n, st: G.styleOf(config, 'General Currency', t), hidden: G.TIERS.indexOf(t) >= hideIdx }); }
+  const topU = [...snap.uniques].filter(u => u.priceDiv).sort((a, b) => b.priceDiv - a.priceDiv)[0];
+  if (topU) items.splice(1, 0, { text: topU.base, st: G.styleOf(config, 'Uniques', 'T0') });
+  const o = opts();
+  if (o.buildUniques.length) { const u = snap.uniques.find(x => x.name === o.buildUniques[0]); if (u) items.splice(2, 0, { text: u.base, st: G.styleOf(config, 'Build Uniques', 'T1') }); }
+  items.push({ text: o.mode === 'class' ? (o.weapons[0] || 'Rare') .replace(/s$/, '') : 'Rare Bow', st: config.gear?.rareClass });
+  items.push({ text: 'Waystone (Tier 16)', st: config.gear?.waystoneHigh });
+  return items;
+}
+
+function renderPreview() {
+  if (!snap) { $('preview').innerHTML = '<span class="cap">Немає даних</span>'; return; }
+  $('preview').innerHTML = previewItems().map(i => {
+    const st = i.st || {};
+    const fs = Math.max(12, Math.round((st.fontSize || 32) / 45 * 21));
+    return `<span class="lbl" style="font-size:${fs}px;color:${rgba(st.textColor)};background:${rgba(st.backgroundColor)};border-color:${rgba(st.borderColor)};${i.hidden ? 'opacity:.25;text-decoration:line-through' : ''}" title="${i.hidden ? 'сховано на картах' : ''}">${esc(i.text)}</span>`;
+  }).join('');
+}
+
+function run() {
+  renderFacts(); renderClasses(); renderItems(); renderPreview();
+  if (!snap || !config) return;
+  const o = opts();
+  result = G.generate(snap, config, o);
+  $('fname').textContent = o.filterName + '.filter';
+  $('out').textContent = result.text;
+  const max = Math.max(1, ...result.stats.sections.map(s => s.count));
+  $('bars').innerHTML = result.stats.sections.map(s => `<div><span>${esc(s.name)}</span><s style="width:${(s.count / max * 100).toFixed(1)}%"></s><span>${s.count}</span></div>`).join('');
+  $('warnings').innerHTML = result.warnings.length ? `<div class="note warn">${result.warnings.map(esc).join('<br>')}</div>` : '';
+  const last = store.get('lastTiered', null);
+  const ch = last ? G.compareVersions(result.tiered, last) : [];
+  $('changes-box').classList.toggle('hide', !ch.length);
+  $('changes-sum').textContent = `Зміни відносно минулого завантаження: ${ch.length}`;
+  $('changes').textContent = ch.join('\n');
+  save();
+}
+
+function markDownloaded() { if (result) store.set('lastTiered', result.tiered); }
+
+// ---------- події ----------
+$('levels').addEventListener('click', e => { const b = e.target.closest('.lvl'); if (!b) return; S.level = +b.dataset.l; renderLevels(); run(); });
+$('m-all').addEventListener('click', () => { S.mode = 'all'; run(); });
+$('m-class').addEventListener('click', () => { S.mode = 'class'; if (!S.classes.length && snap?.classes?.[0]) S.classes = [snap.classes[0].name]; S.weapons = null; S.defences = null; run(); });
+$('classes').addEventListener('click', e => {
+  const b = e.target.closest('.cls'); if (!b) return;
+  const c = b.dataset.c;
+  S.classes = S.classes.includes(c) ? S.classes.filter(x => x !== c) : [...S.classes, c];
+  S.weapons = null; S.defences = null; run();
+});
+$('weapons').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w; S.weapons = S.weapons.includes(w) ? S.weapons.filter(x => x !== w) : [...S.weapons, w]; run(); });
+$('defences').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; S.defences = S.defences.includes(d) ? S.defences.filter(x => x !== d) : [...S.defences, d]; run(); });
+$('uniques').addEventListener('change', e => { const u = e.target.dataset.u; if (!u) return; S.offUniques = e.target.checked ? S.offUniques.filter(x => x !== u) : [...S.offUniques, u]; run(); });
+$('league').addEventListener('change', updateLeagueNote);
+
+$('copy').addEventListener('click', async () => {
+  if (!result) return;
+  try { await navigator.clipboard.writeText(result.text); markDownloaded(); toast('Скопійовано'); }
+  catch { toast('Не вдалося скопіювати — виділи текст нижче'); }
+});
+
+let downloads = null;
+$('dl').addEventListener('click', async () => {
+  if (!result) return;
+  const filename = $('fname').textContent;
+  try {
+    if (downloads) { await downloads.save({ filename, data: result.text }); markDownloaded(); return; }
+    if (!local && window.claude) { toast('Завантаження недоступне тут — скористайся «Копіювати»'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([result.text], { type: 'text/plain' }));
+    a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    markDownloaded();
+  } catch (e) { toast('Скасовано'); }
+});
+
+$('save').addEventListener('click', async () => {
+  if (!result) return;
+  try {
+    const r = await fetch('api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ filename: $('fname').textContent, text: result.text }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    markDownloaded(); toast('Збережено: ' + j.saved);
+  } catch (e) { toast('Помилка: ' + e.message); }
+});
+
+$('collect').addEventListener('click', async () => {
+  const btn = $('collect'), log = $('log');
+  btn.disabled = true; btn.textContent = 'Збираю… (до хвилини)';
+  log.classList.remove('hide'); log.textContent = 'poe.ninja, poe2scout, maxroll…';
+  try {
+    const j = await getJson('api/collect?league=' + encodeURIComponent($('league').value));
+    snap = j.snapshot; log.textContent = j.log.join('\n');
+    S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
+    renderLeagues(); renderLevels(); run(); toast('Дані оновлено');
+  } catch (e) { log.textContent = 'Помилка: ' + e.message; }
+  btn.disabled = false; btn.textContent = 'Зібрати дані';
+});
+
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (!j.economy || !j.league) throw new Error('це не snapshot.json');
+    snap = j; renderLeagues(); renderLevels(); run(); toast('Знімок завантажено: ' + j.league.name);
+  } catch (err) { toast('Помилка: ' + err.message); }
+});
+
+// ---------- старт ----------
+(async () => {
+  try { const p = await fetch('api/ping', { cache: 'no-store' }); local = p.ok && (await p.json()).local === true; } catch { local = false; }
+  $('save').classList.toggle('hide', !local);
+  try { config = await getJson('config.json'); } catch (e) { $('facts').textContent = 'Не знайдено config.json: ' + e.message; return; }
+  try { snap = await getJson('snapshot.json'); } catch { snap = null; }
+  if (snap) S.classes = S.classes.filter(c => snap.classes.some(x => x.name === c));
+  renderLeagues(); renderLevels(); run();
+  if (!local && window.claude?.use) {
+    try { downloads = await window.claude.use('downloads'); } catch { downloads = null; }
+  }
+})();
+}
+</script>
+</body>
+</html>

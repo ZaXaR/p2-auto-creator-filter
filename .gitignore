@@ -1,4 +1,6 @@
 node_modules/
 package-lock.json
-output/filter.txt
+output/
 data/last-filter.json
+data/snapshot.json
+data/cache/

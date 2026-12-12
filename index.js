@@ -1,118 +1,59 @@
+// CLI без інтерфейсу:
+//   node index.js                                   — остання ліга, строгість 2, універсальний
+//   node index.js --level 3 --class Deadeye         — під клас
+//   node index.js --league "Conquerors of Wraeclast" --level 4 --class "Infernalist,Lich"
+//   node index.js --offline                         — без запитів, з data/snapshot.json
 const fs = require('fs');
 const path = require('path');
-const chalk = require('chalk');
-
+const { collect } = require('./lib/collect');
+const G = require('./web/generator');
 const config = require('./config/config.json');
-const { league, endpoints, orderedCategories, tierThresholds } = require('./constants/meta');
 
-const fetchDivineOrbPrice = require('./core/fetchDivineOrbPrice');
-const fetchItems = require('./core/fetchItems');
-const getTier = require('./core/getTier');
-const getCategory = require('./core/getCategory');
-const formatBlock = require('./core/formatBlock');
-const generateSuppressionBlock = require('./core/generateSuppression');
-const compareVersions = require('./core/compareVersions');
+function arg(name, def) {
+  const i = process.argv.indexOf(`--${name}`);
+  if (i === -1) return def;
+  const v = process.argv[i + 1];
+  return v && !v.startsWith('--') ? v : true;
+}
 
 (async () => {
-  const divineOrbPrice = await fetchDivineOrbPrice();
-  console.log(`💰 1 Divine Orb ≈ ${divineOrbPrice.toFixed(2)} exalted`);
-
-  const tiered = {};
-  for (const tier of tierThresholds.map(t => t.name)) tiered[tier] = {};
-
-  const expensiveSuppressed = [];
-
-  for (const endpoint of endpoints) {
-    const items = await fetchItems(endpoint);
-    console.log(`📦 ${endpoint}: получено ${items.length} предметов`);
-
-    for (const item of items) {
-      const baseType = item.itemMetadata?.base_type || item.text || item.name;
-      const price = item.currentPrice;
-      const priceInDiv = price / divineOrbPrice;
-      const category = getCategory(baseType, item.categoryApiId);
-
-      const suppressed = config.categories[category]?.suppression?.baseTypes || [];
-      if (suppressed.includes(baseType) && priceInDiv >= 1) {
-        expensiveSuppressed.push({ baseType, priceInDiv, category });
-      }
-
-      if (!config.categories[category]) continue;
-      if (suppressed.includes(baseType)) continue;
-
-      const tier = getTier(priceInDiv);
-      if (!tiered[tier][category]) tiered[tier][category] = [];
-      tiered[tier][category].push(baseType);
-    }
+  const snapPath = path.join(__dirname, 'data', 'snapshot.json');
+  let snapshot;
+  if (arg('offline', false)) {
+    snapshot = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+  } else {
+    snapshot = await collect({ league: arg('league'), log: m => console.log(m) });
+    fs.mkdirSync(path.dirname(snapPath), { recursive: true });
+    fs.writeFileSync(snapPath, JSON.stringify(snapshot));
   }
 
-  if (expensiveSuppressed.length) {
-    console.log(chalk.red.bold('\n🚨 ВНИМАНИЕ: подавленные BaseType дороже 1 exalted'));
-    expensiveSuppressed.forEach(({ baseType, priceInDiv, category }) => {
-      console.log(chalk.red(`– ${baseType} (${priceInDiv.toFixed(2)} div) в категории "${category}"`));
-    });
+  const level = Math.max(0, Math.min(6, +arg('level', 2)));
+  const classes = arg('class') ? String(arg('class')).split(',').map(s => s.trim()).filter(Boolean) : [];
+  const mode = classes.length ? 'class' : 'all';
+  const gear = G.gearFor(classes);
+  const bu = G.buildUniquesFor(snapshot, classes).list.map(u => u.name);
+  const L = G.LEVELS[level];
+  const filterName = `P2Auto-${L.key}-${mode === 'class' ? classes.join('+').replace(/\s+/g, '') : 'all'}`;
+
+  const r = G.generate(snapshot, config, { level, mode, classes, weapons: gear.weapons, defences: gear.defences, buildUniques: bu, filterName });
+
+  fs.mkdirSync(path.join(__dirname, 'output'), { recursive: true });
+  const out = path.join(__dirname, 'output', `${filterName}.filter`);
+  fs.writeFileSync(out, r.text);
+
+  const lastPath = path.join(__dirname, 'data', 'last-filter.json');
+  if (fs.existsSync(lastPath)) {
+    const changes = G.compareVersions(r.tiered, JSON.parse(fs.readFileSync(lastPath, 'utf8')));
+    console.log(`\n🔄 Змін порівняно з минулим запуском: ${changes.length}`);
+    changes.slice(0, 40).forEach(c => console.log('  ' + c));
   }
+  fs.writeFileSync(lastPath, JSON.stringify(r.tiered, null, 2));
 
-  const lastDir = path.join(__dirname, 'data');
-  if (!fs.existsSync(lastDir)) fs.mkdirSync(lastDir, { recursive: true });
-
-  const lastPath = path.join(lastDir, 'last-filter.json');
-  const lastData = fs.existsSync(lastPath) ? JSON.parse(fs.readFileSync(lastPath)) : null;
-
-  fs.writeFileSync(lastPath, JSON.stringify(tiered, null, 2));
-
-  const blocks = [];
-
-  for (const category of orderedCategories) {
-    const categoryBlocks = [];
-
-    for (const tier of tierThresholds.map(t => t.name)) {
-      const baseTypes = tiered[tier]?.[category];
-      if (baseTypes?.length) {
-        categoryBlocks.push(formatBlock(baseTypes, category, tier));
-      }
-    }
-
-    const suppression = config.categories[category]?.suppression;
-    if (suppression?.baseTypes?.length) {
-      categoryBlocks.push(generateSuppressionBlock(category, suppression));
-    }
-
-    if (categoryBlocks.length) {
-      blocks.push(`###############################################`);
-      blocks.push(`## ${orderedCategories.indexOf(category) + 1}. ${category}${category === 'General Currency' ? ' — базовая валюта' : ''}`);
-      blocks.push(`###############################################`);
-      blocks.push(...categoryBlocks);
-    }
+  if (r.warnings.length) {
+    console.log('\n🚨 Увага:');
+    r.warnings.forEach(w => console.log('  – ' + w));
   }
-
-  const outputDir = path.join(__dirname, 'output');
-  if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
-
-  const outputPath = path.join(outputDir, 'filter.txt');
-  fs.writeFileSync(outputPath, blocks.join('\n'));
-
-  console.log('\n✅ Фильтр обновлён и сохранён в /output/filter.txt');
-  console.log(`💰 Divine Orb используется как эталон: 1 div = ${divineOrbPrice.toFixed(2)} exalted`);
-
-  console.log('📁 Категории:');
-  orderedCategories.forEach((cat, i) => {
-    const count = Object.values(tiered).reduce((sum, tier) => {
-      return sum + (tier[cat]?.length || 0);
-    }, 0);
-    console.log(`  ${i + 1}. ${cat}: ${count} предметов`);
-  });
-
-  console.log('🧹 Suppression-блоки:');
-  orderedCategories.forEach(cat => {
-    const suppression = config.categories[cat]?.suppression?.baseTypes;
-    if (suppression?.length) {
-      console.log(`  ${cat}: ${suppression.length} подавленных`);
-    }
-  });
-
-  // 🔍 Сравнение с предыдущей версией
-  if (lastData) {
-    compareVersions(tiered, lastData);
-  }
-})();
+  console.log(`\n💰 1 Divine ≈ ${snapshot.divineInEx?.toFixed(2)} Exalted · ліга ${snapshot.league.name}`);
+  r.stats.sections.forEach((s, i) => console.log(`  ${i + 1}. ${s.name}: ${s.count}`));
+  console.log(`\n✅ Фільтр: ${out}`);
+})().catch(e => { console.error('❌', e.message); process.exit(1); });

@@ -1,18 +1,43 @@
-poe2-filter/
-├── config/
-│   └── config.json              # Стиль, suppression, классы
-├── core/
-│   ├── fetchItems.js            # Получение предметов с API
-│   ├── fetchDivineOrbPrice.js   # Получение цены Divine Orb
-│   ├── getTier.js               # Определение Tier
-│   ├── getCategory.js           # Категоризация BaseType
-│   ├── formatBlock.js           # Генерация блока фильтра
-│   ├── generateSuppression.js   # Suppression-блоки
-│   └── compareVersions.js
-├── data/
-│   └── last-filter.json         # Кэш последнего фильтра
-├── output/
-│   └── filter.txt               # Финальный результат
-├── constants/
-│   └── meta.js                  # league, endpoints, tierThresholds, labels
-├── index.js                     # Главная точка входа
+Генератор лут-фільтра Path of Exile 2
+=====================================
+
+Запуск (Node 18+, залежностей немає — npm install не потрібен):
+
+  npm start        (або start.bat)  — відкриє http://localhost:3777 з інтерфейсом:
+                    0. ліга → 1. строгість 0–6 → 2. універсальний / під клас (топ-10 класів ліги)
+                    → 3. зброя, броня й унікалки класу → «Завантажити .filter» / «Зберегти в output/»
+  node index.js    (або index.bat) — те саме без інтерфейсу:
+                    node index.js --level 3 --class Deadeye
+                    node index.js --league "Conquerors of Wraeclast" --level 4 --class "Infernalist,Lich"
+                    node index.js --offline        — без запитів, з data/snapshot.json
+  npm run collect  — тільки зібрати дані (оновлює також web/snapshot.json для артефакту)
+
+Якщо ти за проксі: NODE_USE_ENV_PROXY=1 npm start
+
+Джерела даних
+  poe.ninja/poe2   — список ліг, курси всієї валюти (div), топ класів ліги
+  api.poe2scout.com — ціни унікалок (і того, чого немає на poe.ninja)
+  maxroll.gg/poe2   — гайди: які унікалки рекомендують під клас (кеш 12 год у data/cache)
+
+Структура
+├── config/config.json   # ТВОЇ кольори, звуки, тири, suppression. Нові секції посилаються на
+│                        #   палітру через "tiers": "@General Currency".
+│                        #   overrides — ручний тир для предмета (напр. Mirror без ціни → T0)
+│                        #   gear — стилі рідкісних/магічних речей класу, вейстоунів
+│                        #   order — порядок секцій у фільтрі
+├── lib/collect.js       # збір даних → snapshot
+├── web/generator.js     # генерація фільтра (тири, suppression, строгість, класи) — браузер і Node
+├── web/index.html       # інтерфейс (той самий, що в артефакті Claude)
+├── web/snapshot.json    # вбудований знімок даних для артефакту
+├── server.js            # локальний сервер для інтерфейсу
+├── index.js             # CLI
+├── data/                # snapshot.json, last-filter.json (порівняння версій), cache/
+└── output/              # готові .filter
+
+Тири (ціна в Divine): T0 ≥100 · T1 ≥10 · T2 ≥1 · T3 ≥0.5 · T4 ≥0.1 · T5 ≥0.01 · T6 <0.01
+Предмети без ціни → unpricedTier (T5).
+
+Строгість (як у NeverSink, 0–6):
+  0 toosoft · 1 regular · 2 semistr · 3 strict · 4 verystr · 5 uberstr · 6 uberplu
+  Що ховається — див. LEVELS у web/generator.js (усе приховане ховається лише на картах,
+  AreaLevel ≥ 65; у кампанії видно, крім рівнів 4–6 для білих/синіх речей не свого класу).

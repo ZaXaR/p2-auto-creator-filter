@@ -367,7 +367,7 @@
     "Essences": {
       "class": "Stackable Currency",
       "tiers": {
-		    "T0": {
+        "T0": {
           "fontSize": 45,
           "textColor": "255 255 255 255",
           "borderColor": "255 255 255 255",
@@ -448,7 +448,7 @@
     "Soul Cores": {
       "class": "Socketable",
       "tiers": {
-		    "T0": {
+        "T0": {
           "fontSize": 45,
           "textColor": "255 255 255 255",
           "borderColor": "255 255 255 255",
@@ -529,7 +529,7 @@
     "Campaign & Exotics Currencies": {
       "class": "Stackable Currency",
       "tiers": {
-		    "T0": {
+        "T0": {
           "fontSize": 45,
           "textColor": "255 255 255 255",
           "borderColor": "255 255 255 255",
@@ -1092,6 +1092,207 @@
           "areaLevel": ">= 65"
         }
       }
+    },
+    "Idols": {
+      "tiers": "@General Currency",
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Verisium": {
+      "tiers": "@General Currency",
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Uncut Gems": {
+      "tiers": "@General Currency",
+      "suppression": {
+        "baseTypes": [],
+        "show": {
+          "areaLevel": "<= 64",
+          "fontSize": 40,
+          "textColor": "0 0 0 255",
+          "borderColor": "0 0 0 255",
+          "backgroundColor": "240 180 100 255"
+        },
+        "hide": {
+          "areaLevel": ">= 65"
+        }
+      }
+    },
+    "Uniques": {
+      "tiers": {
+        "T0": {
+          "fontSize": 45,
+          "textColor": "175 96 37 255",
+          "borderColor": "175 96 37 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T1": {
+          "fontSize": 45,
+          "textColor": "175 96 37 255",
+          "borderColor": "175 96 37 255",
+          "backgroundColor": "255 255 255 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        },
+        "T2": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "175 96 37 255",
+          "alertSound": "1 300",
+          "effect": "Brown",
+          "minimapIcon": "0 Brown Pentagon"
+        },
+        "T3": {
+          "fontSize": 42,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "175 96 37 255",
+          "alertSound": "1 300",
+          "effect": "Brown",
+          "minimapIcon": "1 Brown Pentagon"
+        },
+        "T4": {
+          "fontSize": 40,
+          "textColor": "175 96 37 255",
+          "borderColor": "175 96 37 255",
+          "backgroundColor": "20 20 0 255",
+          "alertSound": "2 300",
+          "effect": "Brown",
+          "minimapIcon": "1 Brown Pentagon"
+        },
+        "T5": {
+          "fontSize": 38,
+          "textColor": "175 96 37 255",
+          "borderColor": "175 96 37 255",
+          "backgroundColor": "20 20 0 200",
+          "effect": "Brown Temp",
+          "minimapIcon": "2 Brown Pentagon"
+        },
+        "T6": {
+          "fontSize": 35,
+          "textColor": "175 96 37 255",
+          "borderColor": "0 0 0 0",
+          "backgroundColor": "20 20 0 180"
+        }
+      }
+    },
+    "Build Uniques": {
+      "tiers": {
+        "T1": {
+          "fontSize": 45,
+          "textColor": "255 255 255 255",
+          "borderColor": "255 255 255 255",
+          "backgroundColor": "227 26 232 255",
+          "alertSound": "6 300",
+          "effect": "Red",
+          "minimapIcon": "0 Red Star"
+        }
+      }
     }
-  }
+  },
+  "order": [
+    "General Currency",
+    "Fragments",
+    "Socketables",
+    "Talismans",
+    "Essences",
+    "Soul Cores",
+    "Campaign & Exotics Currencies",
+    "Omens",
+    "Reliquary Keys",
+    "Catalyst",
+    "Abyssal Bones",
+    "Lineage Support Gems",
+    "Gold Liquids",
+    "Idols",
+    "Verisium",
+    "Uncut Gems"
+  ],
+  "unpricedTier": "T5",
+  "overrides": {
+    "Mirror of Kalandra": "T0",
+    "Divine Orb": "T1",
+    "Perfect Jeweller's Orb": "T2",
+    "Orb of Chance": "T3"
+  },
+  "gear": {
+    "rareClass": {
+      "fontSize": 40,
+      "textColor": "255 255 119 255",
+      "borderColor": "255 255 119 255",
+      "backgroundColor": "40 30 0 230",
+      "alertSound": "2 150",
+      "minimapIcon": "2 Yellow Diamond"
+    },
+    "rareJewellery": {
+      "fontSize": 40,
+      "textColor": "255 255 119 255",
+      "borderColor": "255 200 0 255",
+      "backgroundColor": "60 40 0 230",
+      "alertSound": "2 150",
+      "minimapIcon": "2 Yellow Triangle"
+    },
+    "rareOther": {
+      "fontSize": 32,
+      "textColor": "200 200 100 220",
+      "backgroundColor": "0 0 0 160"
+    },
+    "magicClass": {
+      "fontSize": 32,
+      "textColor": "136 136 255 255",
+      "backgroundColor": "0 0 0 180"
+    },
+    "normalClass": {
+      "fontSize": 30,
+      "textColor": "200 200 200 220",
+      "backgroundColor": "0 0 0 160"
+    },
+    "waystoneHigh": {
+      "fontSize": 45,
+      "textColor": "255 255 255 255",
+      "borderColor": "255 255 255 255",
+      "backgroundColor": "100 0 140 255",
+      "alertSound": "4 300",
+      "effect": "Purple",
+      "minimapIcon": "0 Purple Square"
+    },
+    "waystone": {
+      "fontSize": 40,
+      "textColor": "255 255 255 255",
+      "borderColor": "200 200 200 255",
+      "backgroundColor": "60 0 90 230",
+      "alertSound": "4 200",
+      "effect": "Purple Temp",
+      "minimapIcon": "1 Purple Square"
+    }
+  },
+  "suppressionWarnEx": 3
 }

@@ -1,0 +1,472 @@
+// Генератор фільтра PoE2. Працює і в браузері (window.FilterGen), і в Node (require).
+// Логіка тирів, стилів і suppression — з оригінального index.js / core/*.js,
+// стилі та звуки беруться з config/config.json.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FilterGen = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const TIERS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
+  const THRESHOLDS = [
+    { name: 'T0', min: 100 }, { name: 'T1', min: 10 }, { name: 'T2', min: 1 },
+    { name: 'T3', min: 0.5 }, { name: 'T4', min: 0.1 }, { name: 'T5', min: 0.01 }, { name: 'T6', min: 0 }
+  ];
+  const TIER_LABEL = {
+    T0: '💎 T0 — ≥ 100 div',
+    T1: '💎 T1 — 10 ≤ div < 100',
+    T2: '🔴 T2 — 1 ≤ div < 10',
+    T3: '🔴 T3 — 0.5 ≤ div < 1',
+    T4: '🟡 T4 — 0.1 ≤ div < 0.5',
+    T5: '⚪ T5 — 0.01 ≤ div < 0.1',
+    T6: '⚪ T6 — < 0.01 div'
+  };
+
+  // Звідки (тип poe.ninja / категорія poe2scout) → яка секція конфігу
+  const GROUP_TO_CATEGORY = {
+    Currency: 'General Currency', Fragments: 'Fragments', Runes: 'Socketables',
+    Essences: 'Essences', SoulCores: 'Soul Cores', Idols: 'Idols',
+    Expedition: 'Campaign & Exotics Currencies', Ritual: 'Omens', Breach: 'Catalyst',
+    Abyss: 'Abyssal Bones', UncutGems: 'Uncut Gems', LineageSupportGems: 'Lineage Support Gems',
+    Delirium: 'Gold Liquids', Verisium: 'Verisium',
+    'scout:currency': 'General Currency', 'scout:fragments': 'Fragments', 'scout:runes': 'Socketables',
+    'scout:essences': 'Essences', 'scout:ultimatum': 'Soul Cores',
+    'scout:vaal': 'Soul Cores', 'scout:expedition': 'Campaign & Exotics Currencies',
+    'scout:ritual': 'Omens', 'scout:vaultkeys': 'Reliquary Keys', 'scout:breach': 'Catalyst',
+    'scout:abyss': 'Abyssal Bones', 'scout:lineagesupportgems': 'Lineage Support Gems',
+    'scout:delirium': 'Gold Liquids', 'scout:uncutgems': 'Uncut Gems', 'scout:verisium': 'Verisium',
+    'scout:idol': 'Idols', 'scout:incursion': 'Campaign & Exotics Currencies',
+    'scout:forgemarks': 'Campaign & Exotics Currencies'
+  };
+
+  // Рівні строгості (як у NeverSink: 0 toosoft … 6 uberplus)
+  //  hideFrom      — з якого тиру економіка ховається на картах (AreaLevel ≥ 65)
+  //  rareIlvl      — мін. ItemLevel рідкісних речей класу на картах
+  //  otherRares    — показувати рідкісні НЕ свого класу на картах
+  //  magic/normal  — 'all' | 'class' | 'none' (на картах)
+  //  campaignHide  — що ховати ще в кампанії: '' | 'normal' | 'normal+magic'
+  //  uniqueHideFrom — з якого тиру ховати дешеві унікалки на картах
+  const LEVELS = [
+    { id: 0, key: '0toosoft', name: 'Дуже мʼякий', hint: 'Показує майже все. Для старту ліги та SSF.',
+      hideFrom: null, suppression: false, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'all', campaignHide: '', uniqueHideFrom: null },
+    { id: 1, key: '1regular', name: 'Звичайний', hint: 'Ховає звичайні речі не свого класу на картах.',
+      hideFrom: null, suppression: true, rareIlvl: 0, otherRares: true, magic: 'all', normal: 'class', campaignHide: '', uniqueHideFrom: null },
+    { id: 2, key: '2semistr', name: 'Напівстрогий', hint: 'Найпопулярніший. Ховає найдешевшу валюту T6 і сміттєві magic на картах.',
+      hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: true, magic: 'class', normal: 'none', campaignHide: '', uniqueHideFrom: null },
+    { id: 3, key: '3strict', name: 'Строгий', hint: 'Рідкісні — тільки свого класу та біжутерія. Magic не видно на картах.',
+      hideFrom: 'T6', suppression: true, rareIlvl: 0, otherRares: false, magic: 'none', normal: 'none', campaignHide: '', uniqueHideFrom: null },
+    { id: 4, key: '4verystr', name: 'Дуже строгий', hint: 'Валюта від T4. Рідкісні класу з ilvl 75+. У кампанії ховає білі речі не свого класу.',
+      hideFrom: 'T5', suppression: true, rareIlvl: 75, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal', uniqueHideFrom: null },
+    { id: 5, key: '5uberstr', name: 'Убер-строгий', hint: 'Рідкісні класу з ilvl 81+. Дешеві унікалки T6 сховані.',
+      hideFrom: 'T5', suppression: true, rareIlvl: 81, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T6' },
+    { id: 6, key: '6uberplu', name: 'Убер+', hint: 'Тільки цінне: валюта від T3, рідкісні класу ilvl 82+, унікалки від T4.',
+      hideFrom: 'T4', suppression: true, rareIlvl: 82, otherRares: false, magic: 'none', normal: 'none', campaignHide: 'normal+magic', uniqueHideFrom: 'T5' }
+  ];
+
+  // Класи й асцендансі PoE2 (poe2db.tw/us/Ascendancy_class)
+  const ASCENDANCIES = {
+    Ranger: ['Deadeye', 'Pathfinder'],
+    Huntress: ['Amazon', 'Spirit Walker', 'Ritualist'],
+    Shadow: ['Assassin', 'Infiltrator'],
+    Monk: ['Martial Artist', 'Invoker', 'Acolyte of Chayula'],
+    Witch: ['Infernalist', 'Blood Mage', 'Abyssal Lich', 'Lich'],
+    Sorceress: ['Stormweaver', 'Chronomancer', 'Disciple of Varashta'],
+    Warrior: ['Titan', 'Warbringer', 'Smith of Kitava'],
+    Duelist: ['Master at Arms', 'Knight'],
+    Mercenary: ['Tactician', 'Witchhunter', 'Gemling Legionnaire'],
+    Druid: ['Oracle', 'Shaman'],
+    Marauder: [],
+    Templar: []
+  };
+
+  // Класи предметів у фільтрі (poe2db.tw/us/Items)
+  const WEAPONS = [
+    'Bows', 'Quivers', 'Crossbows', 'Spears', 'Bucklers', 'Quarterstaves', 'Wands', 'Staves',
+    'Sceptres', 'Foci', 'Talismans', 'Daggers', 'Claws', 'One Hand Swords', 'Two Hand Swords',
+    'One Hand Maces', 'Two Hand Maces', 'One Hand Axes', 'Two Hand Axes', 'Shields'
+  ];
+  const ARMOUR_CLASSES = ['Body Armours', 'Helmets', 'Gloves', 'Boots'];
+  const JEWELLERY = ['Rings', 'Amulets', 'Belts'];
+  // Профілі захисту броні: ar = Armour (Str), ev = Evasion (Dex), es = Energy Shield (Int)
+  const DEFENCES = {
+    ar: 'Броня (Str)', ev: 'Ухилення (Dex)', es: 'Енергощит (Int)',
+    ar_ev: 'Броня+Ухил. (Str/Dex)', ar_es: 'Броня+ЕЩ (Str/Int)', ev_es: 'Ухил.+ЕЩ (Dex/Int)'
+  };
+
+  // Типова зброя/броня базового класу (можна змінити в інтерфейсі)
+  const CLASS_GEAR = {
+    Ranger: { w: ['Bows', 'Quivers'], d: ['ev'] },
+    Huntress: { w: ['Spears', 'Bucklers'], d: ['ev', 'ar_ev'] },
+    Shadow: { w: ['Daggers', 'Claws'], d: ['ev_es', 'ev'] },
+    Monk: { w: ['Quarterstaves'], d: ['ev_es', 'ev'] },
+    Witch: { w: ['Wands', 'Staves', 'Sceptres', 'Foci'], d: ['es'] },
+    Sorceress: { w: ['Wands', 'Staves', 'Foci'], d: ['es'] },
+    Warrior: { w: ['One Hand Maces', 'Two Hand Maces', 'Shields'], d: ['ar'] },
+    Duelist: { w: ['One Hand Swords', 'Two Hand Swords', 'Shields'], d: ['ar_ev', 'ar'] },
+    Mercenary: { w: ['Crossbows'], d: ['ar_ev', 'ev'] },
+    Druid: { w: ['Talismans', 'Staves'], d: ['ar_es', 'es'] },
+    Marauder: { w: ['Two Hand Axes', 'Two Hand Maces'], d: ['ar'] },
+    Templar: { w: ['Sceptres', 'One Hand Maces', 'Shields'], d: ['ar_es'] }
+  };
+
+  const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function baseClassOf(name) {
+    if (ASCENDANCIES[name]) return name;
+    for (const [base, ascs] of Object.entries(ASCENDANCIES)) if (ascs.includes(name)) return base;
+    return null;
+  }
+
+  // До яких класів/асцендансі відноситься гайд maxroll (за slug)
+  function guideTargets(slug) {
+    let s = `-${slug}-`;
+    const hits = [];
+    const all = [];
+    for (const [base, ascs] of Object.entries(ASCENDANCIES)) for (const a of ascs) all.push([a, base]);
+    all.sort((x, y) => y[0].length - x[0].length);
+    for (const [a] of all) {
+      const k = `-${slugify(a)}-`;
+      if (s.includes(k)) { hits.push(a); s = s.replace(k, '-'); }
+    }
+    for (const base of Object.keys(ASCENDANCIES)) if (s.includes(`-${slugify(base)}-`)) hits.push(base);
+    return hits;
+  }
+
+  function guidesFor(snapshot, className) {
+    const base = baseClassOf(className);
+    const isBase = base === className;
+    return (snapshot.guides || []).filter(g => {
+      const t = guideTargets(g.slug);
+      if (t.includes(className)) return true;
+      if (isBase) return t.some(x => baseClassOf(x) === base);
+      return t.includes(base); // гайди на прокачку базового класу
+    });
+  }
+
+  // «Загальні» унікалки, які згадуються в ≥ 30% усіх гайдів (Mageblood, Headhunter…)
+  function genericUniques(snapshot) {
+    const guides = snapshot.guides || [];
+    const n = guides.length || 1;
+    const cnt = {};
+    for (const g of guides) for (const u of new Set(g.uniques)) cnt[u] = (cnt[u] || 0) + 1;
+    return new Set(Object.keys(cnt).filter(k => cnt[k] / n >= 0.3));
+  }
+
+  function uniqueIndex(snapshot) {
+    const m = {};
+    for (const u of snapshot.uniques || []) if (!m[u.name]) m[u.name] = u;
+    return m;
+  }
+
+  // Топ-унікалки для класу: з гайдів maxroll, без «загальних»
+  function buildUniquesFor(snapshot, classNames) {
+    const generic = genericUniques(snapshot);
+    const idx = uniqueIndex(snapshot);
+    const score = {};
+    const guidesUsed = new Set();
+    for (const c of classNames) {
+      for (const g of guidesFor(snapshot, c)) {
+        guidesUsed.add(g.slug);
+        for (const u of new Set(g.uniques)) {
+          if (generic.has(u) || !idx[u]) continue;
+          score[u] = (score[u] || 0) + 1;
+        }
+      }
+    }
+    const list = Object.entries(score)
+      .map(([name, n]) => ({ name, guides: n, base: idx[name].base, priceDiv: idx[name].priceDiv }))
+      .sort((a, b) => b.guides - a.guides || (b.priceDiv || 0) - (a.priceDiv || 0));
+    return { list, guides: [...guidesUsed], generic: [...generic] };
+  }
+
+  function gearFor(classNames) {
+    const w = new Set();
+    const d = new Set();
+    for (const c of classNames) {
+      const g = CLASS_GEAR[baseClassOf(c)];
+      if (!g) continue;
+      g.w.forEach(x => w.add(x));
+      g.d.forEach(x => d.add(x));
+    }
+    return { weapons: [...w], defences: [...d] };
+  }
+
+  const tierOf = div => (THRESHOLDS.find(t => div >= t.min) || { name: 'T6' }).name;
+  const tierIdx = t => TIERS.indexOf(t);
+  const q = s => `"${String(s).replace(/"/g, '')}"`;
+  const qList = arr => arr.map(q).join(' ');
+
+  function styleOf(config, category, tier) {
+    const cat = config.categories[category];
+    if (!cat) return null;
+    let tiers = cat.tiers;
+    if (typeof tiers === 'string' && tiers.startsWith('@')) tiers = config.categories[tiers.slice(1)]?.tiers;
+    return tiers?.[tier] || null;
+  }
+
+  function styleLines(st) {
+    const out = [];
+    if (!st) return out;
+    if (st.fontSize) out.push(`    SetFontSize ${st.fontSize}`);
+    if (st.textColor) out.push(`    SetTextColor ${st.textColor}`);
+    if (st.borderColor) out.push(`    SetBorderColor ${st.borderColor}`);
+    if (st.backgroundColor) out.push(`    SetBackgroundColor ${st.backgroundColor}`);
+    if (st.alertSound) out.push(`    PlayAlertSound ${st.alertSound}`);
+    if (st.effect) out.push(`    PlayEffect ${st.effect}`);
+    if (st.minimapIcon) out.push(`    MinimapIcon ${st.minimapIcon}`);
+    return out;
+  }
+
+  // «Uncut Skill Gem (Level 19)» → { base: 'Uncut Skill Gem', level: 19 }
+  function splitLevel(name) {
+    const m = /^(.*) \((?:Level|Tier) (\d+)\)$/.exec(name);
+    return m ? { base: m[1], level: +m[2] } : { base: name, level: null };
+  }
+
+  function block(action, comment, conds, st) {
+    const b = [];
+    if (comment) b.push(`# ${comment}`);
+    b.push(action);
+    conds.forEach(c => b.push(`    ${c}`));
+    if (action === 'Show') b.push(...styleLines(st));
+    b.push('');
+    return b.join('\n');
+  }
+
+  function section(n, title) {
+    return ['###############################################', `## ${n}. ${title}`, '###############################################'].join('\n');
+  }
+
+  // Профіль захисту → умови BaseArmour/BaseEvasion/BaseEnergyShield
+  function defenceConds(key) {
+    const parts = key.split('_');
+    const c = [];
+    c.push(parts.includes('ar') ? 'BaseArmour > 0' : 'BaseArmour < 1');
+    c.push(parts.includes('ev') ? 'BaseEvasion > 0' : 'BaseEvasion < 1');
+    c.push(parts.includes('es') ? 'BaseEnergyShield > 0' : 'BaseEnergyShield < 1');
+    return c;
+  }
+
+  /**
+   * opts: { level: 0..6, mode: 'all'|'class', classes: [names], weapons: [...], defences: [...],
+   *         buildUniques: [names], filterName }
+   */
+  function generate(snapshot, config, opts) {
+    const L = LEVELS[opts.level] || LEVELS[2];
+    const classMode = opts.mode === 'class' && (opts.classes || []).length > 0;
+    const divEx = snapshot.divineInEx || 0;
+    const overrides = config.overrides || {};
+    const order = config.order || Object.keys(config.categories);
+    const out = [];
+    const stats = { sections: [], shown: 0, hidden: 0 };
+    const warnings = [];
+    const tiered = {};
+    TIERS.forEach(t => { tiered[t] = {}; });
+
+    const dt = new Date(snapshot.generatedAt || Date.now());
+    out.push(
+      `# ${opts.filterName || 'PoE2 auto filter'}`,
+      `# Ліга: ${snapshot.league?.name || '?'} · строгість ${L.key} (${L.name})`,
+      `# Режим: ${classMode ? 'під клас — ' + opts.classes.join(', ') : 'універсальний'}`,
+      `# Дані: ${dt.toISOString().slice(0, 16).replace('T', ' ')} UTC · 1 Divine ≈ ${divEx ? divEx.toFixed(1) : '?'} Exalted`,
+      `# Джерела: poe.ninja, poe2scout, maxroll.gg · згенеровано p2-auto-creator-filter`,
+      ''
+    );
+
+    // ---------- 1. Економіка: розкладаємо по секціях і тирах ----------
+    const byCat = {};
+    const seen = new Set();
+    for (const it of snapshot.economy || []) {
+      const category = GROUP_TO_CATEGORY[it.group];
+      if (!category || !config.categories[category]) continue;
+      if (seen.has(it.name)) continue;
+      seen.add(it.name);
+      let tier;
+      if (overrides[it.name]) tier = overrides[it.name];
+      else if (it.priceDiv == null) tier = config.unpricedTier || 'T5';
+      else tier = tierOf(it.priceDiv);
+      (byCat[category] = byCat[category] || []).push({ ...it, tier });
+    }
+
+    let n = 0;
+    const hideIdx = L.hideFrom ? tierIdx(L.hideFrom) : 99;
+
+    // Секція «Під білд» першою — щоб ці речі не перехопили інші блоки
+    const buildUniques = classMode ? (opts.buildUniques || []) : [];
+    if (buildUniques.length) {
+      const idx = uniqueIndex(snapshot);
+      const bases = [...new Set(buildUniques.map(u => idx[u]?.base).filter(Boolean))].sort();
+      if (bases.length) {
+        out.push(section(++n, `Унікалки під білд — ${opts.classes.join(', ')}`));
+        out.push(`# ${buildUniques.join(', ')}`);
+        out.push(block('Show', '⭐ Build uniques (maxroll)', ['Rarity Unique', `BaseType == ${qList(bases)}`], styleOf(config, 'Build Uniques', 'T1')));
+        stats.sections.push({ name: 'Унікалки під білд', count: buildUniques.length });
+        stats.shown += buildUniques.length;
+      }
+    }
+
+    for (const category of order) {
+      if (['Uniques', 'Build Uniques'].includes(category)) continue;
+      const items = byCat[category];
+      if (!items?.length) continue;
+      const cat = config.categories[category];
+      const suppressed = L.suppression ? (cat.suppression?.baseTypes || []) : [];
+      const blocks = [];
+      let count = 0;
+
+      for (const tier of TIERS) {
+        const inTier = items.filter(i => i.tier === tier && !suppressed.includes(splitLevel(i.name).base));
+        if (!inTier.length) continue;
+        inTier.forEach(i => { (tiered[tier][category] = tiered[tier][category] || []).push(i.name); });
+        const st = styleOf(config, category, tier);
+        if (!st) continue;
+        const hidden = tierIdx(tier) >= hideIdx;
+
+        // предмети з рівнем (Uncut gems, Flux) — окремо, з ItemLevel
+        const plain = inTier.filter(i => splitLevel(i.name).level == null).map(i => i.name).sort();
+        const levelled = {};
+        inTier.filter(i => splitLevel(i.name).level != null).forEach(i => {
+          const { base, level } = splitLevel(i.name);
+          levelled[base] = Math.min(levelled[base] ?? 999, level);
+        });
+
+        const groups = [];
+        if (plain.length) groups.push({ conds: [`BaseType == ${qList(plain)}`], n: plain.length });
+        for (const [base, lvl] of Object.entries(levelled)) {
+          groups.push({ conds: [`BaseType == ${q(base)}`, `ItemLevel >= ${lvl}`], n: 1 });
+        }
+        for (const g of groups) {
+          if (!hidden) {
+            blocks.push(block('Show', TIER_LABEL[tier], g.conds, st));
+          } else {
+            blocks.push(block('Show', `${TIER_LABEL[tier]} — тільки кампанія (строгість ${L.key})`, ['AreaLevel <= 64', ...g.conds], st));
+            blocks.push(block('Hide', `❌ ${tier} — ховаємо на картах`, ['AreaLevel >= 65', ...g.conds]));
+          }
+          count += g.n;
+          if (hidden) stats.hidden += g.n; else stats.shown += g.n;
+        }
+      }
+
+      // Suppression з конфігу (твої списки «сміття»)
+      if (suppressed.length) {
+        const sup = cat.suppression;
+        const exp = items.filter(i => suppressed.includes(i.name) && i.priceDiv != null && i.priceDiv * divEx >= (config.suppressionWarnEx ?? 3));
+        exp.forEach(i => warnings.push(`«${i.name}» у suppression, але коштує ${(i.priceDiv * divEx).toFixed(1)} ex (${category})`));
+        const showSt = { fontSize: sup.show.fontSize, textColor: sup.show.textColor, borderColor: sup.show.borderColor, backgroundColor: sup.show.backgroundColor };
+        blocks.push(block('Show', '❌ T7 Suppression — Show on Acts', [`AreaLevel ${sup.show.areaLevel}`, `BaseType == ${qList(suppressed)}`], showSt));
+        blocks.push(block('Hide', '❌ T7 Suppression — hides on Waystone', [`AreaLevel ${sup.hide.areaLevel}`, `BaseType == ${qList(suppressed)}`]));
+      }
+
+      if (blocks.length) {
+        out.push(section(++n, category + (category === 'General Currency' ? ' — базова валюта' : '')));
+        out.push(...blocks);
+        stats.sections.push({ name: category, count });
+      }
+    }
+
+    // ---------- 2. Унікалки за ціною (тир бази = найдорожча унікалка на ній) ----------
+    const baseTier = {};
+    for (const u of snapshot.uniques || []) {
+      const t = overrides[u.name] || (u.priceDiv == null ? (config.unpricedTier || 'T5') : tierOf(u.priceDiv));
+      if (!baseTier[u.base] || tierIdx(t) < tierIdx(baseTier[u.base])) baseTier[u.base] = t;
+    }
+    const uHide = L.uniqueHideFrom ? tierIdx(L.uniqueHideFrom) : 99;
+    const ublocks = [];
+    let ucount = 0;
+    for (const tier of TIERS) {
+      const bases = Object.keys(baseTier).filter(b => baseTier[b] === tier).sort();
+      if (!bases.length) continue;
+      const st = styleOf(config, 'Uniques', tier);
+      const conds = ['Rarity Unique', `BaseType == ${qList(bases)}`];
+      if (tierIdx(tier) >= uHide) {
+        ublocks.push(block('Show', `🟠 Unique ${TIER_LABEL[tier]} — тільки кампанія`, ['AreaLevel <= 64', ...conds], st));
+        ublocks.push(block('Hide', `❌ Unique ${tier} — ховаємо на картах`, ['AreaLevel >= 65', ...conds]));
+        stats.hidden += bases.length;
+      } else {
+        ublocks.push(block('Show', `🟠 Unique ${TIER_LABEL[tier]}`, conds, st));
+        stats.shown += bases.length;
+      }
+      ucount += bases.length;
+    }
+    // невідомі/нові унікалки — завжди показувати
+    ublocks.push(block('Show', '🟠 Unique — інші (невідома ціна)', ['Rarity Unique'], styleOf(config, 'Uniques', 'T5')));
+    out.push(section(++n, 'Унікальні предмети — за ціною бази'));
+    out.push(...ublocks);
+    stats.sections.push({ name: 'Унікалки (бази)', count: ucount });
+
+    // ---------- 3. Вейстоуни, таблетки, самоцвіти ----------
+    const g = config.gear || {};
+    out.push(section(++n, 'Карти та самоцвіти'));
+    out.push(block('Show', '🗺 Waystone T15+', ['Class == "Waystones"', 'WaystoneTier >= 15'], g.waystoneHigh));
+    out.push(block('Show', '🗺 Waystone', ['Class == "Waystones"'], g.waystone));
+    out.push(block('Show', '🧿 Rare jewels', ['Class == "Jewels"', 'Rarity Rare'], g.rareJewellery));
+
+    // ---------- 4. Спорядження ----------
+    const weapons = classMode ? (opts.weapons || []) : WEAPONS;
+    const defences = classMode ? (opts.defences || []) : Object.keys(DEFENCES);
+    const ilvl = L.rareIlvl ? [`ItemLevel >= ${L.rareIlvl}`] : [];
+    const gb = [];
+
+    if (weapons.length) {
+      gb.push(block('Show', `⚔ Rare — зброя ${classMode ? 'класу' : ''}`.trim(), ['Rarity Rare', `Class == ${qList(weapons)}`, ...ilvl], g.rareClass));
+    }
+    for (const d of defences) {
+      gb.push(block('Show', `🛡 Rare — броня: ${DEFENCES[d] || d}`, ['Rarity Rare', `Class == ${qList(ARMOUR_CLASSES)}`, ...defenceConds(d), ...ilvl], g.rareClass));
+    }
+    gb.push(block('Show', '💍 Rare — біжутерія', ['Rarity Rare', `Class == ${qList(JEWELLERY)}`, ...ilvl], g.rareJewellery));
+
+    // magic / normal свого класу
+    const classItemConds = [];
+    if (weapons.length) classItemConds.push([`Class == ${qList(weapons)}`]);
+    for (const d of defences) classItemConds.push([`Class == ${qList(ARMOUR_CLASSES)}`, ...defenceConds(d)]);
+    if (L.magic === 'class' || L.magic === 'all') {
+      classItemConds.forEach(c => gb.push(block('Show', '🔷 Magic — свого класу', ['Rarity Magic', ...c], g.magicClass)));
+    }
+    if (L.normal === 'class' || L.normal === 'all') {
+      classItemConds.forEach(c => gb.push(block('Show', '⬜ Normal — свого класу', ['Rarity Normal', ...c], g.normalClass)));
+    }
+
+    // Приховування — порядок важливий: спершу показали потрібне, далі ховаємо решту
+    const gearClasses = [...WEAPONS, ...ARMOUR_CLASSES, ...JEWELLERY];
+    if (L.rareIlvl) {
+      gb.push(block('Show', `Rare з низьким ilvl — тільки кампанія`, ['AreaLevel <= 64', 'Rarity Rare', `Class == ${qList(gearClasses)}`], g.rareOther));
+      gb.push(block('Hide', `❌ Rare з ilvl < ${L.rareIlvl} на картах`, ['AreaLevel >= 65', 'Rarity Rare', `Class == ${qList(gearClasses)}`]));
+    }
+    if (!L.otherRares) {
+      gb.push(block('Show', 'Rare не свого класу — тільки кампанія', ['AreaLevel <= 64', 'Rarity Rare', `Class == ${qList(gearClasses)}`], g.rareOther));
+      gb.push(block('Hide', '❌ Rare не свого класу на картах', ['AreaLevel >= 65', 'Rarity Rare', `Class == ${qList(gearClasses)}`]));
+    } else {
+      gb.push(block('Show', 'Rare — інші', ['Rarity Rare', `Class == ${qList(gearClasses)}`], g.rareOther));
+    }
+    if (L.magic !== 'all') gb.push(block('Hide', '❌ Magic на картах', ['AreaLevel >= 65', 'Rarity Magic', `Class == ${qList(gearClasses)}`]));
+    if (L.normal !== 'all') gb.push(block('Hide', '❌ Normal на картах', ['AreaLevel >= 65', 'Rarity Normal', `Class == ${qList(gearClasses)}`]));
+    if (L.campaignHide.includes('normal')) gb.push(block('Hide', '❌ Normal не свого класу — кампанія', ['Rarity Normal', `Class == ${qList(gearClasses)}`]));
+    if (L.campaignHide.includes('magic')) gb.push(block('Hide', '❌ Magic не свого класу — кампанія', ['Rarity Magic', `Class == ${qList(gearClasses)}`]));
+
+    out.push(section(++n, `Спорядження — ${classMode ? 'під клас' : 'універсальне'}`));
+    out.push(...gb);
+
+    return { text: out.join('\n'), stats, warnings, tiered, level: L };
+  }
+
+  // Порівняння з попередньою версією (з core/compareVersions.js)
+  function compareVersions(tiered, lastData) {
+    const changes = [];
+    const where = {};
+    for (const t of Object.keys(lastData || {})) for (const c of Object.keys(lastData[t] || {})) for (const b of lastData[t][c] || []) where[b] = t;
+    const now = new Set();
+    for (const t of Object.keys(tiered)) for (const c of Object.keys(tiered[t])) for (const b of tiered[t][c]) {
+      now.add(b);
+      if (!(b in where)) changes.push(`+ ${b} додано в ${t}`);
+      else if (where[b] !== t) changes.push(`~ ${b}: ${where[b]} → ${t}`);
+    }
+    for (const b of Object.keys(where)) if (!now.has(b)) changes.push(`– ${b} прибрано`);
+    return changes;
+  }
+
+  return {
+    TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
+    baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
+    generate, compareVersions
+  };
+});
