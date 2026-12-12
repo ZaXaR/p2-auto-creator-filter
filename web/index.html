@@ -168,9 +168,15 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
     </section>
 
     <section class="step" id="s-pob">
-      <h2><b>4</b>Спорядження топ-гравців</h2>
-      <p>Відкрий poe.ninja → Builds, вибери клас і відкрий когось із верху списку → кнопка Path of Building → скопіюй код і встав сюди. Його унікалки та бази рідкісних речей підсвітяться у фільтрі. У режимі «під клас» беруться лише білди вибраних класів. Код розбирається тут, у тебе, нікуди не надсилається.</p>
-      <textarea id="pob-code" rows="3" placeholder="Код Path of Building" aria-label="Код Path of Building"></textarea>
+      <h2><b>4</b>Білди топ-гравців і гайди</h2>
+      <p>Встав будь-що з цього — унікалки (і бази рідкісних речей з PoB) підсвітяться у фільтрі:</p>
+      <ul class="cap" style="margin:0 0 10px;padding-left:18px">
+        <li><strong>poe.ninja</strong> → Builds → топовий персонаж → Path of Building → код;</li>
+        <li><strong>текст гайда</strong> — англійською (maxroll, mobalytics, reddit) або китайською (bilibili, NGA, 17173): китайські назви перекладаються через poe2db.tw;</li>
+        <li><strong>посилання</strong> на гайд чи pobb.in — лише в застосунку.</li>
+      </ul>
+      <p class="cap">У режимі «під клас» беруться лише білди вибраних класів; гайд без названого асцендансі привʼязується до класів, вибраних зараз. Усе розбирається тут, у тебе.</p>
+      <textarea id="pob-code" rows="3" placeholder="Код Path of Building, текст гайда або посилання" aria-label="Код Path of Building, текст гайда або посилання"></textarea>
       <div class="row" style="margin-top:8px"><button class="main" id="pob-add">Додати білд</button></div>
       <div class="uq" id="pob-list" style="margin-top:10px"></div>
     </section>
@@ -386,13 +392,30 @@ async function pobXmlFrom(input) {
   }
   return inflate(G.pobCodeToBytes(t));
 }
+const looksPob = t => t.startsWith('<') || /pobb\.in/.test(t) || (/^[A-Za-z0-9_\-+/=\s]+$/.test(t) && t.replace(/\s/g, '').length > 120);
+async function buildFrom(input) {
+  const t = input.trim();
+  let b;
+  if (looksPob(t)) b = G.parsePobXml(await pobXmlFrom(t), known);
+  else if (/^https?:\/\/\S+$/i.test(t)) {
+    if (!(app && appAccess)) throw new Error('посилання відкриваються лише в застосунку — скопіюй і встав сам текст гайда');
+    b = G.textToBuild(PoeCollector.pageText(await curl(t)), snap);
+    b.from = new URL(t).hostname;
+  } else b = G.textToBuild(t, snap);
+  if (b.source === 'text' && !b.ascendancy && S.mode === 'class' && S.classes.length) b.forClasses = [...S.classes];
+  return b;
+}
+
 function renderPob() {
   const list = S.pob || [];
+  const knownSet = known ? new Set(known) : null;
   const classMode = S.mode === 'class' && S.classes.length;
   $('pob-list').innerHTML = list.length ? list.map((b, i) => {
     const on = !classMode || G.pobMatches(b, S.classes);
-    return `<div class="pob${on ? '' : ' off'}"><div><strong>${esc(b.ascendancy || b.className || 'Білд')}</strong>${b.ascendancy && b.className ? ' · ' + esc(b.className) : ''}${b.level ? ' · рівень ' + esc(b.level) : ''}
-      <span class="b">${b.uniques.length} унікалок: ${esc(b.uniques.map(u => u.name).join(', ') || '—')}</span>
+    const title = b.ascendancy || b.className || (b.forClasses ? b.forClasses.join(', ') : (b.source === 'text' ? 'Гайд — усі класи' : 'Білд'));
+    const src = b.source === 'text' ? ` · гайд${b.from ? ' ' + esc(b.from) : ''}` : ' · PoB';
+    return `<div class="pob${on ? '' : ' off'}"><div><strong>${esc(title)}</strong>${b.ascendancy && b.className ? ' · ' + esc(b.className) : ''}${src}${b.level ? ' · рівень ' + esc(b.level) : ''}
+      <span class="b">${b.uniques.length} унікалок: ${esc(b.uniques.map(u => u.name + (knownSet && !knownSet.has(u.base) ? ' (база не перевірена — лише загальна підсвітка унікалок)' : '')).join(', ') || '—')}</span>
       <span class="b">${b.rareBases.length} баз рідкісних: ${esc(b.rareBases.join(', ') || '—')}</span>
       ${on ? '' : '<span class="b">не для вибраних класів — у фільтр не йде</span>'}</div>
       <button data-pob="${i}">Прибрати</button></div>`;
@@ -406,13 +429,13 @@ $('pob-add').addEventListener('click', async () => {
   const code = $('pob-code').value; if (!code.trim()) return;
   const btn = $('pob-add'); btn.disabled = true;
   try {
-    const b = G.parsePobXml(await pobXmlFrom(code), known);
+    const b = await buildFrom(code);
     S.pob = [...(S.pob || []), b].slice(-20); save();
     $('pob-code').value = ''; run();
-    toast(`Додано: ${b.ascendancy || b.className} — ${b.uniques.length} унікалок, ${b.rareBases.length} баз`);
+    toast(`Додано: ${b.ascendancy || b.className || 'гайд'} — ${b.uniques.length} унікалок` + (b.rareBases.length ? `, ${b.rareBases.length} баз` : ''));
   } catch (e) {
     const m = String(e.message || e);
-    toast(/pobb\.in|Path of Building/.test(m) ? m : 'Це не схоже на код Path of Building — скопіюй його ще раз повністю');
+    toast(/pobb\.in|Path of Building|унікалк|посилання/.test(m) ? m : 'Не вдалося розібрати — перевір, що код скопійовано повністю');
   }
   btn.disabled = false;
 });

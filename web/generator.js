@@ -279,6 +279,8 @@
     const divEx = snapshot.divineInEx || 0;
     const overrides = config.overrides || {};
     // список назв BaseType, які точно є в грі (web/known-basetypes.json); без нього — без перевірки
+    // лише назви, перевірені за фільтром NeverSink (web/known-basetypes.json); бази з poe2db, яких там
+    // немає (snapshot.gameBases), не беремо: невідома грі назва BaseType зламала б увесь фільтр
     const known = opts.known ? new Set(opts.known) : null;
     const order = config.order || Object.keys(config.categories);
     const out = [];
@@ -600,9 +602,37 @@
     return build;
   }
 
+  // Текст гайда (англійський або китайський) → унікалки й асцендансі, які в ньому згадуються
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  function textToBuild(text, snapshot) {
+    const t = String(text);
+    const byNorm = {};
+    for (const u of snapshot.uniques || []) if (!byNorm[norm(u.name)]) byNorm[norm(u.name)] = u;
+    const found = new Map();
+    const names = [...new Set((snapshot.uniques || []).map(u => u.name))].filter(n => n.length >= 5).sort((a, b) => b.length - a.length);
+    for (const n of names) {
+      const re = new RegExp(`(^|[^A-Za-z'])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^A-Za-z'])`);
+      if (re.test(t)) found.set(n, byNorm[norm(n)]);
+    }
+    const cn = snapshot.cnUniques || {};
+    if (/[\u4e00-\u9fff]/.test(t)) {
+      for (const [c, en] of Object.entries(cn).sort((a, b) => b[0].length - a[0].length)) {
+        if (!t.includes(c)) continue;
+        const u = byNorm[norm(en)];
+        if (u) found.set(u.name, u);
+      }
+    }
+    const ascs = Object.entries(ASCENDANCIES).flatMap(([base, list]) => list.map(a => [a, base])).filter(([a]) => t.includes(a));
+    const build = { source: 'text', className: ascs.length === 1 ? ascs[0][1] : '', ascendancy: ascs.length === 1 ? ascs[0][0] : '', level: null,
+      uniques: [...found.values()].map(u => ({ name: u.name, base: u.base })), rareBases: [] };
+    if (!build.uniques.length) throw new Error('У тексті не знайдено жодної унікалки');
+    return build;
+  }
+
   // Чи підходить білд під вибрані класи (асцендансі, базовий клас або асцендансі базового класу)
   function pobMatches(build, classes) {
     if (!classes?.length) return true;
+    if (build.forClasses?.length && !build.ascendancy && !build.className) return build.forClasses.some(c => classes.includes(c));
     return classes.some(c => ASCENDANCIES[c]
       ? c === build.className
       : c === build.ascendancy || (!build.ascendancy && baseClassOf(c) === build.className));
@@ -721,6 +751,6 @@
   return {
     TIERS, THRESHOLDS, TIER_LABEL, LEVELS, ASCENDANCIES, WEAPONS, ARMOUR_CLASSES, JEWELLERY, DEFENCES, CLASS_GEAR,
     baseClassOf, guideTargets, guidesFor, buildUniquesFor, genericUniques, gearFor, tierOf, styleOf,
-    generate, junkExFor, pobCodeToBytes, parsePobXml, pobMatches, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
+    generate, junkExFor, pobCodeToBytes, parsePobXml, pobMatches, textToBuild, compareVersions, mergeWithNeverSink, neverSinkInfo, namesFromFilter, filterName, FILTER_AUTHOR
   };
 });

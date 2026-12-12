@@ -12,6 +12,7 @@
   const NINJA = 'https://poe.ninja/poe2/api';
   const SCOUT = 'https://api.poe2scout.com/poe2';
   const MAXROLL = 'https://maxroll.gg/poe2/build-guides';
+  const POE2DB = 'https://poe2db.tw';
   const GUIDE_TTL_MS = 12 * 3600 * 1000;
   const noCache = { get: async () => null, set: async () => {} };
 
@@ -151,6 +152,42 @@
     })).filter(Boolean);
   }
 
+  // poe2db.tw — дані прямо з файлів гри:
+  //   /us/Unique_item — актуальна база кожної унікалки (у poe2scout частина баз застаріла);
+  //   /cn/Unique_item — китайські назви, щоб розпізнавати предмети в китайських гайдах (bilibili, NGA, 17173…)
+  function poe2dbLinks(html, lang) {
+    const out = [];
+    const re = new RegExp(`<a[^>]+href="/${lang}/([A-Za-z0-9_%'-]+)"[^>]*>([\\s\\S]*?)</a>`, 'g');
+    for (const m of html.matchAll(re)) {
+      const parts = m[2].split(/<[^>]+>/).map(x => x.replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&').trim()).filter(Boolean);
+      if (parts.length) out.push({ slug: decodeURIComponent(m[1]), parts });
+    }
+    return out;
+  }
+
+  async function fetchPoe2db(log) {
+    const res = { bases: {}, cn: {} };
+    try {
+      const us = poe2dbLinks(await getText(POE2DB + '/us/Unique_item'), 'us');
+      const bySlug = {};
+      for (const { slug, parts } of us) {
+        if (parts.length === 2 && !bySlug[slug]) { bySlug[slug] = parts[0]; res.bases[parts[0]] = parts[1]; }
+      }
+      log(`poe2db: ${Object.keys(res.bases).length} унікалок з актуальними базами`);
+      try {
+        const cn = poe2dbLinks(await getText(POE2DB + '/cn/Unique_item'), 'cn');
+        for (const { slug, parts } of cn) {
+          const c = parts[0].split(/\s+/)[0];
+          if (/[\u4e00-\u9fff]/.test(c) && c.length >= 2 && bySlug[slug] && !res.cn[c]) res.cn[c] = bySlug[slug];
+        }
+        log(`poe2db (cn): ${Object.keys(res.cn).length} китайських назв`);
+      } catch (e) { log(`⚠ poe2db (cn): ${e.message}`); }
+    } catch (e) {
+      log(`⚠ poe2db: ${e.message}`);
+    }
+    return res;
+  }
+
   async function collect({ league, log = console.log } = {}) {
     const leagues = await fetchLeagues();
     const chosen = (league && leagues.find(l => l.name === league || l.url === league)) || latestLeague(leagues);
@@ -178,6 +215,18 @@
     }
     log(`Унікалок: ${uniques.length}, додатково з poe2scout: ${extra.length}`);
 
+    const db = await fetchPoe2db(log);
+    // бази з poe2db (гра) замість застарілих із poe2scout; унікалки, яких немає в poe2scout, — без ціни
+    let fixed = 0;
+    const haveU = new Set(uniques.map(u => u.name));
+    const tradedBases = new Set();
+    for (const u of uniques) {
+      if (!db.bases[u.name]) continue;
+      if (db.bases[u.name] !== u.base) { u.base = db.bases[u.name]; fixed++; }
+      tradedBases.add(u.base); // унікалка є і в грі (poe2db), і на ринку (poe2scout) — база точно існує
+    }
+    for (const [name, base] of Object.entries(db.bases)) if (!haveU.has(name)) uniques.push({ name, base, cat: 'poe2db', priceDiv: null });
+    if (fixed) log(`poe2db: виправлено баз унікалок: ${fixed}`);
     const guides = await fetchGuides(uniques.map(u => u.name), log);
 
     return {
@@ -191,10 +240,13 @@
       classes: classInfo.classes,
       buildsTotal: classInfo.total,
       guides,
+      cnUniques: db.cn,
+      gameBases: [...tradedBases].sort(),
       sources: {
         'poe.ninja': 'https://poe.ninja/poe2',
         poe2scout: 'https://poe2scout.com',
-        maxroll: 'https://maxroll.gg/poe2/build-guides'
+        maxroll: 'https://maxroll.gg/poe2/build-guides',
+      poe2db: 'https://poe2db.tw/cn/Unique_item'
       }
     };
   }
@@ -202,5 +254,13 @@
   return { collect, fetchLeagues, latestLeague };
   }
 
-  return { create, UA };
+  // Текст сторінки без розмітки (для гайдів за посиланням у застосунку)
+  function pageText(h) {
+    return String(h)
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+      .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  }
+
+  return { create, UA, pageText };
 });
