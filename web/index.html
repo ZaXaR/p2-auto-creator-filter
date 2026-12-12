@@ -89,6 +89,30 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
 .pob .b{color:var(--mute);font-size:13px;display:block}
 .pob.off{opacity:.45}
 .hide{display:none!important}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs button{min-height:40px;border-radius:20px;background:#120f0b;border-color:var(--line)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#1a1209;border-color:var(--gold);font-weight:600}
+main.shop{display:block;max-width:980px}
+.shop-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.shop-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.shop-form input[type=number]{min-height:44px;font-size:16px;background:#241c13;border:1px solid var(--gold2);border-radius:6px;padding:0 12px;width:100%}
+.slot{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:16px;margin-bottom:14px}
+.slot h3{font-size:15px;color:var(--mute);margin-bottom:10px}
+.tip{background:#050403;border:1px solid #3b3024;border-radius:6px;padding:12px 14px;text-align:center;font-size:14px;line-height:1.45}
+.tip .nm{font:600 17px Cinzel,Georgia,serif}
+.tip .ty{color:#c8c8c8}
+.tip.r-rare .nm{color:#ffff77}.tip.r-unique .nm{color:#af6025}.tip.r-magic .nm{color:#8888ff}.tip.r-normal .nm{color:#c8c8c8}
+.tip hr{border:0;border-top:1px solid #3b3024;margin:8px 0}
+.tip .pr{color:#7f7f7f}.tip .pr b{color:#fff;font-weight:500}
+.tip .md{color:#8888ff}.tip .md.implicit{color:#8888ff}.tip .md.rune{color:#9ed0d6}.tip .md.enchant{color:#b8daf2}.tip .md.desecrated{color:#c69bff}.tip .md.fractured{color:#a29162}.tip .md.crafted{color:#b4b4ff}
+.tip .cor{color:#d20000}
+.weights{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:13px}
+.weights span{border:1px solid var(--line);border-radius:12px;padding:2px 10px;color:var(--mute)}
+.weights span b{color:var(--ink);font-weight:500}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.results .price{margin-top:8px;color:var(--gold);font-weight:600}
+.results .seller{font-size:12px;color:var(--mute)}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#1a1209;font-weight:600;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
@@ -99,12 +123,16 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
     <div>
       <h1>Генератор фільтра PoE2</h1>
       <div class="facts" id="facts"><span>Завантаження даних…</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-filter" aria-selected="true" aria-controls="main-filter">Фільтр</button>
+        <button role="tab" id="tab-shop" aria-selected="false" aria-controls="shop">Покупки під білд</button>
+      </div>
     </div>
     <div class="facts" id="mode"></div>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main-filter" role="tabpanel">
   <div>
     <section class="step" id="s-league">
       <h2><b>0</b>Ліга</h2>
@@ -206,10 +234,29 @@ textarea{width:100%;min-height:88px;font:14px/1.4 ui-monospace,Consolas,monospac
     </div>
   </aside>
 </main>
+
+<main class="wrap shop hide" id="shop" role="tabpanel">
+  <section class="step">
+    <h2>Покупки під білд</h2>
+    <p>Встав код Path of Building свого білда або топ-гравця з poe.ninja (Builds → персонаж → кнопка Path of Building → скопіювати код). Для кожного предмета складемо пошук на офіційному трейді: предмети з такими самими статами в межах бюджету, найкращі зверху. Так само шукає апгрейди сам Path of Building — через «зважену суму» статів.</p>
+    <textarea id="shop-code" rows="3" placeholder="Код Path of Building або вміст .xml" aria-label="Код Path of Building"></textarea>
+    <div class="shop-form">
+      <label>Ліга<select id="shop-league"></select></label>
+      <label>Бюджет на один предмет<input type="number" id="shop-amt" min="1" step="any" value="1" inputmode="decimal"></label>
+      <label>Валюта<select id="shop-cur"></select></label>
+      <label>Як продають<select id="shop-status"></select></label>
+    </div>
+    <label class="row" style="margin-top:10px;font-size:14px;color:var(--mute)"><input type="checkbox" id="shop-same" style="width:18px;height:18px;accent-color:var(--gold)"> Шукати лише таку саму базу (інакше — будь-яка база цього типу предмета)</label>
+    <div class="row" style="margin-top:12px"><button class="main" id="shop-go">Підібрати</button><span class="cap" id="shop-rate" style="margin:0"></span></div>
+    <p class="cap" id="shop-how"></p>
+  </section>
+  <div id="shop-out"></div>
+</main>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="collector.js"></script>
 <script src="generator.js"></script>
+<script src="trade.js"></script>
 <script>
 {
 const G = window.FilterGen;
@@ -760,6 +807,179 @@ async function initDesktop() {
     }
   }
   renderFacts(); updateLeagueNote();
+}
+
+// ---------- покупки під білд ----------
+const T = window.PoeTrade;
+let tradeStats = null, shopBuild = null;
+const SH = Object.assign({ amt: 1, cur: 'divine', status: 'securable', same: false, league: '' }, store.get('shop', {}));
+
+function showTab(shop) {
+  $('tab-filter').setAttribute('aria-selected', String(!shop));
+  $('tab-shop').setAttribute('aria-selected', String(shop));
+  $('main-filter').classList.toggle('hide', shop);
+  $('shop').classList.toggle('hide', !shop);
+  if (shop) initShop();
+}
+$('tab-filter').addEventListener('click', () => showTab(false));
+$('tab-shop').addEventListener('click', () => showTab(true));
+
+function initShop() {
+  if (initShop.done) return;
+  initShop.done = true;
+  const leagues = snap?.leagues?.length ? snap.leagues.filter(l => !l.old) : (snap ? [snap.league] : [{ name: 'Standard' }]);
+  $('shop-league').innerHTML = leagues.map(l => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join('');
+  $('shop-league').value = leagues.some(l => l.name === SH.league) ? SH.league : (snap?.league?.name || leagues[0].name);
+  $('shop-cur').innerHTML = T.CURRENCIES.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('shop-cur').value = SH.cur;
+  $('shop-status').innerHTML = T.STATUS.map(c => `<option value="${c.id}">${esc(c.ua)}</option>`).join('');
+  $('shop-status').value = SH.status;
+  $('shop-amt').value = SH.amt;
+  $('shop-same').checked = SH.same;
+  try { $('shop-code').value = localStorage.getItem('p2f:shopcode') || ''; } catch {}
+  $('shop-how').textContent = app && appAccess
+    ? 'У застосунку топ-10 можна показати прямо тут; купувати — на сайті трейду (кнопка біля кожного предмета).'
+    : 'Кнопка «Відкрити на трейді» відкриває офіційний сайт уже з усіма фільтрами: там топ предметів з повним описом, ціною й кнопкою покупки. Вхід на сайт потрібен лише для самої покупки.';
+  shopRate();
+  if ($('shop-code').value.trim()) shopRun(true);
+}
+
+function shopRate() {
+  const amt = +$('shop-amt').value || 0, cur = $('shop-cur').value;
+  const ex = T.toExalted(amt, cur, snap);
+  $('shop-rate').textContent = cur === 'exalted' || !snap ? '' : `≈ ${Math.floor(ex)} ex за курсом poe.ninja`;
+  return ex;
+}
+['shop-amt', 'shop-cur', 'shop-status', 'shop-league', 'shop-same'].forEach(id => $(id).addEventListener('change', () => {
+  SH.amt = +$('shop-amt').value || 1; SH.cur = $('shop-cur').value; SH.status = $('shop-status').value; SH.league = $('shop-league').value; SH.same = $('shop-same').checked;
+  store.set('shop', SH); shopRate();
+  if (shopBuild) renderShop();
+}));
+$('shop-amt').addEventListener('input', shopRate);
+$('shop-go').addEventListener('click', () => shopRun(false));
+
+async function shopRun(quiet) {
+  const code = $('shop-code').value.trim();
+  if (!code) { if (!quiet) toast('Встав код Path of Building'); return; }
+  try {
+    if (!tradeStats) tradeStats = (await getJson('trade-stats.json')).stats;
+    if (!baseClasses) { try { baseClasses = (await getJson('base-classes.json')).bases; } catch {} }
+    const xml = await pobXmlFrom(code);
+    shopBuild = T.parsePobItems(xml, baseClasses);
+    if (!shopBuild.items.length) throw new Error('у білді немає вдягнених предметів');
+    try { localStorage.setItem('p2f:shopcode', code); } catch {}
+    renderShop();
+    if (!quiet) $('shop-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    shopBuild = null;
+    $('shop-out').innerHTML = `<div class="note">Не вдалося прочитати білд: ${esc(e.message || e)}</div>`;
+  }
+}
+
+const RAR = { RARE: 'rare', UNIQUE: 'unique', RELIC: 'unique', MAGIC: 'magic', NORMAL: 'normal' };
+const KIND_UA = { rune: 'руна', enchant: 'зачарування', desecrated: 'осквернений', fractured: 'розколотий', crafted: 'ремесло' };
+const PROP_SHOW = ['Quality', 'Armour', 'Evasion', 'Evasion Rating', 'Energy Shield', 'Spirit', 'Sockets', 'Item Level', 'LevelReq'];
+const PROP_UA = { Quality: 'Якість', Armour: 'Броня', Evasion: 'Ухилення', 'Evasion Rating': 'Ухилення', 'Energy Shield': 'Енергощит', Spirit: 'Дух', Sockets: 'Гнізда', 'Item Level': 'Рівень предмета', LevelReq: 'Потрібен рівень' };
+
+function tipHtml(it) {
+  const props = PROP_SHOW.filter(k => it.props[k]).map(k => `<div class="pr">${esc(PROP_UA[k])}: <b>${esc(it.props[k])}</b></div>`).join('');
+  const md = m => `<div class="md ${m.kind}">${esc(m.text)}${KIND_UA[m.kind] ? ` <small style="color:var(--mute)">(${KIND_UA[m.kind]})</small>` : ''}</div>`;
+  const named = it.rarity === 'RARE' || it.rarity === 'UNIQUE' || it.rarity === 'RELIC';
+  return `<div class="tip r-${RAR[it.rarity] || 'normal'}">
+    <div class="nm">${esc(it.name)}</div>${named ? `<div class="ty">${esc(it.base)}</div>` : ''}
+    ${props ? '<hr>' + props : ''}
+    ${it.implicits.length ? '<hr>' + it.implicits.map(md).join('') : ''}
+    ${it.mods.length ? '<hr>' + it.mods.map(md).join('') : ''}
+    ${it.corrupted ? '<hr><div class="cor">Corrupted</div>' : ''}
+  </div>`;
+}
+
+function shopQuery(it) {
+  return T.itemQuery(it, { maxEx: shopRate(), status: $('shop-status').value, sameBase: $('shop-same').checked, tradeStats });
+}
+
+function renderShop() {
+  const b = shopBuild, league = $('shop-league').value;
+  const head = `<p class="cap">${esc([b.ascendancy || b.className, b.level ? 'рівень ' + b.level : ''].filter(Boolean).join(' · '))} — ${b.items.length} предметів. Бюджет: до ${esc($('shop-amt').value)} ${esc(T.CURRENCIES.find(c => c.id === $('shop-cur').value).name)} за предмет.</p>`;
+  $('shop-out').innerHTML = head + b.items.map((it, i) => {
+    const q = shopQuery(it);
+    const url = T.searchUrl(league, q.query);
+    const what = q.mode === 'unique' ? `<div class="weights"><span>Та сама унікалка, від найдешевших</span></div>`
+      : q.weights.length ? `<div class="weights">${q.weights.map(w => `<span>${esc(w.label)} <b>${esc(String(w.value))}</b></span>`).join('')}</div>`
+        + (q.skipped.length ? `<div class="cap" style="margin:0">Не знайшли на трейді: ${esc(q.skipped.join('; '))}</div>` : '')
+      : `<div class="weights"><span>Статів для пошуку немає — шукаємо будь-який предмет цього типу, від найдешевших</span></div>`;
+    return `<div class="slot" id="slot-${i}">
+      <h3>${esc(it.slotUa)}${it.cls ? ' · ' + esc(it.cls) : ''}</h3>
+      ${tipHtml(it)}
+      ${q.mode === 'weight' ? '<div class="cap" style="margin:10px 0 0">Шукаємо предмети, де ці стати сумарно найбільші (зверху — найкращі за бюджет):</div>' : ''}
+      ${what}
+      <div class="row">
+        <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Відкрити на трейді</a>
+        <button data-copy="${i}">Копіювати посилання</button>
+        ${app && appAccess ? `<button data-top="${i}">Показати топ-10 тут</button>` : ''}
+      </div>
+      <div id="res-${i}"></div>
+    </div>`;
+  }).join('');
+}
+
+$('shop-out').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const it = shopBuild.items[+c.dataset.copy];
+    const url = T.searchUrl($('shop-league').value, shopQuery(it).query);
+    try { await navigator.clipboard.writeText(url); toast('Посилання скопійовано'); } catch { prompt('Скопіюй посилання:', url); }
+    return;
+  }
+  const w = e.target.closest('[data-whisper]');
+  if (w) { try { await navigator.clipboard.writeText(w.dataset.whisper); toast('Повідомлення продавцю скопійовано — встав у чат гри'); } catch { prompt('Скопіюй:', w.dataset.whisper); } return; }
+  const t = e.target.closest('[data-top]');
+  if (t) shopTop(+t.dataset.top, t);
+});
+
+// Лише в застосунку: запит до API трейду через curl (з браузера сторінки це заборонено)
+function curlTrade(url, body) {
+  const args = ['-sS', '-L', '--max-time', '40', '-A', PoeCollector.UA, '-H', 'Accept: application/json'];
+  if (body) args.push('-H', 'Content-Type: application/json', '-X', 'POST', '--data-binary', JSON.stringify(body));
+  args.push(url);
+  return spawnText(sys === 'win32' ? 'curl.exe' : 'curl', args).then(t => {
+    let j;
+    try { j = JSON.parse(t); } catch { throw new Error('трейд відповів не JSON'); }
+    if (j.error) throw new Error(j.error.code === 3 ? 'забагато запитів, спробуй за хвилину' : j.error.code === 6 ? 'трейд відмовив у доступі' : j.error.message || 'помилка трейду');
+    return j;
+  });
+}
+
+async function shopTop(i, btn) {
+  const it = shopBuild.items[i], league = $('shop-league').value, box = $('res-' + i);
+  btn.disabled = true;
+  box.innerHTML = '<p class="cap">Шукаю на трейді…</p>';
+  try {
+    const q = shopQuery(it).query;
+    const s = await curlTrade(T.apiSearchUrl(league), q);
+    const ids = (s.result || []).slice(0, 10);
+    if (!ids.length) { box.innerHTML = '<div class="note">Нічого не знайшлося за цей бюджет. Збільш суму або зніми «таку саму базу».</div>'; return; }
+    const f = await curlTrade(T.apiFetchUrl(ids, s.id));
+    const page = `${T.TRADE}/trade2/search/poe2/${encodeURIComponent(league)}/${s.id}`;
+    box.innerHTML = `<p class="cap" style="margin:12px 0 0">Знайдено ${s.total ?? ids.length}; топ-${ids.length}. <a href="${esc(page)}" target="_blank" rel="noopener">Цей пошук на трейді</a></p>
+      <div class="results">${(f.result || []).filter(Boolean).map(r => {
+        const v = T.listingView(r);
+        const rar = /unique/i.test(v.rarity) ? 'unique' : /rare/i.test(v.rarity) ? 'rare' : /magic/i.test(v.rarity) ? 'magic' : 'normal';
+        return `<div class="tip r-${rar}" style="text-align:left">
+          <div class="nm">${esc(v.name || v.type)}</div>${v.name ? `<div class="ty">${esc(v.type)}</div>` : ''}
+          ${v.props.length ? '<hr>' + v.props.map(p => `<div class="pr">${esc(p)}</div>`).join('') : ''}
+          ${v.ilvl ? `<div class="pr">Рівень предмета: <b>${v.ilvl}</b></div>` : ''}
+          ${v.reqs.length ? `<div class="pr">Потрібно: ${esc(v.reqs.join(', '))}</div>` : ''}
+          ${v.mods.length ? '<hr>' + v.mods.map(m => `<div class="md ${m.k}">${esc(m.t)}</div>`).join('') : ''}
+          ${v.corrupted ? '<div class="cor">Corrupted</div>' : ''}
+          <div class="price">${v.price ? esc(v.price.amount + ' ' + v.price.currency) : 'без ціни'}</div>
+          <div class="seller">${esc(v.seller)}</div>
+          ${v.whisper ? `<button data-whisper="${esc(v.whisper)}" style="margin-top:6px;min-height:36px">Копіювати повідомлення продавцю</button>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="note">Не вдалося: ${esc(e.message || e)}. Кнопка «Відкрити на трейді» працює завжди.</div>`;
+  } finally { btn.disabled = false; }
 }
 
 // ---------- старт ----------
